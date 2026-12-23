@@ -63,10 +63,10 @@ noncomputable def degreeOneClass (a : S) (ha : a ≠ 0) : TangentCone S k :=
       have h : n ≠ a := fun h => hn (h ▸ a.2)
       simp [PowerSeries.coeff_monomial, h]⟩,
     reesAlgebra.monomial_mem.mpr <| by
-      have h : 0 ≠ (a : ℕ) := fun h => ha (Subtype.ext h.symm)
       rw [pow_one]
       change PowerSeries.constantCoeff (PowerSeries.monomial (a : ℕ) (1 : k)) = 0
-      simp [← PowerSeries.coeff_zero_eq_constantCoeff_apply, PowerSeries.coeff_monomial, h]⟩
+      rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply, PowerSeries.coeff_monomial,
+        ite_eq_right fun h => ha (Subtype.ext h.symm)]⟩
 
 /-- The standard polynomial ring: one variable `x_a` for each minimal generator `a` of `S`. -/
 abbrev CoordinateRing : Type := MvPolynomial (minimalGenerators S) k
