@@ -1,0 +1,22 @@
+# Palomar's own mechanical verification, run on GitHub's runners. It does not submit anything.
+# Start it by hand from the Actions tab before submitting. `uses` and `pipeline_commit` must name
+# the same commit of PalomarRegistry/PalomarSubmission; update both to a recent one first.
+name: Palomar preflight
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  palomar-preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@da3848c7ad9afbcc0b500209447885d2578bd38a
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: da3848c7ad9afbcc0b500209447885d2578bd38a
+      request_id: preflight001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"comparator_config_path":"comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'
