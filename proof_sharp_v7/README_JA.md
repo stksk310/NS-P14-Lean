@@ -4,7 +4,7 @@ V06（`proof_sharp_v6/`）を土台に、Lean化で見つかった改良を紙�
 
 - `NS_P14_SHARP_PROOF_V07_JA.md` / `.pdf`：本文
 - `chapters/`：本文の元。編集はここで行う
-- `alternates/`：狭い幅の小さい場合（6.4節、6.5節）を短くする差し替え候補。本文には未採用で、Leanでは未確認
+- `lean_route/`：6.4節と6.5節の、Leanと同じ筋道の証明。本文のこの部分は、点検のうえ短い別証明に差し替えてあり、その議論はLeanでは未確認
 - `figures/`：図と、それを作る `make_figures.py`
 - `checks/verify_v07.py`：式の恒等式、表、例、式番号と補題番号の参照の検算。有限範囲の数値確認と記号計算であり、証明の代わりではない
 - `checks/build.py`：章をつないで本文とPDFを作る（pandoc、xelatex、Noto CJK フォントが必要）

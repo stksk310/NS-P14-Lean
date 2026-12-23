@@ -149,11 +149,12 @@ def endpoint():
                     if u >= 4:
                         ok(all(s + tt <= (h if s * tt else u - 2) for s, tt in Dset) and Hx <= u - 3, "(6.5)")
                         E = C(h - k0 + 2, 2) if k0 <= h else 0
-                        ok(P <= 2 * u - k0 - 1 + C(h, 2) - E and sg <= min(h + 1, k0), "(6.8)")
+                        ok(P <= 2 * u - k0 - 1 + C(h, 2) - E and sg <= min(h + 1, k0), "(6.8), (K1)")
+                        ok(P <= 2 * u - h - 2 + C(h, 2), "(6.8)")
                     if (u, a, b) in pairs:
-                        ok(P <= pairs[u, a, b][0] and sg <= pairs[u, a, b][1], "6.4 table")
+                        ok(P <= pairs[u, a, b][0] and sg <= pairs[u, a, b][1], "LEAN_6_4 table")
                     if 5 <= u <= 8:
-                        ok(second <= {5: 0, 6: 1, 7: 2, 8: 7}[u], "ALT 6.4")
+                        ok(second <= {5: 0, 6: 1, 7: 2, 8: 7}[u], "補題 6.5")
                 if q == 3 and u % 2 == 0 and off[1] == u // 2 and off[2] == off[0] + u // 2 and u >= 8:
                     ok(P <= C(u // 2 + 1, 2) + 1, "antipodal")
                 elif q == 3 and u >= 8:
@@ -182,8 +183,20 @@ def chapter6():
     kept = {0: 6, 1: 8, 2: 8, 3: 6}
     for m in range(6, 40):
         _, Ts, R, _, _, _ = data(m, 1, (1, 3), 4)
-        ok(R == 0 and all(T == [(0, -((s - m) // 4))] for s, T in enumerate(Ts)), "6.5 kappa")
-        ok(kept[m % 4] <= formula(m, 4)[1] == [7, 10, 9, 8][m % 4], "6.5 table")
+        ok(R == 0 and all(T == [(0, -((s - m) // 4))] for s, T in enumerate(Ts)), "LEAN_6_5 kappa")
+        ok(kept[m % 4] <= formula(m, 4)[1] == [7, 10, 9, 8][m % 4], "LEAN_6_5 table")
+    for u5, r5 in {5: 0, 6: 1, 7: 2, 8: 7}.items():
+        ok(2 * u5 + C(u5 // 2, 2) + r5 <= C(u5, 2) + 1, "補題 6.5 の表")
+    for k in range(2, 8):  # 6.5節: m = 4k で消えるコア単項式は v^k と z^2 v^(k-1) が生成する
+        in_core = lambda n, b: n >= 0 and 0 <= b <= 4 * n and (n, b) != (1, 2)
+        for n in range(0, 3 * k + 4):
+            for b in range(4 * n + 1):
+                if in_core(n, b):
+                    dead = any(in_core(n + j, b - 4 * k * j) for j in range(1, n + 2))
+                    gen = in_core(n - k, b - 4 * k) or in_core(n - k - 1, b - 4 * k - 2)
+                    ok(dead == (b >= 4 * k) == gen, "6.5 の生成元")
+    for m in range(8, 25, 4):
+        ok(betti([m, m + 1, m + 3, m + 4])[1] <= 6, "6.5 beta1 (4|m)")
     for m in range(6, 18):
         ok(betti([m, m + 1, m + 3, m + 4])[1] <= (6 if m == 6 else kept[m % 4]), "6.5 beta1")
 
@@ -310,7 +323,7 @@ def references():
     txt = "\n".join(p.read_text() for p in sorted((HERE.parent / "chapters").glob("*.md")))
     tags = re.findall(r"\\tag\{([\d.]+)\}", txt)
     ok(len(tags) == len(set(tags)), "duplicate tags")
-    alt = "\n".join(p.read_text() for p in (HERE.parent / "alternates").glob("*.md"))
+    alt = "\n".join(p.read_text() for p in (HERE.parent / "lean_route").glob("*.md"))
     for r in set(re.findall(r"\((\d\.\d+)\)", txt + alt)):
         ok(r in tags, f"missing equation ({r})")
     names = set(re.findall(r"\*\*(?:補題|定理|命題|系) (\d\.\d+)", txt))
