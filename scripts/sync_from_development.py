@@ -5,7 +5,8 @@
 
 Copies exactly the modules that `NSP14.Main` imports, directly or indirectly, removes copied
 modules that are no longer needed, and records the source commit in DEVELOPMENT_COMMIT. It does
-not touch Challenge.lean, Solution.lean, NOTICE or the metadata.
+not touch Challenge.lean, Solution.lean, NOTICE, the metadata or the Lean and Mathlib versions, which
+are pinned separately here.
 """
 import pathlib
 import re
@@ -15,7 +16,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 IMPORT = re.compile(r"^(?:public )?(?:meta )?import (?:all )?(NSP14[\w.]*)", re.M)
-EXTRA = ["NSP14/Additive/Kneser_SOURCE_LICENSE", "LICENSE", "lean-toolchain"]
+EXTRA = ["NSP14/Additive/Kneser_SOURCE_LICENSE", "LICENSE"]
 
 
 def git(source, *args):
@@ -44,7 +45,7 @@ def main():
     commit = git(source, "rev-parse", "HEAD")
     (ROOT / "DEVELOPMENT_COMMIT").write_text(commit + "\n", encoding="utf-8")
     print(f"copied {len(needed)} modules from {commit}")
-    print("If the Mathlib revision changed, update lakefile.toml and lake-manifest.json as well.")
+    print("Now run `lake build` and scripts/verify-comparator.sh.")
 
 
 if __name__ == "__main__":

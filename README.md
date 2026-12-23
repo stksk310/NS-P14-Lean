@@ -111,7 +111,8 @@ and the independent kernels that ship with the toolchain.
 `NSP14/` is a copy of the modules needed by the main theorem, taken without changes from
 [NS-P14-Lean](https://github.com/stksk310/NS-P14-Lean) at the commit in
 [`DEVELOPMENT_COMMIT`](DEVELOPMENT_COMMIT). That repository keeps the history, the audits and the
-manuscripts. To bring in a newer version of the proof, run
+manuscripts. The development is pinned to Lean v4.36.0-rc2; this package builds the same files with
+the release v4.36.0 and the matching Mathlib. To bring in a newer version of the proof, run
 
 ```sh
 python3 scripts/sync_from_development.py ../NS-P14-Lean
