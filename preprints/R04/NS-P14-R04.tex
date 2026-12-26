@@ -1,0 +1,2090 @@
+\documentclass[11pt,reqno]{amsart}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\usepackage[a4paper,textwidth=158mm,textheight=238mm,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\hypersetup{pdftitle={Syzygy ranks and extremal Betti numbers of numerical semigroups},pdfauthor={Keisuke Sato}}
+\newcommand{\N}{\mathbb N}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\emergencystretch=1.5em
+\raggedbottom
+\begin{document}
+\title[Syzygy ranks and extremal Betti numbers]{Syzygy ranks and extremal Betti numbers\\ of numerical semigroups}
+\author{Keisuke Sato}
+\address{Independent researcher, Japan}
+\email{stksk310@gmail.com}
+\urladdr{https://orcid.org/0009-0005-4230-0268}
+\subjclass[2020]{Primary 13D02, Secondary 13A30, 13F65, 20M14}
+\keywords{Numerical semigroup, syzygy rank, tangent cone, arithmetic progression, Ap\'ery set}
+\begin{abstract}
+Let the minimal generators of a numerical semigroup lie in a finite arithmetic
+progression starting at its multiplicity. We compare the complete local semigroup
+ring and its tangent cone with the rings obtained by filling the progression.
+Over every field, the ranks of the syzygy modules in the respective minimal
+presentations increase weakly under this completion. The same holds for total
+Betti numbers. Equality at one nonzero target entry in positive degree forces equality
+in every degree and is equivalent to equality of embedding dimensions.
+In the strict case we determine the smallest gaps in individual ranks,
+individual Betti numbers and their sum at fixed target embedding dimension.
+All three minima come from the same family of consecutive progressions.
+With both endpoints required we give a finite reduction for all second
+values and determine the sharp gaps in the last two rows for target
+embedding dimension at least five.
+Taking consecutive integers answers the interval comparison problem of
+Moscariello and Sammartano. We also obtain the sharp width bound conjectured
+by Caviglia, Moscariello and Sammartano and characterize all its extremizers.
+\end{abstract}
+\maketitle
+\section{Introduction}
+How large can the Betti numbers of a monomial curve be if its exponents are
+confined to an arithmetic progression? Even four generators allow arbitrarily
+many defining equations \cite{r2}. Fixing the width, the difference between
+the largest and smallest minimal generators, changes the problem.
+Herzog and Stamate \cite[Conjecture 2.4]{r9} proposed comparing the defining
+equations of the tangent cone with those obtained by filling the interval.
+Moscariello and Sammartano \cite[Problem 14]{r14} asked for the comparison in
+all homological degrees. Lan, Tu and Vu \cite[Theorem 1.1]{r13} proved it in
+embedding dimension three. We show that filling just the missing terms of
+an arithmetic progression suffices. The comparison already holds for the
+ranks of individual differentials in a minimal resolution.
+
+Let $S\ne\N$ be a numerical semigroup, a cofinite submonoid of $\N=\{0,1,\ldots\}$,
+with minimal generators $m=g_1<\cdots<g_e=M$. Thus $m$ is its multiplicity,
+$e$ its embedding dimension and $w=M-m$ its width. Over a field $k$ put
+\[
+ R_S=k[[t^S]],\qquad G_S=\operatorname{gr}_{\mathfrak m} R_S,\qquad
+ \mathfrak m=(t^{g_1},\ldots,t^{g_e}).
+\]
+Use the minimal presentations over $\widehat P_S=k[[X_1,\ldots,X_e]]$
+and $P_S=k[X_1,\ldots,X_e]$, respectively. For either quotient $X$
+write $\beta_i(X)$ for the total Betti number over its presentation ring,
+summed over internal degrees when graded. Put
+\[
+ \mathcal B(X)=\sum_{i\ge0}\beta_i(X)z^i,\qquad
+ c_i(X)=\sum_{j=0}^i(-1)^{i-j}\beta_j(X).
+\]
+Since $X$ has rank zero over its presentation ring, $c_i$ is the rank of the
+image of the differential from degree $i+1$ to degree $i$, by tensoring
+the resolution with the fraction field. In particular $c_0=1$ and
+$\mathcal B(X)/(1+z)=\sum c_i(X)z^i$. For polynomials write
+\[
+ f\preceq_*g\quad\Longleftrightarrow\quad
+ g-f\in(1+z)\N[z].
+\]
+This order compares syzygy ranks. Since $\beta_i=c_{i-1}+c_i$ for $i\ge1$,
+it also compares Betti numbers coefficientwise.
+
+\begin{theorem}\label{thm:main}
+Suppose all the minimal generators of $S$ belong to
+$\{m,m+b,\ldots,m+Lb\}$, where $b,L$ are positive integers. Put
+\[
+ T=\langle m,m+b,\ldots,m+Lb\rangle,\qquad v=\min(L,m-1).
+\]
+Over every field, using each semigroup's own minimal presentations,
+\[
+ \mathcal B(R_S)\preceq_*\mathcal B(G_S)
+ \preceq_*\mathcal B(G_T)=\mathcal B(R_T).
+\]
+If $e=v+1$, the four polynomials coincide. Otherwise $e\le v$, $v\ge2$
+and, for $X=R_S$ or $G_S$, write
+\[
+ \Delta=\mathcal B(G_T)-\mathcal B(X),\qquad
+ \Delta c_i=c_i(G_T)-c_i(X),\qquad \Delta\beta_i=[z^i]\Delta .
+\]
+Then
+\begin{equation}\label{eq:bounds}
+ \begin{aligned}
+ \Delta c_i&\ge\binom{v-2}{i-1} &&(1\le i<v),\\
+ \Delta\beta_i&\ge\min\left\{\binom v{i-1},\binom vi\right\}
+                                      &&(1\le i\le v),\\
+ \Delta(1)&\ge v\binom{v-1}{\lfloor(v-1)/2\rfloor}. &&
+ \end{aligned}
+\end{equation}
+For every fixed $v\ge2$, each bound is attained for either choice of $X$
+among all such containments with $e\le v$.
+Moreover, if $e<v$, the source already satisfies
+\begin{equation}\label{eq:intermediate}
+ \mathcal B(G_S)\preceq_* T_v(z):=1+\sum_{i\ge1}i\binom v{i+1}z^i .
+\end{equation}
+Here $c_i(G_S)<[z^i](T_v/(1+z))$ for $2\le i\le v-2$.
+\end{theorem}
+
+Agreement with one nonzero entry of $G_T$ in positive degree forces
+full equality. The first $v+1$ terms minimally generate $T$.
+Example~\ref{ex:attain} shows that \eqref{eq:intermediate} can be an
+equality in degree one.
+
+Minimizers can differ. For $v=6$ the minimum Betti gaps $(1,6,15,15,6,1)$ sum to $44$, yet the least
+possible sum is $60$. It is attained by $S=\langle46,\ldots,51\rangle$
+and $T=\langle46,\ldots,52\rangle$ with gaps $(3,12,15,15,12,3)$.
+This progression extends past $M$. Requiring both endpoints to be
+minimal raises the least sum gap to $108$ over $\mathbb Q$
+(Section~\ref{sec:fixed}).
+
+\begin{corollary}\label{cor:interval}
+Let $\widetilde S=\langle m,m+1,\ldots,M\rangle$. Then
+$\beta_i(G_S)\le\beta_i(G_{\widetilde S})$ for all $i\ge0$.
+For $X=G_S$ or $R_S$, equality $\beta_i(X)=\beta_i(G_{\widetilde S})$
+for some $1\le i\le\min(w,m-1)$ holds exactly when $e=\min(w+1,m)$.
+\end{corollary}
+\begin{proof}
+Take $b=1$ and $L=w$ in Theorem~\ref{thm:main}.
+For $S=\N$, the interval comparison holds separately by identity.
+\end{proof}
+
+Caviglia, Moscariello and Sammartano \cite[Conjecture 1.3 and Theorems 1.4--1.5]{r4}
+gave a general width bound, proposed the following sharp bound for $R_S$
+and proved it for four generators of width at least $40$.
+\begin{corollary}\label{cor:width}
+For $i\ge1$,
+\[
+ \beta_i(R_S)\le\beta_i(G_S)\le i\binom{w+1}{i+1}.
+\]
+For either ring, equality with the last expression for some $1\le i\le w$
+holds if and only if
+\[
+ S=\langle m,m+1,\ldots,m+w\rangle\quad\text{and}\quad w\mid(m-1).
+\]
+Both rings then attain the bound in every positive degree.
+\end{corollary}
+
+The smallest progression bound in Theorem~\ref{thm:main} is obtained with
+\[
+ d=\gcd(g_2-m,\ldots,g_e-m),\qquad b=d,\qquad L=u:=w/d .
+\]
+For example, the shortest progression for $\langle7,9,13,15\rangle$
+adds only $11$. The resulting first Betti number is $8$, compared with $21$ for
+the interval completion. Strictness gives $\beta_1(G_S)\le7$.
+Corollary~\ref{cor:fixed} gives exact maxima with both endpoints prescribed.
+For $v\ge3$, Section~\ref{sec:fixed} determines the second values
+in closed form when $L=m-1$ and for the last two rows when $L<m-1$. Theorem~\ref{thm:finite}
+gives a finite reduction for all rows, uniform in the endpoints.
+
+\subsection*{Proof strategy}
+Section~\ref{sec:reduction} expresses the three minima through a single
+one-parameter family. The normalized estimate in
+Section~\ref{sec:transfer} compares all ranks with the same square-zero
+algebra. Its two applications use the jumps of the order function along
+residue classes (Section~\ref{sec:ordinary}) and the lengths of words
+between the two endpoint generators (Sections~\ref{sec:endpoint}
+and~\ref{sec:strict}). When just one term is missing, two explicit
+Koszul cycles and an exact socle count yield the bounds in Section~\ref{sec:one}.
+The original interval inequality in Corollary~\ref{cor:interval} has a
+separate Lean proof. Appendix~\ref{sec:lean} gives its exact scope.
+
+\subsection*{AI Declaration}
+Generative AI was used substantially in the mathematical research and writing.
+OpenAI ChatGPT 6 Astra Pro explored and constructed candidate proofs.
+OpenAI GPT-6 with the extra high reasoning setting audited arguments
+and exceptional cases. OpenAI ChatGPT Work with GPT-6.1 Sol Ultra was
+used for later proof construction, refinement, integration and audit.
+OpenAI Codex with GPT-6.1 Sol (high and Ultra) refined proofs, developed
+the Lean formalization and prepared an earlier manuscript.
+Anthropic Claude Opus 5.5 (\texttt{claude-opus-5-5}) and Google Gemini
+through Antigravity (reported as Gemini 4 Neon High) reviewed earlier
+versions of the interval comparison and its exposition. OpenAI Codex with
+GPT-6.2 Sol integrated editorial reviews. OpenAI Codex (GPT-6) also
+developed the progression comparison, sharp gaps, rank estimates and
+fixed-endpoint results, checked arguments, implemented finite computations
+and rewrote the manuscript.
+
+The author selected the problem, designed and supervised the iterative
+workflow of AI proof development and review, and directed the simplification
+and presentation of the arguments. AI contributions included mathematical
+reasoning and proof development. The author has not independently verified
+every technical step without AI assistance. These checks do not constitute
+independent human peer review. The author remains responsible for the
+manuscript and the accuracy of this declaration.
+\section{Arithmetic targets and sharp gaps}\label{sec:reduction}
+We set $\binom nj=0$ for $j<0$ or $j>n$ when $n\ge0$. We use the arXiv
+numbering where a version is specified in the references.
+
+\subsection{Coordinates and the local comparison}
+For $s\in S$ write $\operatorname{ord}(s)$ for the largest length of
+an expression in the minimal generators, with $\operatorname{ord}(0)=0$.
+The Ap\'ery set $\operatorname{Ap}(S,m)=S\setminus(m+S)$ contains the
+least element in each residue class modulo $m$. Every $s$ is uniquely
+$\omega+jm$ with $\omega$ in this set and $j\ge0$.
+The initial forms $[s]$ of $t^s$ form a basis of $G_S$ in their respective
+degrees $\operatorname{ord}(s)$. Indeed $\mathfrak m^n$ consists of all
+series supported on exponents of order at least $n$. To see this, group
+the terms by a dividing product of $n$ generators. There are only finitely
+many such products. In degree $n$ only exponents with $j\le n$ contribute.
+Products satisfy $[s][s']=[s+s']$ if orders add and are zero otherwise.
+This description also gives the associated graded ring of $k[t^S]$ at its
+positive monomial ideal and commutes with extension of the coefficient field.
+Such extensions preserve minimal graded resolutions by flatness and the
+criterion of minimality on matrix entries.
+
+\begin{lemma}\label{lem:local}
+We have $\mathcal B(R_S)\preceq_*\mathcal B(G_S)$.
+\end{lemma}
+\begin{proof}
+Filter the Koszul complex on the generators of $\mathfrak m$ by
+$F^pK_j=\mathfrak m^{\max(p-j,0)}K_j$. The associated graded complex is the
+Koszul complex on the initial forms. Its homology computes the graded Tor of
+$G_S$ over $P_S$, and the spectral sequence converges to the associated
+graded of the Tor of $R_S$ over $\widehat P_S$. Convergence follows since
+the complex is bounded and the filtration is complete and separated, with
+finite-dimensional first page. Each differential of rank $r$ from total degree $i+1$ to $i$ removes
+$r z^i(1+z)$ from the dimension polynomial. Summing proves the assertion.
+\end{proof}
+
+We will also use regular reduction. If a presentation variable acts
+regularly on a module, reducing modulo that variable preserves its Betti
+numbers over the reduced presentation ring. Indeed, regularity kills
+higher Tor with the reduced ring and the resulting resolution remains
+minimal.
+
+\begin{example}\label{ex:jump}
+For $S=\langle5,6,13\rangle$ the three polynomials, after division by
+$1+z$, are
+\[
+\begin{array}{c|l}
+ R_S&1+2z\\
+ G_S&1+3z+z^2\\
+ G_{\widetilde S}&1+9z+11z^2+4z^3 .
+\end{array}
+\]
+The Ap\'ery set $\{0,6,12,13,19\}$ shows that
+$R_S/(t^5)\simeq k[y,v]/(y^3,y^2v,v^2)$.
+The quotient has three relations and socle dimension two. In the tangent
+cone the first variable $x$ annihilates $v$. In fact
+\[
+ G_S=k[x,y,v]/(xv,v^2,y^2v,y^5).
+\]
+The four monomials vanish by replacing exponents $18,26,25,30$ with
+$3\cdot6,4\cdot5+6,5\cdot5,6\cdot5$, respectively. The replacements
+increase length, and the remaining words $x^a y^b$ ($0\le b<5$), $v,yv$
+have distinct numerical exponents. Repeated replacement terminates since
+length is bounded at fixed exponent. Hence each remaining word is the
+unique terminal word for its exponent and has maximal length.
+These words give a basis, with socle spanned
+by $yv$. Thus $\beta_1=4$ and $\beta_3=1$ by the defining relations and
+top Koszul homology. The Euler identity gives $\beta_2=4$.
+The last row follows from \eqref{eq:F} below.
+\end{example}
+
+\subsection{The arithmetic progression}
+The hypotheses on $T$ give $\gcd(m,b)=1$. A decomposition
+$m+jb=\ell m+Jb$ with $\ell\ge2$ and $J\ge0$ would give
+$b\mid\ell-1$ and $j\ge m$. Thus terms with $j<m$ are indecomposable.
+For $j\ge m$ use
+$m+jb=(m+(j-m)b)+bm$. Thus $T$ has $v+1$ minimal generators.
+Writing $D=v-((m-1)\bmod v)$, we have, for $i\ge1$,
+\begin{equation}\label{eq:F}
+ \beta_i(G_T)=\beta_i(R_T)=F_i(m,v)
+ :=i\binom v{i+1}+
+ \begin{cases}
+ (D+1-i)\binom v{i-1},&i\le D,\\
+ (i-D)\binom vi,&i>D .
+ \end{cases}
+\end{equation}
+This is the arithmetic-sequence formula \cite[Theorem 4.1]{r7} together with
+the tangent-cone comparison \cite[Proposition 2.5]{r9}. We give a direct
+proof because the two terms in the correction have a useful interpretation
+as a kernel and a cokernel.
+
+\begin{proof}[Proof of \eqref{eq:F}]
+For $v=1$ both presentations are hypersurfaces. Suppose $v\ge2$.
+Words of length $n$ have exponents $nm+jb$ for every $0\le j\le nv$.
+Replacing $j\ge m$ by $j-m$ increases $n$ by $b$ and preserves feasibility.
+The representation with $0\le j<m$ is unique by coprimality and has maximal
+length. Thus $[m]$ is regular and the Ap\'ery representatives are
+$\lceil j/v\rceil m+jb$, $0\le j<m$. Reducing the local ring and its cone
+by their first variables yields the same algebra. Its basis consists of
+$E_j$ for $0\le j<m$, in degrees $\lceil j/v\rceil$, with
+$E_jE_l=E_{j+l}$ when $j+l<m$ and degrees add, and zero otherwise.
+Indeed a carry modulo $m$ or a failure of degree additivity puts the
+exponent outside the Ap\'ery set.
+
+First omit the cutoff $j<m$. The same degree rule on all $E_j$, $j\ge0$,
+defines an algebra $B$ with unit $E_0$ (associativity follows from
+subadditivity of the ceiling). Let $N$ be the ideal spanned by $E_j$ for
+$j\ge m$. We seek the Betti numbers of $B/N$ over $k[X_1,\ldots,X_v]$,
+where $X_a$ acts as $E_a$. Multiplication by $X_v$ shifts the index by $v$
+on $B$ and on $N$, so their Betti numbers can be computed modulo $X_v$.
+The algebra $B/X_v B$ is square-zero in positive degrees, of length $v$.
+Its Koszul differentials are injective on wedges of positive size with
+constant coefficients and vanish on linear coefficients. Thus for $i>0$
+its Tor has dimension $i\binom v{i+1}$ in internal degree $i+1$ only.
+Since $N$ starts in degree at least two, the maps from its Tor to that of
+$B$ are zero in all degrees. Consequently
+$\beta_i(B/N)=\beta_i(B)+\beta_{i-1}(N)$ for $i>0$.
+
+The basis $F_s=E_{m+s}$ of $N/X_vN$, $0\le s<v$, splits into the spaces
+$V$ for $s<D$ and $W$ for $s\ge D$. The only nonzero products are
+\[
+ X_aF_s=F_{s+a}\qquad(s<D\le s+a<v).
+\]
+Let $U$ be the span of $X_1,\ldots,X_{v-1}$. We claim that the only
+potentially nonzero block of the Koszul differential,
+\[
+ \delta_i\colon V\otimes\bigwedge^i U\longrightarrow
+ W\otimes\bigwedge^{i-1} U,
+\]
+has maximal rank. We may extend the field. Choose $v-1$ distinct nonzero
+scalars $\alpha_j$. The forms $L_j=\sum_{a=1}^{v-1}\alpha_j^aX_a$ are a
+basis of $U$, and multiplication by $L_j$ on $V$ is the outer product
+\[
+ w_j\varphi_j,\qquad
+ w_j=(\alpha_j^t)_{D\le t<v},\qquad
+ \varphi_j=(\alpha_j^{-s})_{0\le s<D}.
+\]
+By Vandermonde determinants up to $v-D$ of the vectors and up to $D$ of
+the covectors are linearly independent.
+
+If $1\le i\le D$, fix a wedge $I$ of size $i-1$ and any $j\notin I$.
+In the column for $I\cup\{j\}$ choose a coefficient in $V$ killed by all
+$\varphi_l$ for $l\in I$ and taking value one under $\varphi_j$.
+This produces only $\pm w_j$ in row $I$. The $v-i$ available vectors
+span $W$, proving surjectivity. If $D<i\le v$, each row receives at most
+$v-i\le v-D$ independent directions. A kernel element must therefore
+have its coefficient at each wedge killed by all $i$ corresponding
+covectors. These span $V^*$, proving injectivity.
+
+The source dimension minus the target dimension is
+$(D-i)\binom vi$. Thus $\beta_{i-1}(N)$ is the sum of
+$\dim\ker\delta_{i-1}$ and $\dim\operatorname{coker}\delta_i$,
+with zero exterior powers outside the range. These dimensions are
+$(D+1-i)_+\binom v{i-1}$ and $(i-D)_+\binom vi$, respectively,
+where $x_+=\max(x,0)$. This proves \eqref{eq:F}.
+\end{proof}
+
+\subsection{Interlacing of the target ranks}
+Write $T_n(z)=1+\sum_{i\ge1}i\binom n{i+1}z^i$ and, for $n\ge2$, put
+\[
+ \theta_i(n)=[z^i]\frac{T_n(z)}{1+z}
+ =n\binom{n-2}i-\binom{n-1}{i+1}.
+\]
+Here $[z^i]$ extracts a coefficient. The preceding proof gives a particularly
+simple identity. Before taking homology, the Koszul complex of $N/X_vN$
+has dimension polynomial $v(1+z)^{v-1}$. Since
+$T_{v+1}-T_v=vz(1+z)^{v-1}$, the ranks removed in adjacent degrees give
+\begin{equation}\label{eq:deficit}
+ \frac{T_{v+1}-\mathcal B(G_T)}{1+z}
+ =\sum_{i=1}^{v-1}\operatorname{rank}\delta_i\,z^i,\qquad
+ \operatorname{rank}\delta_i=\min\left\{D\binom{v-1}i,
+ (v-D)\binom{v-1}{i-1}\right\}.
+\end{equation}
+For $1\le i<v$ this minimum of two affine functions is largest at $D=i$
+and vanishes only at $D=v$. Subtracting it from $\theta_i(v+1)$ gives
+\begin{align}
+ f_i(m,v):=c_i(G_T)&=A_i(v)+(D-i)_+\binom{v-1}{i-1}+(i-D)_+\binom{v-1}i,\label{eq:Fmin}\\
+ A_i(v)&=\theta_i(v)+\binom{v-2}{i-1}
+        = i\binom{v-1}{i+1}+\binom{v-1}i.\notag
+\end{align}
+In particular the target ranks interlace strictly on the left,
+\begin{equation}\label{eq:interlace}
+ \theta_i(v)< f_i(m,v)\le\theta_i(v+1)\qquad(1\le i<v),
+\end{equation}
+with equality on the right exactly when $D=v$. For $v=1$ the
+polynomial is simply $T_2$. Thus increasing $v$ strictly increases every
+nonconstant syzygy coefficient in the support of the larger target.
+
+\subsection{Three minima in a single family}\label{sec:min}
+Assume $e\le v$ and write $P_{v,D}=\mathcal B(G_T)$.
+For each of the functionals $\Psi(F)=[z^i](F/(1+z))$, $[z^i]F$ or $F(1)$
+in the ranges of Theorem~\ref{thm:main}, the sharpness assertion amounts to
+\begin{equation}\label{eq:min}
+ \min_{\substack{\text{containments at fixed }v\\ e\le v}}\Psi(\Delta)
+     =\min_{1\le D\le v}\Psi(P_{v,D}-T_v).
+\end{equation}
+To separate the arithmetic from the contribution of $X$, set
+$E_i=c_i(X)-\theta_i(v)$. We have $E_0=0$ and $E_i=0$ for $i\ge v$
+by rank zero and the length of the Koszul complex. From \eqref{eq:Fmin}
+and \eqref{eq:F},
+\begin{align}
+ \Delta c_i+E_i
+ &=\binom{v-2}{i-1}+(D-i)_+\binom{v-1}{i-1}
+                         +(i-D)_+\binom{v-1}i, \label{eq:cgap}\\
+ \Delta\beta_i+E_i+E_{i-1}
+ &=(D+1-i)_+\binom v{i-1}+(i-D)_+\binom vi,\label{eq:bgap}\\
+ \Delta(1)+2\sum_{i\ge1}E_i
+ &=K_v(D):=\sum_{j=0}^v|D-j|\binom vj .\label{eq:sumgap}
+\end{align}
+The first two right sides are minimized at $D=i$ and at one of
+$D=i,i-1$, respectively, retaining only admissible values. The last
+is minimized at a binomial median since
+$K_v(D+1)-K_v(D)=2\sum_{j\le D}\binom vj-2^v$.
+By symmetry its minimum equals the value at $v/2$, using linear
+interpolation for odd $v$. Sum
+$(v-2j)\binom vj=v(\binom{v-1}j-\binom{v-1}{j-1})$
+over $0\le j<v/2$ to get the last bound in \eqref{eq:bounds}.
+
+For each $1\le D\le v$ take
+\begin{equation}\label{eq:witness}
+ m=1+(v-1)(v+D),\quad
+ S=\langle m,\ldots,m+v-1\rangle,\quad T=\langle m,\ldots,m+v\rangle
+\end{equation}
+with consecutive generators. We have $m>v$, $v-1\mid m-1$ and
+$m-1\equiv-D\bmod v$. By \eqref{eq:F} both source rings have polynomial
+$T_v$. This realizes every candidate on the right of \eqref{eq:min}.
+
+The issue is that some $E_i$ may be positive. By Lemma~\ref{lem:local}
+we need only treat $X=G_S$. In particular it suffices to prove
+\begin{equation}\label{eq:easy}
+ \mathcal B(G_S)\preceq_*T_v,\qquad\text{equivalently}\qquad
+ E_i\le0\quad\text{for all }i.
+\end{equation}
+We will prove this stronger comparison whenever $e<v$. For $e=v$
+it can fail, as Example~\ref{ex:weight} shows.
+\subsection{Reduction to the shortest progression}
+Put $h=\min(u,m-1)$. Since $b\mid d$ and $L\ge w/b\ge u$, we have $h\le v$.
+Counting distinct offsets gives $e\le u+1$, and the $e-1$ generators above
+$m$ occupy distinct nonzero residues in the Ap\'ery set. Hence $e\le h+1$.
+If $e=h+1$ and $h=u$, the progression of step $d$ is full.
+If $e=m$, the Ap\'ery set consists of zero and the other $m-1$ generators.
+Every sum of two of the latter can be rewritten with at least one $m$
+without shortening the expression. Repetition terminates since the number
+of copies of $m$ increases. The result is the unique Ap\'ery decomposition,
+so $\operatorname{ord}(s+m)=\operatorname{ord}(s)+1$. Thus $[m]$ is regular.
+Reducing $R_S$ modulo $t^m$ and $G_S$ modulo $[m]$ gives in each case the
+square-zero algebra on $m-1$ variables. This has Betti polynomial $T_m$ by the calculation in the proof of \eqref{eq:F}.
+This agrees with \eqref{eq:F} at $v=m-1$.
+
+First take $v=h$ with $e\le h$. Then $e\ge3$, since two generators give
+$u=1$. Sections~\ref{sec:ordinary} and~\ref{sec:strict} will give
+\eqref{eq:easy} when $e<v$. For $e=v$ we treat $v=m-1$ in
+Section~\ref{sec:ordinary} and $v=u<m-1$ in Section~\ref{sec:one}.
+This proves the theorem for the shortest progression. If $h<v$,
+apply the comparison already obtained at $h$, including its equality case.
+By \eqref{eq:interlace},
+\[
+ \mathcal B(G_S)\preceq_*\mathcal B(G_{\langle m,m+d,\ldots,m+ud\rangle})
+ \preceq_* T_{h+1}\preceq_*T_v .
+\]
+All $E_i$ are then nonpositive. If $e<v$, the comparison with
+$\theta_i(v)$ is strict for $2\le i\le v-2$. For $h\le v-2$ this
+follows from $T_{h+1}\preceq_* T_{v-1}$ and the first difference
+of $T_v$. For $h=v-1$ use strict comparison at $h$ since $e\le h$.
+When $h=v$ itself, Propositions~\ref{prop:ordinary} and~\ref{prop:strict}
+give the strict ranks, using $c_i(G_S)=0$ for $i\ge e$.
+
+\begin{proof}[Proof of Corollary~\ref{cor:width} from Theorem~\ref{thm:main}]
+With $v=\min(w,m-1)$ the upper bound follows from
+$\mathcal B(G_{\widetilde S})\preceq_* T_{v+1}\preceq_* T_{w+1}$.
+Equality in a positive target degree requires $v=w$ by strict binomial
+growth, $e=w+1$ by Theorem~\ref{thm:main}, and $D=w$ by
+\eqref{eq:interlace} (automatic for $w=1$). Equivalently all offsets
+occur and $w\mid(m-1)$. The converse follows from \eqref{eq:F}.
+\end{proof}
+\subsection{Prescribed endpoints}
+Filling a progression can make its last term redundant. The bound is
+nevertheless sharp with both endpoints fixed.
+
+\begin{corollary}\label{cor:fixed}
+Fix $m\ge2$ and $b,L\ge1$. Consider the numerical semigroups whose minimal
+generators lie in $\{m,m+b,\ldots,m+Lb\}$ and include both endpoints.
+This class is nonempty exactly when $\gcd(m,b)=1$ and $m\nmid L$.
+In that case the maximum Betti polynomial of either ring in the order
+$\preceq_*$ is $\mathcal B(G_T)$ of Theorem~\ref{thm:main}.
+The maximizers are precisely the members of embedding dimension $v+1$.
+In particular $b=1$, $L=w$ gives the exact maxima at fixed multiplicity
+and width.
+\end{corollary}
+\begin{proof}
+The conditions are necessary by coprimality and minimality of the last
+term. For $L<m$ take $T$. For $L\ge m$ take $m$ and the terms $m+jb$
+with $L-m<j\le L$ and $m\nmid j$. These $m-1$ indices represent all
+nonzero residues modulo $m$, so the generators have gcd one. A decomposition
+$m+jb=\ell m+Jb$ with $\ell\ge2$ would require $J\le j-m\le L-m$.
+No positive chosen index can occur in $J$, while $J=0$ would imply
+$m\mid j$. Hence all $m$ generators are minimal and the theorem applies.
+\end{proof}
+For instance, at $m=4$, $w=7$ the interval completion drops the last term
+$11$, but $\langle4,9,10,11\rangle$ attains its entire Betti sequence.
+
+For the problems in \cite[\S3]{r14}, the minimal number of relations is
+$\beta_1(R_S)$. Indeed, in each numerical degree connect factorizations
+sharing a generator. Within a component the corresponding binomials follow
+from lower degrees by removing shared generators along a path. Joining the
+components requires a spanning tree, so the numbers of minimal relations
+and of minimal binomial generators agree. Completion preserves the latter
+number by reduction modulo the maximal ideal. At width $w\ge1$ its maximum $\binom{w+1}2$ is realized
+by $m=w+1$ with consecutive generators (Problem 7).
+The interval comparison and its first degree give Problems 14 and 8,
+and the local comparison gives Problems 12 and 10. The width bounds
+give Problems 9, 11, 13 and 15. For $w=0$ the sole case $S=\N$ has
+no relations and no positive Betti numbers.
+\section{A common Koszul comparison}\label{sec:transfer}
+The two reductions use different sets of variables. In both, a finite
+quotient estimates zeroth homology and consecutive cancellations account
+for the action of the remaining variables.
+Write $\mathcal B_A$ and $c_i^A$ when specifying the ring.
+
+Let $A=k[\mathbf x]$, $U=k[\mathbf y]$ with $a$ and $q$ variables respectively. Suppose that $G$
+is a graded $A\otimes_k U$-module, finite and of rank zero over $A$. Put
+$H_j=H_j(\mathbf x;G)$, $h_j=\dim_k H_j$ and $c_j=\sum_{\ell=0}^j(-1)^{j-\ell}h_\ell$.
+Choose a graded $U$-linear surjection $Q\twoheadrightarrow H_0$
+with $P=\dim_k Q<\infty$.
+If $N$ is a finite-dimensional $U$-module, define
+\[
+ \rho_N(z)=\sum_{p\ge1}\operatorname{rank}_k\bigl(\partial_p\colon K_p(\mathbf y;N)\to
+ K_{p-1}(\mathbf y;N)\bigr)z^{p-1}.
+\]
+
+\begin{lemma}\label{lem:transfer} There is a polynomial $E\in\N[z]$ such that
+\begin{align}
+ \mathcal B_{A\otimes U}(G) + (1+z)\left(E+\sum_{j\ge1}z^j\rho_{H_j}\right)
+ &=\mathcal B_U(Q)+Pz(1+z)^q \notag\\[-3pt]
+ &\quad +(1+z)^{q+1}\sum_{j\ge1}c_jz^j .\label{eq:transfer}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Filtering the double Koszul
+complex gives $\mathcal B_{A\otimes U}(G)\preceq_*\sum_j z^j\mathcal B_U(H_j)$.
+Indeed, after the page of iterated homology, every differential cancels equal
+dimensions in consecutive total degrees. All $H_j$ are finite-dimensional by
+finiteness over $A$. For $K=\ker(Q\to H_0)$, the Tor sequence gives
+\[
+ \mathcal B_U(H_0)\preceq_*\mathcal B_U(Q)+z\mathcal B_U(K).
+\]
+The difference on the right minus the left is $(1+z)$ times the series of
+ranks of $\operatorname{Tor}_p^U(K,k)\to\operatorname{Tor}_p^U(Q,k)$ in degrees $p$.
+Now use $\mathcal B_U(N)=(\dim_k N)(1+z)^q-(1+z)\rho_N$ for $K$ and each $H_j$,
+$j>0$. As $G$ has $A$-rank zero, $c_a=0$ and
+$\sum h_jz^j=(1+z)\sum c_jz^j$. Substituting $\dim_k K=P-h_0$ proves \eqref{eq:transfer}.
+\end{proof}
+
+
+\subsection{Subtracting the square-zero case}
+We now put both applications of \eqref{eq:transfer} on the same scale.
+Take $a\ge2$, $a+q=e$ and $Q$ a standard graded Artinian quotient with
+$\dim Q_1=q$. Let $G$ be our cone, in coordinates adapted to this splitting.
+For $1\le j<a$ put
+\[
+ L_j^0=\sum_{\ell=0}^{a-3}(q+2+\ell)\binom{\ell}{j-1},\qquad
+ \rho_i=[z^i]\sum_{j\ge1}z^j\rho_{H_j}.
+\]
+The empty sum is zero. For $i\ge1$ the transfer gives
+\begin{align}
+ c_i(G)-\theta_i(e)+\rho_i
+ &\le c_i^U(Q)-\theta_i(q+1)
+       +(P-q-1)\binom{q-1}{i-1}\notag\\
+ &\qquad+\sum_{j=1}^{a-1}(c_j-L_j^0)\binom q{i-j}.
+ \label{eq:common}
+\end{align}
+If $q=0$, omit the entire first line on the right. Indeed in that case
+$Q=k$ and $\mathcal B_U(Q)+Pz=1+z=T_2$.
+For $q>0$ replacing $Q$ by the square-zero quotient in the first two
+terms on the right of \eqref{eq:transfer} gives
+$T_{q+1}+(q+1)z(1+z)^q=T_{q+2}$. In either case summing the first
+differences of $T_n$ gives
+$T_e-T_{q+2}=(1+z)^{q+1}\sum_{j=1}^{a-1}L_j^0 z^j$.
+This proves \eqref{eq:common}.
+
+For $v\ge e$, the same scalar controls the available increase in every
+rank, with a binomial factor depending on $i$.
+\begin{equation}\label{eq:scalar}
+ \theta_i(v)-\theta_i(e)
+ =\sum_{n=e}^{v-1}n\binom{n-2}{i-1}
+ \ \ge\ M_{e,v}\binom{e-2}{i-1},\qquad
+ M_{e,v}=\binom v2-\binom e2 .
+\end{equation}
+For instance, if the first line on the right of \eqref{eq:common} vanishes
+and $c_j-L_j^0\le\Phi\binom{a-2}{j-1}$, Vandermonde's identity gives
+$c_i(G)-\theta_i(e)\le\Phi\binom{e-2}{i-1}$.
+For $a=2$ only $c_1$ occurs and it already has the desired multiplier.
+These are precisely the two situations below.
+
+\subsection{A rank estimate for truncations}
+For any module we use $c_i^P=[z^i](\mathcal B_P/(1+z))$, taking the
+quotient as a formal power series if necessary.
+
+\begin{lemma}\label{lem:harmonic}
+Let $Z$ be a finite-length graded module over a polynomial ring $P$ in
+$r\ge1$ variables, generated in degrees at most $b$. Put $h_n=\dim_k Z_n$.
+For $\ell\ge b$, $c_0^P(Z_{\ge\ell})=h_\ell$ and
+\[
+ c_j^P(Z_{\ge\ell})\le\binom{r-1}j
+ \left(h_\ell+\sum_{n>\ell}\frac{j}{n-b+j}h_n\right)
+ \qquad(1\le j\le r).
+\]
+In the Koszul complex of $Z$, the rank of the differential into
+$Z_n\otimes\bigwedge^j k^r$ is at least
+$\binom{r-1}j h_n(n-b)/(n-b+j)$ for $n>b$.
+\end{lemma}
+\begin{proof}
+Take a homogeneous free cover with generator degrees $d\le b$ and fix a
+monomial order. The standard monomials for the kernel give a basis of $Z$
+closed under division in each component. Label a Koszul vector $\eta e_F$
+by the free-module monomial $\eta\prod_{v\in F}Y_v$, with $Y_v$ the
+variables. Reduction to standard terms can only decrease this label.
+In each internal degree the matrix is block triangular. Its diagonal
+blocks are the matrices for the quotient by the initial module, since
+only standard products keep their label. Maximal nonsingular minors in
+the separate blocks combine into a block triangular minor with nonzero
+determinant. It therefore suffices to give lower bounds in those blocks.
+
+Fix a component of degree $d$ and a label with exponent vector $\alpha$
+of size $n-d+j$. For $v$ in its support, every row $(\eta,F)$ with
+$v\notin F$ pairs with the column $(\eta/Y_v,F\cup\{v\})$.
+This is a diagonal minor with unit entries up to sign, since every other
+term of these columns has wedge containing $v$. Average these lower bounds
+with weights $\alpha_v/(n-d+j)$. The contribution of a row is
+$\sum_{v\notin F}\deg_v(\eta)/(n-d+j)$. Summed over all wedges for a
+fixed $\eta$, it is
+\[
+ \binom{r-1}j\frac{n-d}{n-d+j}\ \ge\
+ \binom{r-1}j\frac{n-b}{n-b+j}.
+\]
+This numerical averaging proves the rank assertion over any field.
+
+The truncation is generated in degree $\ell$. Its differentials into
+coefficient degrees $n>\ell$ are unchanged. Alternating the chain
+dimensions less the adjacent differential ranks gives
+$c_j^P(Z_{\ge\ell})=\binom{r-1}j\dim Z_{\ge\ell}
+-\operatorname{rank}\partial_{j+1}$, which proves the bound.
+\end{proof}
+
+We include a short proof of the quadratic case of Green's restriction bound
+\cite{r8,r3} used in Sections~\ref{sec:ordinary} and~\ref{sec:strict}.
+
+\begin{lemma}\label{lem:cut}
+Let $B'$ be a standard graded algebra over an infinite field with
+$\dim_k B'_1<\infty$. If $\binom{p+1}2\le a=\dim_k B'_2<\binom{p+2}2$,
+then $p$ independent linear forms suffice to kill degree two in the quotient.
+\end{lemma}
+\begin{proof}
+Assume $a>0$. Let $V'=B'_1$, $W'=B'_2$ and $\mu_y\colon V'\to W'$ be
+multiplication by $y\in V'$. For general $x'\in V'$ the rank $l$ of $\mu_{x'}$
+is maximal, and $(x')^2\ne0$ if any square is nonzero.
+For every $y$, $\mu_y(\ker\mu_{x'})\subseteq\operatorname{im}\mu_{x'}$.
+Indeed, in bases putting $\mu_{x'}$ in identity-block form, the coefficients
+of $t$ in the minors of size $l+1$ of $\mu_{x'}+t\mu_y$ bordering that block
+are exactly the entries from the kernel to the cokernel. All these minors
+vanish identically by maximality and infinitude of the field.
+
+Thus products in $W'/x'V'$ factor through the $l$-dimensional space
+$V'/\ker\mu_{x'}$. If $(x')^2\ne0$, the nonzero class of $x'$ can be omitted
+from a basis when forming such products. Otherwise all squares vanish.
+In either case at most $\binom l2$ products span the quotient.
+Hence $a\le\binom{l+1}2$. Writing $a=\binom{p+1}2+b$, $0\le b\le p$,
+gives $l\ge p$ and even $l>p$ if $b>0$. Thus $a-l<\binom{p+1}2$.
+Induct from $a=0$, extending the forms if needed since $\dim V'\ge p$.
+\end{proof}
+\section{The multiplicity estimate}\label{sec:ordinary}
+\begin{proposition}\label{prop:ordinary}
+Let $3\le e<m$, $v=m-1$ and $G=G_S$. For $e<v$ we have
+$c_i(G)\le\theta_i(v)$ for every $i$, strictly for $1\le i\le v-2$.
+For $e=v$ we have
+$c_i(G)\le\theta_i(v)+\binom{v-2}{i-1}$ for $i\ge1$.
+\end{proposition}
+
+Put $\delta=m-e$, $B=m-1$ and $V=e+\delta/2-3/2$.
+The $\delta$ nonzero Ap\'ery elements that are not atoms account for
+the difference between $e$ and $m$. We count them together with the
+failures of regularity of $x=[m]$. A single choice of linear forms will
+then control all the relative ranks.
+
+\subsection{The two filtrations}
+Put $A=G/xG$, $T=(0:_G x)$ and $S_0=k[Y_2,\ldots,Y_e]$, with $Y_j$ acting by
+$[g_j]$. Multiplication by $x$ carries $[s]$ to $[s+m]$ or to zero
+according as the order increases by one or by more. Since the sequence
+$\operatorname{ord}(s+jm)-j$ is nondecreasing and bounded above by
+$\lfloor s/m\rfloor$, the latter event occurs only finitely often in
+each residue. Thus $A$ and $T$ have finite length.
+
+Call $\tau$ a terminal if $x[\tau]=0$, and put
+$D(\tau)=\operatorname{ord}(\tau+m)-\operatorname{ord}(\tau)\ge2$.
+The terminals index a basis of $T$. A basis of $A$ consists of the
+Ap\'ery elements and the classes indexed by $\tau+m$ for all terminals
+$\tau$. The latter span an ideal $N$, since adding a generator preserves
+membership in $m+S$. Set $Q=A/N$, $q_s=\dim_k Q_s$, $a=q_2$, and
+$\nu=\max\{s:q_s>0\}$. By standard generation and the Ap\'ery basis,
+\begin{equation}\label{eq:ordQ}
+ q_0=1,\quad q_1=e-1,\quad \sum_{s\ge2}q_s=\delta,\quad
+ 2\le\nu\le\delta+1,\quad A_2\simeq Q_2 .
+\end{equation}
+Indeed $0$ is never a terminal, so $N$ starts in degree at least three.
+
+Filter $T$ by the spans $D_sT$ of terminals with $D(\tau)\ge s$, and
+$N$ by the spans $F_s$ of classes $[\tau+m]$ with $D(\tau)\le s$. Translation
+by $m$ gives $S_0$-module isomorphisms of degree $s$
+\begin{equation}\label{eq:ordstrata}
+ D_sT/D_{s+1}T \ \simeq\ F_s/F_{s-1}.
+\end{equation}
+Indeed, for $\sigma=\tau+g_j$ the two order increments from $\tau$ to
+$\sigma$ and from $\tau+m$ to $\sigma+m$ are at least one. A nonzero action
+on $T$ makes the first increment one, hence $\sigma$ is a terminal with
+$D(\sigma)\ge D(\tau)$. A nonzero action on $N$ makes the second increment
+one and requires $\sigma$ to be a terminal, giving the reverse inequality.
+At equal jumps the increments agree, so the actions coincide on the strata.
+Since the defining ideal of $Q$ in $S_0$ contains all forms of degree
+$\nu+1$, it is generated in degrees at most $\nu+1$. The same holds for
+its image $N$ in $A$. Each basis element of $N$ in these degrees has
+jump at most $\nu$, so $F_\nu=N$ and all jumps are at most $\nu$.
+
+\subsection{A fixed cut and a count by residues}
+
+Extend $k$ to an infinite field if necessary. Take $r$ maximal with
+$a_*:=\binom{r+1}2\le a$. Thus $1\le r\le e-1$ and $a_*\le\delta$.
+Choose independent linear forms $E=(\lambda_1,\ldots,\lambda_r)$
+in $S_0$ with $(A/EA)_2=0$ by Lemma~\ref{lem:cut}.
+Write $P=k[E]$ and $P'=k[x,E]$ for abstract polynomial rings acting by
+the indicated forms. For $2\le s\le\nu$ define
+\[
+ U_s=A/F_{s-1},\quad X_s=(U_s)_{\ge s},\quad
+ M_s=(U_s)_{\ge s+1},\quad K_s=F_s/F_{s-1}.
+\]
+As $F_1=0$ and classes of jump $s$ have degree at least $s+1$, we have
+$X_2=A_{\ge2}$ and exact sequences
+\begin{equation}\label{eq:ordtower}
+ 0\longrightarrow K_s\longrightarrow M_s\longrightarrow X_{s+1}
+ \longrightarrow0,\qquad X_{\nu+1}=0 .
+\end{equation}
+Standard generation gives $(U_s)_n=E(U_s)_{n-1}$ for $n\ge2$.
+Consequently $X_s,M_s$ are generated over $P$ in their bottom degrees,
+with $(X_s)_s=Q_s$ since all remaining classes from $N$ have degree $>s$.
+
+\begin{lemma}\label{lem:ordcount}
+For $H_t=\sum_{s=2}^{\nu}\dim_k(X_s)_{s+t}$,
+\begin{equation}\label{eq:ordH}
+ H_0=\delta,\quad H_t\le B,\quad
+ S_H:=\sum_{t\ge0}H_t\le\delta V,\quad H_1\le\min(B-a,r\delta).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $\omega_\rho$ be the Ap\'ery representative of residue $\rho$ modulo
+$m$ and $s_\rho=\operatorname{ord}(\omega_\rho)$. Let $b_\rho$ be the least
+sum of offsets $g_j-m$, $j>1$, in this residue, using the empty sum for
+zero. Put $L_\rho=(\omega_\rho-b_\rho)/m$. For $\rho\ne0$,
+$1\le s_\rho\le L_\rho$ by minimality of $b_\rho$. In fact
+$\operatorname{ord}(\omega_\rho+nm)=L_\rho+n$ for large $n$, by padding
+a word for $b_\rho$ with copies of $m$. Thus
+\[
+ \sum_{\tau\equiv\rho\bmod m}(D(\tau)-1)=L_\rho-s_\rho
+\]
+by telescoping over the terminals in this residue.
+
+The Ap\'ery representative contributes one to $H_t$ for each
+$t\in[0,s_\rho-2]$. A terminal of degree $l$ and jump $j$ contributes
+through its translate for $2\le s\le j$, hence for $t\in[l,l+j-2]$.
+Empty intervals contribute nothing. Consecutive nonempty intervals are
+separated by at least one unused index, since the first terminal has degree
+at least $s_\rho$ and the next after degree $l$ has degree at least $l+j$.
+Residue zero contributes nothing. This gives $H_t\le B$,
+$S_H=\sum_{\rho\ne0}(L_\rho-1)$ and
+$H_1=\delta-a+\dim_k T_1\le B-a$. Generation of $X_s$ gives
+$H_1\le rH_0=r\delta$.
+
+Finally follow a word for $b_\rho$ through the residues of its prefixes.
+Each prefix minimizes the offset sum in its residue, since a cheaper
+prefix would improve the full word. The residues are distinct because
+the sums increase strictly. Along an edge labelled by $g_j-m$ the Ap\'ery
+minimum gives $L_{\rm next}\le L_{\rm prev}+1$. After the first edge,
+equality on arriving at an atom residue would express that atom as the
+previous nonzero Ap\'ery element plus $g_j$. Each level $2,\ldots,L_\rho$
+is therefore first attained at a distinct nonatom residue. Ordering the
+nonzero residues by increasing $b_\rho$, we get
+$L_{\rho_j}-1\le\min(\delta,j-1)$, as all proper prefixes precede the
+endpoint. Summing gives $S_H\le\sum_{j=1}^{m-1}\min(\delta,j-1)=\delta V$.
+\end{proof}
+
+\subsection{One estimate for all relative ranks}
+Write $c_j=c_j^{P'}(G)$. Taking $x$-homology first in the Koszul
+complex on $x,E$ gives two rows, the $P$-Betti spaces of $A$ and $T$,
+the latter shifted by one homological degree. Each subsequent cancellation
+subtracts a multiple of $(1+z)z^i$ with nonnegative coefficient, so
+$c_j\le c_j^P(A)+c_{j-1}^P(T)$ for $j\ge1$.
+For an exact sequence $0\to Z'\to Z\to Z''\to0$, the difference
+$c_j^P(Z')+c_j^P(Z'')-c_j^P(Z)$ is the rank of the connecting map
+from $\operatorname{Tor}_{j+1}^P(Z'',k)$, by the long exact sequence.
+It lies between zero and $c_j^P(Z'')+c_{j+1}^P(Z'')$.
+Apply the lower bound to $A$ with submodule $X_2$ and to the filtration
+\eqref{eq:ordstrata} of $T$. The upper bound applied to \eqref{eq:ordtower}
+gives $c_{j-1}^P(K_s)\le c_{j-1}^P(M_s)+c_j^P(X_{s+1})$. Hence
+\[
+ c_j\le c_j^P(A/X_2)+\sum_{s=2}^\nu
+ \big(c_j^P(X_s)+c_{j-1}^P(M_s)\big).
+\]
+For $A/X_2$ the only nonzero differentials act on constant coefficients,
+injectively in every positive wedge degree, by independence of the forms
+in $E$. Their ranks give
+\[
+ c_j^P(A/X_2)=(e-1)\binom{r-1}j-\binom{r-1}{j+1}=L_j^0
+ \qquad(1\le j\le r),
+\]
+where $a$ in the splitting of \eqref{eq:common} is $r+1$ and $q=e-r-1$.
+The last equality follows by summing the binomials in $L_j^0$.
+
+\begin{lemma}\label{lem:ordphi}
+For $1\le j\le r$ we have
+\begin{equation}\label{eq:ordscalar}
+ c_j-L_j^0\le\binom{r-1}{j-1}\Phi,\qquad
+ \Phi=H_1+(r-1)\sum_{t\ge0}\frac{H_t}{t+2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Each $U_s$ is generated over $P$ in degrees at most one.
+For $j\ge2$ apply Lemma~\ref{lem:harmonic} to its two truncations
+$X_s,M_s$ and divide by $\binom{r-1}{j-1}$.
+The weight on $\dim(U_s)_{s+t}$ for $t=0$ is $(r-j)/j\le(r-1)/2$.
+For $t=1$ it is $1+(r-j)/(s+j)\le1+(r-1)/3$.
+For $t\ge2$ it is at most
+\[
+ \frac{r-j}{s+t+j-1}+\frac{j-1}{s+t+j-2}
+ \le\frac{r-1}{t+2}.
+\]
+This gives \eqref{eq:ordscalar} for these $j$.
+
+In the first rank we keep the differential into the bottom degree.
+For any $Z=U_s$ write $h_n(Z)=\dim Z_n$. By Lemma~\ref{lem:harmonic}
+the rank of $\partial_2$ into coefficient degree $n\ge2$ is at least
+$(r-1)(1-1/n)h_n(Z)$. For $A=U_2$ the rows below degree two are
+unchanged in $A/X_2$. Thus
+\[
+ c_1^P(A)-L_1^0\le (r-1)\sum_{n\ge2}h_n(A)/n.
+\]
+For $Z=U_{s+1}$ the first Koszul homology in coefficient degrees
+$n\ge s+1$ has total dimension at most
+\[
+ \sum_{n\ge s+1}\left[rh_n(Z)-h_{n+1}(Z)
+          -(r-1)(1-1/n)h_n(Z)\right]
+ =h_{s+1}(Z)+(r-1)\sum_{n\ge s+1} h_n(Z)/n .
+\]
+Here $\partial_1$ surjects onto degree $n+1$. By the Tor sequence
+for $0\to K_s\to U_s\to Z\to0$ this bounds the number of generators
+of $K_s$ in degrees at least $s+2$. In degree $s+1$ there are exactly
+$h_{s+1}(U_s)-h_{s+1}(Z)$ generators and there are none below.
+Hence
+\[
+ c_0^P(K_s)\le h_{s+1}(U_s)+(r-1)\sum_{n\ge s+1}h_n(U_{s+1})/n .
+\]
+Add over $s$ and use $c_1\le c_1^P(A)+\sum_s c_0^P(K_s)$.
+The first terms sum to $H_1$. The remaining sums, including the one for
+$A$, use $n=s+t\ge2+t$ in $U_s$, and $U_{\nu+1}=Q$ vanishes above
+$\nu$. This proves the first rank bound.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:ordinary}]
+The quotient by $x,E$ is square-zero of length $e-r$, since its
+degree two vanishes. The module $G$ is finite over $k[x]$ by lifting
+generators of $A$ and inducting on degree. It is therefore finite of
+rank zero over $P'$. Use \eqref{eq:common} with the square-zero quotient
+mapping identically to $H_0$. By \eqref{eq:ordscalar} and convolution,
+\[
+ c_i(G)\le\theta_i(e)+\Phi\binom{e-2}{i-1}\qquad(i\ge1).
+\]
+For $r=1$, $\Phi=H_1\le\delta$ by \eqref{eq:ordH}. This proves the
+claim for $\delta=1$, and $\delta<M_{e,v}$ when $\delta\ge2$.
+
+For $r\ge2$ put $k'=r-1$ and
+$C(k')=\sum_{j\ge4}(k'/j-1/3)_+$. Subtracting $1/3$ from each weight
+in $\Phi$ and using \eqref{eq:ordH} gives
+\begin{equation}\label{eq:ordU}
+ \Phi\le \frac{\delta V}3+
+ \left(\frac{k'}2-\frac13\right)\delta+
+ \frac{r+1}3(B-a_*)+C(k')B .
+\end{equation}
+For integers $n\ge1$ we have $C(n)\le n^2/6$.
+For $n=1,2,3$ this follows by summing through $3n$.
+For $n\ge4$ convexity bounds the sum by the integral of
+$(n/x-1/3)_+$ from $7/2$ to infinity, giving
+\[
+ C(n)\le n\log(6n/7)-n+7/6\le n^2/6-n/3+7/6\le n^2/6.
+\]
+Use the tangent to the logarithm at $n=6$ and $\log(36/7)<5/3$,
+which follows from the exponential series through degree five.
+
+Let $U$ denote the right side of \eqref{eq:ordU} with $C(k')$ replaced
+by $(k')^2/6$. Set $X=e-r-1$, $Y=\delta-a_*$ and $Z=r-2$, all
+nonnegative. Since $M_{e,v}=(\delta-1)(V+1/2)$, expansion gives
+\begin{align*}
+ 12(M_{e,v}-U)
+ &=8XY+(2Z^2+12Z-2)X+4Y^2+(2Z^2+14Z+20)Y\\
+ &\qquad +2Z^3+18Z^2+32Z+8.
+\end{align*}
+This is positive for $Z\ge1$. For $Z=0$, using $C(1)=0$ restores
+$2B=2(X+Y+5)$ to this difference, making it positive too.
+Thus $\Phi<M_{e,v}$ for $\delta\ge2$. Apply \eqref{eq:scalar} for
+$i\le e-1$ and use $c_i(G)=0$ thereafter.
+\end{proof}
+
+For $v=m-1$ the target is $T_{v+1}$. The proposition gives
+\eqref{eq:easy} for $e<v$. For $e=v$, the identity
+$T_{v+1}-T_v=vz(1+z)^{v-1}$ gives
+\[
+ \Delta c_i\ge(v-1)\binom{v-2}{i-1},\qquad
+ \Delta\beta_i\ge(v-1)\binom{v-1}{i-1},\qquad
+ \Delta(1)\ge(v-1)2^{v-1}.
+\]
+These imply \eqref{eq:bounds}, since $v\ge3$, the smaller of
+$\binom v{i-1},\binom vi$ is at most $2\binom{v-1}{i-1}$ and
+every entry of Pascal's row $v-1$ is at most $2^{v-2}$.
+\section{Reduction by the two endpoints}\label{sec:endpoint}
+
+Let $q=e-2\ge1$ and suppose that
+\[
+ S=\langle m,m+da_1,\ldots,m+da_q,m+du\rangle,\qquad
+ 0<a_1<\cdots<a_q<u<m,
+\]
+where $\gcd(a_1,\ldots,a_q,u)=\gcd(m,d)=1$ and $d\ge1$.
+Only the normalized width $u$ is required to be less than $m$.
+Write $G=G_S$ and denote its presentation variables by
+$x,y_1,\ldots,y_q,w$, in that order. In Sections~\ref{sec:endpoint}--\ref{sec:one},
+$w$ denotes the last variable. The two endpoint variables act through
+$k[x,w]$ and the internal ones through $U=k[\mathbf y]=k[y_1,\ldots,y_q]$.
+
+\subsection{Monomials over the endpoints}
+A word of length $n$ in the variables has \emph{offset} $B$ given by
+summing its labels $0,a_1,\ldots,a_q,u$. Its numerical exponent is $nm+dB$.
+The graded algebra
+\[
+ C=k[s,st^{a_1},\ldots,st^{a_q},st^u],\qquad
+ x=s,\quad y_j=st^{a_j},\quad w=st^u,
+\]
+records the pairs $(n,B)$ that occur. We call $C$ the core.
+Identifying the variables with their images in $G$ gives a graded surjection
+\begin{equation}\label{eq:coremap}
+ C\longrightarrow G,\qquad s^nt^B\longmapsto
+ \begin{cases}
+ (t^{nm+dB})^*,&\operatorname{ord}(nm+dB)=n,\\
+ 0,&\operatorname{ord}(nm+dB)>n.
+ \end{cases}
+\end{equation}
+Indeed two words with the same pair have the same image, and surviving
+images in each degree are independent by their distinct numerical exponents.
+A longer word with the same exponent exists precisely when
+\begin{equation}\label{eq:longer}
+ (n+jd,B-jm)\ \text{occurs in }C\quad\text{for some }j\ge1,
+\end{equation}
+by coprimality of $m$ and $d$. In particular every word with $B<m$ survives.
+
+For $0\le r<u$ put $\epsilon_r=\lceil r/u\rceil$. Write
+\[
+ B=r+uK,\qquad n=L+K+\epsilon_r .
+\]
+Here $K,L\ge0$ since $0\le B\le nu$. The pairs $(L,K)$ in residue $r$
+form an upward closed set $M_r\subseteq\N^2$, since multiplication by $x$
+increases $L$ and multiplication by $w$ increases $K$. We use the same
+symbol for its monomial ideal in $k[x,w]$. Thus $C$ is the direct sum
+of the $M_r$ over $k[x,w]$, with a shift of degree $\epsilon_r$.
+Every residue occurs since the internal labels generate $\mathbb Z/u\mathbb Z$,
+and $M_0=k[x,w]$.
+
+Write $\min M_r$ for the set of coordinatewise minimal points. Such points use only
+internal letters, since either endpoint could be deleted. Their length is at
+most $u-1$. Indeed, among the prefix sums of $u$ letters, including the
+empty sum, two agree modulo $u$. The intervening $\ell$ letters of offset
+$cu$ can be replaced by $x^{\ell-c}w^c$, contradicting minimality.
+This proves finiteness over $k[x,w]$ and gives
+\[
+ H_x:=\max\{L:(L,K)\in\min M_r\text{ for some }r\}\le u-2.
+\]
+
+\subsection{The kernel and its corners}
+Given $(L,K)\in\min M_r$ and $j\ge1$, write $r+jm=\rho+cu$ with
+$0\le \rho<u$. Form the pair
+\begin{equation}\label{eq:start}
+ (A,B')=\bigl(\max\{0,L-jd-c+\epsilon_r-\epsilon_{\rho}\},\,K+c\bigr).
+\end{equation}
+Let $T_{\rho}$ be the monomial ideal generated by all such pairs in residue $\rho$.
+For a point $(l,k')\in M_{\rho}$, the longer word in \eqref{eq:longer}
+has coordinates $(l+jd+c+\epsilon_{\rho}-\epsilon_r,k'-c)$ in $M_r$ if
+it exists. These coordinates dominate $(L,K)$ precisely when
+$(l,k')$ dominates \eqref{eq:start}. Since every point dominates a minimal
+point, the kernel in residue $\rho$ is $M_{\rho}\cap T_{\rho}$, giving
+\begin{equation}\label{eq:fibers}
+ G\simeq\bigoplus_{\rho=0}^{u-1} M_{\rho}/(M_{\rho}\cap T_{\rho})
+ \qquad\text{over }k[x,w]
+\end{equation}
+with the same degree shifts as before. Moreover
+\[
+ c-\epsilon_r+\epsilon_{\rho}=
+ \left\lceil\frac{r+jm}{u}\right\rceil-\left\lceil\frac r u\right\rceil
+ \ge\left\lfloor\frac{jm}{u}\right\rfloor\ge j.
+\]
+Thus $A\le\max\{L-2j,0\}$. For fixed $\rho$ take $2j\ge H_x$
+and $r\equiv \rho-jm\pmod u$, so $T_{\rho}$ contains a power of $w$.
+Consequently $G$ is killed by a power of $w$ and has rank zero over $k[x,w]$.
+
+Put
+\[
+ Q_C=C/(x,w)C,\qquad Q_G=G/(x,w)G,\qquad
+ P=\dim_k Q_C,\qquad R=\dim_k(0:_G(x,w)).
+\]
+Let $\ell_r$ be the shortest length of an internal word reaching residue $r$,
+with $\ell_0=0$.
+
+\begin{lemma}\label{lem:resources}
+The minimal points of the $M_r$ index a basis of $Q_C$, and those surviving
+\eqref{eq:coremap} index a basis of $Q_G$. In particular $Q_C$ is a standard
+graded Artinian quotient of $U$ with $h_n=\dim_k(Q_C)_n$ satisfying
+$h_0=1$, $h_1=q$ and $h_n=0$ for $n\ge u$. We have
+\begin{equation}\label{eq:resources}
+ P\le W:=1+\sum_{r=0}^{u-1}\ell_r,\qquad
+ R\le\widehat R:=\min\{W-u,\,u\max\{H_x-2,0\}\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The basis claims follow by deleting the endpoint multiples from the
+monomial bases of the fibers. Every divisor of a surviving word survives.
+The length bound for minimal points gives the claimed vanishing.
+For each $r$, a shortest word determines a minimal point $(L_r,K_r)$,
+since a smaller point would yield a shorter word after deleting any endpoints.
+Among minimal points, as the first coordinate increases the second strictly
+decreases. Hence there are at most $1+L_r+K_r$ minimal points in this
+residue, giving the first bound.
+
+For each residue $\rho$ order the minimal generators of $T_{\rho}$ as
+$(A_j,B_j)$ with
+\[
+ 0=A_0<\dots<A_z,\qquad B_0>\dots>B_z=\kappa_{\rho},\qquad z=z_{\rho} .
+\]
+The monomials outside $T_{\rho}$ killed modulo $T_{\rho}$ by both $x$ and $w$
+have precisely the coordinates $(A_{j+1}-1,B_j-1)$ for $0\le j<z$.
+Thus \eqref{eq:fibers} embeds each summand into $k[x,w]/T_{\rho}$ and gives
+$R\le\sum_{\rho}z_{\rho}$. In particular $z_{\rho}\le A_z\le\max\{H_x-2,0\}$.
+Also, for any $(A,B')\in T_{\rho}$,
+\[
+ z_{\rho}\le A+B'-\kappa_{\rho},\qquad
+ \kappa_{\rho}\ge\left\lceil(m-\rho)/u\right\rceil .
+\]
+Indeed at a minimal generator $j\le A_j$ and $z-j\le B_j-\kappa_{\rho}$,
+and every pair in \eqref{eq:start} satisfies $\rho+uB'\ge m$.
+Now take $j=1$ in \eqref{eq:start} for each shortest point $(L_r,K_r)$.
+Then $c=\lceil(m-\rho)/u\rceil$ since $0\le r<u$, and so
+$z_{\rho}\le L_r+K_r$. Translation by $m$ permutes the residues. Summing
+gives $R\le\sum_r(L_r+K_r)=W-u$.
+\end{proof}
+
+\subsection{Normalized excess over the square-zero ranks}
+Put $H=H_1(x,w;G)$, $b_i=\dim_k\operatorname{Tor}_i^U(Q_C,k)$ and let
+$\rho_i$ be the rank of the $i$th internal Koszul differential on $H$.
+Use $Q_C\twoheadrightarrow Q_G$ in \eqref{eq:common}. Here $a=2$ and
+$c_1^{k[x,w]}(G)=\dim H_2(x,w;G)=R$ by rank zero. Keeping just the
+contribution of $H$ to the differential ranks yields
+\begin{equation}\label{eq:syzend}
+ c_i(G)+\rho_i\le L_i:=c_i^U(Q_C)+P\binom{q-1}{i-1}
+                    +R\binom q{i-1}\qquad(i\ge1).
+\end{equation}
+In particular $L_{q+1}=R$, $L_i=0$ for $i>q+1$, and
+$\beta_1(G)+\rho_1\le B_1:=L_1+1=b_1+P+R$.
+
+
+Write $N=P-q-1=\sum_{n\ge2}h_n$. For $1\le i\le q$,
+Lemma~\ref{lem:harmonic} for $Q_C$ and \eqref{eq:syzend} give
+\begin{equation}\label{eq:normal}
+ \frac{L_i-\theta_i(e)}{\binom q{i-1}}
+ \le R+\frac{q-i+1}{q}\left(N+(q-i)\sum_{n\ge2}\frac{h_n}{n+i}\right).
+\end{equation}
+Indeed the terms from $h_0=1,h_1=q$ give exactly $\theta_i(q+1)$
+in the harmonic estimate, and the remaining terms use
+$i\binom{q-1}i=(q-i)\binom{q-1}{i-1}$.
+The right side decreases weakly with $i$ and extends by $R$ at $q+1$.
+Thus for $q\ge2$ all ranks from the second onwards are controlled by
+\begin{equation}\label{eq:second}
+ L_i-\theta_i(e)\le\binom q{i-1}
+ \left(R+\frac{(q-1)(q+2)}{4q}N\right)\qquad(i\ge2).
+\end{equation}
+In the first rank we will use two versions of the same estimate.
+\begin{equation}\label{eq:artin}
+\begin{aligned}
+ b_1&\le q+\sum_{n\ge1}\frac{(q-1)h_n}{n+1}
+ \le \frac{q-1}{3}P+\frac{(q+1)(q+2)}6,\\
+ b_1&\le \frac{q-1}{4}P+\frac{(q+1)^2}4+\frac{q-1}{12}h_2.
+\end{aligned}
+\end{equation}
+The last estimates follow by bounding $1/(n+1)$ by $1/3$ for $n\ge2$
+or by $1/4$ for $n\ge3$, respectively, and using $h_1=q$.
+
+For $q=2$ denote the internal variables by $y,z$ with offsets $a<b$.
+The words $y^{n-j}z^j$ have distinct offsets $na+j(b-a)$, so $Q_C$
+is a monomial quotient of $k[y,z]$. Put $\sigma_C=\dim_k(0:_{Q_C}(y,z))$.
+The top Koszul homology and Euler identity give
+$(b_0,b_1,b_2)=(1,\sigma_C+1,\sigma_C)$. Thus
+\begin{equation}\label{eq:two}
+ (L_1,L_2,L_3)=(P+\sigma_C+R,\ P+2R,\ R).
+\end{equation}
+
+Finally, if $q=1$, the quotient $Q_C$ is $k[y]/(y^P)$, with $P\le u$
+by its degree bound. Hence
+\begin{equation}\label{eq:qone}
+ (L_1,L_2)=(P+R,R).
+\end{equation}
+For $u\ge3$ we also have $R\le\binom{u-3}2$.
+Indeed $z_{\rho}$ counts the minimal generators of $T_{\rho}$ with positive
+first coordinate. Each is obtained from \eqref{eq:start} with $2j<L$.
+The corresponding minimal core point has nonzero residue and degree
+$n=L+K+1\le u-1$, so $1\le j\le n-3$. There is at most one such point
+per degree, represented by $y^n$. Each point and $j$ determine a single
+generator candidate including its residue. Therefore
+$R\le\sum_{\rho}z_{\rho}\le\sum_{n=0}^{u-1}\max\{n-3,0\}=\binom{u-3}2$.
+\section{Two or more missing offsets}\label{sec:strict}
+Suppose $e<v=u<m-1$ and put $q=e-2$, $t=u-q-1\ge2$,
+$\tau_1=\binom u2$ and $Q=Q_C$. We continue with the endpoint variables
+of Section~\ref{sec:endpoint}. In particular the offsets have gcd one.
+\begin{proposition}\label{prop:strict}
+For $3\le e<v=u<m-1$ we have
+\[
+ L_i\le\theta_i(u)\quad(i\ge1),\qquad
+ L_i<\theta_i(u)\quad(2\le i\le q+1).
+\]
+In particular $\mathcal B(G_S)\preceq_* T_u$.
+\end{proposition}
+The first rank condition is equivalent to $B_1\le\tau_1$.
+For $q=1$, \eqref{eq:qone} gives $L_1\le u+\binom{u-3}2<\tau_1$
+and $L_2\le\binom{u-3}2<\theta_2(u)$ for $u\ge4$.
+We assume $q\ge2$ henceforth.
+
+In a word surviving in $Q$, the prefixes of length at least two represent
+distinct residues outside $A=\{0,a_1,\ldots,a_q\}\subset\mathbb Z/u\mathbb Z$.
+A residue in $A$ allows the prefix to be rewritten with at most one
+internal letter, padding by endpoints at the same degree and offset.
+Repeated residues give a subword replaceable entirely by endpoints.
+Thus every surviving word has length at most $t+1$ and $H_x\le t$.
+This observation also holds when $t=1$.
+
+We record a refinement for the first rank. In a missing residue $r$,
+a word surviving in $Q$ of length at most three and offset less than
+$u$ has $K=0$, $L\le2$. At $j=1$ in \eqref{eq:start} it gives
+$A=0$ and $B'=\lceil(m-\rho)/u\rceil$, so $z_\rho=0$ in the proof of
+Lemma~\ref{lem:resources}. The shortest-word estimate in that residue
+was $\ell_r-1\ge1$. Thus each distinct such residue saves at least
+one in $R\le W-u$.
+
+\begin{lemma}\label{lem:saving}
+If $2\le t\le5$, then $R\le W-u-1$. If $t=3$, then $R\le W-u-2$.
+\end{lemma}
+\begin{proof}
+When $H_x\le2$ we have $R=0$ and $W-u\ge t$.
+Otherwise take a minimal point of height $L\ge3$. Its word has length
+$n\le t+1\le6$ and offset strictly less than $(n-3)u$, as its residue
+is nonzero. Its two smallest letters have sum less than $u$ by averaging.
+They give a surviving pair in a missing residue. When $t=3$ we have
+$n=4$, so the entire offset is less than $u$. The prefixes of lengths
+two and three give two distinct savings.
+\end{proof}
+
+
+\subsection{Growth of the offset sumsets}
+Write $nA$ for the $n$-fold sumset in $\Gamma=\mathbb Z/u\mathbb Z$.
+Then $nA=\{r:\ell_r\le n\}$ since $0\in A$, so
+\begin{equation}\label{eq:layers}
+ W=u+\sum_{n\ge1}(u-|nA|).
+\end{equation}
+We use the following consequence of Kneser's theorem \cite{r12,r5}.
+For completeness we give the short argument using a smallest minimizing set.
+
+\begin{lemma}\label{lem:growth}
+Let $0\in A\subsetneq\Gamma$ generate $\Gamma$. There exists a proper
+subgroup $H$ such that, writing $c=|A+H|/|H|$, we have $c\ge2$ and
+\[
+ |X+A|-|X|\ge(c-1)|H|\ge\lceil |A|/2\rceil
+\]
+whenever $X$ is nonempty and $X+A\ne\Gamma$.
+\end{lemma}
+\begin{proof}
+Let $\kappa$ be the least such increment and take a minimizing set $H$
+of least size, translated to contain zero. For $Y=\Gamma\setminus(H+A)$,
+$Y-A$ misses $H$, so $-Y$ is admissible and
+$|Y-A|-|Y|\le|\Gamma|-|H|-|Y|=\kappa$. Thus $|Y|\ge|H|$.
+If a translate $H'$ of $H$ meets $H$, put $I=H\cap H'$ and $J=H\cup H'$.
+Then $I$ is admissible and
+\[
+ |J+A|\le 2(|H|+\kappa)-|I+A|
+ \le 2|H|+\kappa-|I|<|\Gamma|.
+\]
+Thus $J$ is admissible too. Since $|I|+|J|=2|H|$, both increments must
+equal $\kappa$. Minimality gives $H=I=H'$. In particular $H+h=H$ for
+$h\in H$, proving that $H$ is a subgroup. It is proper, so $A$ meets at
+least two cosets. Now $\kappa=(c-1)|H|$ and $c|H|\ge |A|$.
+\end{proof}
+\subsection{All ranks from the second onwards}
+By \eqref{eq:scalar} and \eqref{eq:second} it suffices to prove
+\begin{equation}\label{eq:suffices}
+ R+\frac{(q-1)(q+2)}{4q}(P-q-1)<M_{e,u}.
+\end{equation}
+If $2\le t\le q$, then $|A|>u/2$ and $A+A$ is the whole group.
+Each missing residue has distance two. By \eqref{eq:resources} and
+the prefix observation,
+\begin{equation}\label{eq:densecounts}
+ P\le W=q+1+2t,\qquad R\le t,\qquad t=2\ \Longrightarrow\ R=0.
+\end{equation}
+For $t=2$ the left side of \eqref{eq:suffices} is at most
+$(q-1)(q+2)/q<q+2=M_{e,u}$.
+For $t\ge3$ the difference after substituting $R=t$, $P=W$, multiplied
+by $2q$, is $q^2(t-2)+q(t^2-2t-2)+2t>0$.
+
+For $u\ge2(q+1)$ set $a=q+1$, $s=\lceil a/2\rceil$.
+By Lemma~\ref{lem:growth} we have $|nA|\ge\min\{u,a+(n-1)s\}$ for
+$n\ge1$. Put $\Delta'=u-a=sp+b'$, $0\le b'<s$. Then
+\begin{align}
+ W &\le L:=u+\sum_{j\ge0}\max\{\Delta'-sj,0\}
+ = u+\frac{(\Delta')^2}{2s}+\frac{\Delta'}2+\frac{b'(s-b')}{2s}\notag\\
+ &\le L^*:=u+\frac{(\Delta')^2}{2s}+\frac{\Delta'}2+
+               \frac{\lfloor s^2/4\rfloor}{2s}.
+ \label{eq:sparselength}
+\end{align}
+Also $L<u^2/a$, since
+\[
+ 2(u^2-aL)=s(2s-a)p^2+asp+2(2s-a)pb'+2(b')^2>0 .
+\]
+For $q\ge3$ substitute $P=u^2/a$, $R=u^2/a-u$, both strict upper
+bounds. With $z=u-2a\ge0$, the remaining difference in
+\eqref{eq:suffices}, multiplied by $4qa$, is
+\[
+ (q-3)a^2(3q-2)+2a(2q^2-5q+4)z+(q-1)(q-2)z^2\ge0 .
+\]
+For $q=2$ use $W\le1+u^2/4$ from \eqref{eq:fourW} below.
+With $P=1+u^2/4$, $R=P-u$ the difference is
+$((u-5)^2+14(u-5)-3)/8>0$ for $u\ge6$.
+
+\subsection{The first rank}
+Only the estimate $L_1<\tau_1$ remains. We treat two internal
+variables separately, then use \eqref{eq:artin} for the other cases.
+\subsubsection{Two internal variables}\label{subsec:four}
+Let $q=2$, $u\ge5$, and write $a<b$ for the internal offsets of $y,z$.
+Put $A=\{0,a,b\}\subset\mathbb Z/u\mathbb Z$ and $l=\lfloor u/2\rfloor$.
+Applying Lemma~\ref{lem:growth} to $(n-1)A$ gives increments of at
+least two whenever $nA$ is incomplete. Thus $|nA|\ge\min(u,2n+1)$
+for $n\ge1$ and by \eqref{eq:layers},
+\begin{equation}\label{eq:fourW}
+ W=u+\sum_{n\ge1}(u-|nA|)\le 1+\lfloor u^2/4\rfloor .
+\end{equation}
+
+The standard exponents of the monomial quotient $Q$ form a finite downset
+in $\N^2$. Its $\sigma=\sigma_C$ maximal points index a socle basis.
+In order of increasing first coordinate they dominate
+$(j,\sigma-1-j)$ for $0\le j<\sigma$, since the second coordinates strictly
+decrease. Thus $\binom{\sigma+1}2\le P$. We will prove
+\[
+ L_1=P+\sigma+R<\tau_1=\binom u2.
+\]
+
+By the prefix observation, every standard word has length at most $u-2$. Hence $H_x\le u-3$. For $u=5$
+we have $R=0$, $P\le7$ and $\sigma\le2$. Indeed at least one quadratic
+word has residue in $A$, since the three quadratic residues are distinct
+and only two residues are missing. The downset then lies on the two
+axes or in two rows or columns. For $u=6$ we have
+$P\le10$, $\sigma\le4$ and $R\le3$ by Lemma~\ref{lem:saving}, so only $H_x\ge3$ needs attention.
+Such a minimal point has length four and offset less than six. Thus $a=1$,
+and any occurrence of $z$ forces $b=2$ and the word $y^3z$, impossible
+since then $y^2=xz$ in $C$. The remaining word $y^4$ forces $b=5$ by
+$y^b=x^{b-1}z$. Now $yz=xw$, so only the two axes occur, giving
+$P\le9$ and $\sigma\le2$ as required.
+
+Assume $u\ge7$. If $|2A|=6$, then $|nA|\ge\min(u,2n+2)$ for $n\ge2$.
+This saves one for each $2\le n\le l-1$ in \eqref{eq:fourW}. Consequently
+\[
+ W\le
+ \begin{cases}
+ l^2-l+3,&u=2l,\\
+ l^2+3,&u=2l+1.
+ \end{cases}
+\]
+Both bounds are less than $\binom{2l}2$, so $\sigma\le2l-2$.
+Since $L_1\le2W-u+\sigma$, the difference $\tau_1-L_1$ is at least
+$l-4$ for even $u$ and $l-3$ for odd $u$, both nonnegative. In the only
+borderline cases $u=7,8$, Lemma~\ref{lem:saving} saves one more.
+
+Otherwise two of $0,a,b,2a,a+b,2b$ coincide modulo $u$.
+Unless $2a\equiv2b$, some quadratic word has residue in $A$
+and thus vanishes in $Q$. Its downset then lies on the two axes or
+in two rows or columns, giving $\sigma\le2$. By \eqref{eq:fourW},
+$2W-u+2\le\tau_1$ for $u\ge7$, strictly for $u\ge9$. Use
+Lemma~\ref{lem:saving} once more at $u=7,8$.
+
+Finally, if $2a\equiv2b$ then $u=2l$ and $b=a+l$. The words
+$y^{l-j}z^j$ have offsets $l(a+j)$. Those with $a+j$ even vanish in
+$Q$, leaving at most $\lceil(l+1)/2\rceil$ standard words of degree $l$.
+Every word of degree $l+1$ has residue $a$ or $b$, so also vanishes.
+It follows that $P\le\binom{l+1}2+\lceil(l+1)/2\rceil$ and
+$\sigma\le l+1$. With $R\le(l-1)^2$ we obtain
+$L_1\le 3l^2/2+3<\binom{2l}2$ since $l\ge4$.
+\subsubsection{Dense offsets}\label{subsec:dense}
+Assume $q\ge3$ and $2\le t\le q$.
+Write $K=b_1-\binom{q+1}2$.
+By \eqref{eq:artin}, \eqref{eq:densecounts} and $\sum_{n\ge2}h_n\le2t$,
+\begin{align*}
+ K&\le\sum_{n\ge2}\frac{q-1}{n+1}h_n\le\frac{2t(q-1)}3,\\
+ \tau_1-B_1&\ge (t-1)(q+1)-2t+\binom t2-K-R.
+\end{align*}
+For $t\ge4$ these bounds and $q\ge t$ give
+$\tau_1-B_1\ge(5t^2-17t-6)/6>0$.
+For $t=3$, Lemma~\ref{lem:saving} gives $R\le1$, hence
+$\tau_1-B_1\ge0$.
+
+For $t=2$ it suffices to show $K\le1$, since $R=0$ and then
+$\tau_1-B_1\ge q-3$. Write $Q=U/I$ and let $D^{(n)}$ be the quotient
+by the ideal generated by the components of $I$ through degree $n$.
+Counting minimal generators degree by degree gives
+\[
+ K=\sum_{n\ge2}\left(\dim_k D^{(n)}_{n+1}-h_n\right).
+\]
+Indeed the number in degree two is $\binom{q+1}2-h_2$, and in degree
+$n+1$ it is $\dim_k D^{(n)}_{n+1}-h_{n+1}$.
+
+If $h_2\le2$, Lemma~\ref{lem:cut} gives a linear form killing degree two
+after extending the field. It works for every $D^{(n)}$, so each summand
+is nonpositive. Otherwise $3\le h_2\le4$ and $\sum_{n\ge3}h_n\le1$.
+In a monomial basis for an initial quotient of $D^{(2)}$, draw the
+$h_2$ standard quadrics as edges, with squares drawn as loops.
+Every standard cubic has all its quadratic divisors standard.
+Pure cubes contribute at most the number of loops. Cubes on two
+variables contribute at most the number of nonloop edges plus the
+number of edges joining two looped vertices. Cubes on three variables
+require triangles. With at most four edges including loops, there is
+at most one edge joining two looped vertices or one triangle, and
+these cannot coexist. Hence $\dim_k D^{(2)}_3\le h_2+1$.
+In later degrees the same divisor condition gives
+$\dim_k D^{(n)}_{n+1}\le h_n$ since $h_n\le1$. This proves $K\le1$.
+
+
+\subsubsection{Sparse offsets}\label{subsec:sparse}
+Let $e=q+2\ge5$ and $u\ge2e-2$. Retain $a,s,L,L^*$ from
+\eqref{eq:sparselength}.
+The bounds in \eqref{eq:artin}, $h_2\le\binom{e-1}2$ and
+$R\le L-u$ yield
+\[
+ B_1\le\min\left\{
+ \frac{e+3}{3}L-u+\frac{e(e-1)}6,\quad
+ \frac{e+5}{4}L-u+\frac{(e-1)e(e+1)}{24}\right\}.
+\]
+Set $z=u-(2e-2)$. For $e=6,7,8,9$, subtracting the second expression
+with $L^*$ in place of $L$ from $\tau_1+1$ gives, respectively,
+\[
+ \frac{z^2+43z+12}{24},\qquad 2z+1,\qquad
+ \frac{3z^2+126z+211}{32},\qquad \frac{z^2+68z+116}{16}.
+\]
+For $e\ge10$, the analogous difference using the first expression with
+$u^2/(e-1)$ is
+\[
+ \frac{(e-1)(e-10)}2+1+\frac{4e-33}{6}z+\frac{e-9}{6(e-1)}z^2>0 .
+\]
+
+Thus $B_1\le\tau_1$ by integrality.
+
+\subsubsection{Five generators and sparse offsets}\label{subsec:five}
+Let $e=5$ and $u\ge8$. If every increment leading to an incomplete sumset
+is at least three, summing as in \eqref{eq:sparselength} with $a=4,s=3$
+gives $6W\le u^2+u+6$. By \eqref{eq:artin}, $b_1\le P/2+5$, so
+\[
+ B_1\le\tfrac52W+5-u\le\frac{5u^2-7u+90}{12}
+ =\tau_1+2-\frac{(u-8)^2+17(u-8)+6}{12}.
+\]
+For $u\ge9$ the last fraction exceeds one. For $u=8$ we have $t=4$,
+so Lemma~\ref{lem:saving} subtracts one more from the upper bound.
+Integrality yields $B_1\le\tau_1$.
+
+Otherwise, with $c,H$ from Lemma~\ref{lem:growth}, $(c-1)|H|\le2$ and $c|H|\ge4$ force $c=|H|=2$.
+Then $A=A+H$ consists of two full cosets. Write $u=2\ell$ and
+$A=\{0,t,\ell,t+\ell\}$ with $0<t<\ell$. Index the internal variables by offset.
+The relations $y_ty_\ell=xy_{t+\ell}$, $y_\ell^2=xw$, $y_\ell y_{t+\ell}=wy_t$ show
+that every product of $y_\ell$ with an internal variable vanishes in $Q$.
+For $0\le j\le \ell$, write $t+j=2p+r$ with $r\in\{0,1\}$. Equality of
+degree and offset in $C$ gives
+\[
+ y_t^{\ell-j}y_{t+\ell}^j=x^{\ell-r-p}y_\ell^r w^p .
+\]
+Here $r+p\le \ell$ and the total endpoint exponent is $\ell-r>0$. Thus $Q$
+is spanned by $y_\ell$ and the monomials in $y_t,y_{t+\ell}$ of degree below $\ell$.
+Using $P\le1+\binom{\ell+1}2$, $R\le W-u\le \ell^2-2\ell$ and
+$b_1\le 2P/3+10/3$ gives
+\[
+ B_1\le\frac{11\ell^2-7\ell+30}{6}
+ =\tau_1+2-\frac{(\ell-4)^2+9(\ell-4)+2}6 .
+\]
+For $\ell\ge5$ the last fraction exceeds one. At $\ell=4$ use the
+same saving at $u=8$. Again $B_1\le\tau_1$.
+This completes the proof of Proposition~\ref{prop:strict}. \hfill$\square$
+\section{One missing offset and two Koszul cycles}\label{sec:one}
+It remains to prove \eqref{eq:bounds} when $e=v=u<m-1$. We have
+$q=v-2\ge1$. Index the internal variables $y_j$ by their offsets
+$j\in J=\{1,\ldots,v-1\}\setminus\{a\}$, where $a$ is the missing offset.
+Retain $w$ for the last variable and $H,\rho_i$ from
+Section~\ref{sec:endpoint}. Write $r=a-1$, $s=v-a-1$, so $r+s=q$.
+
+\subsection{The two blocks}
+Put $Q=Q_C$.
+The two blocks of internal variables
+have offsets below and above $a$. In degree two only the offsets $a,a+v$
+can survive in $Q$. The first occurs exactly when $r>0$ and the second
+exactly when $s>0$, by the representations $1+(a-1)$ and $(v-1)+(a+1)$.
+Within each nonempty block each variable has a unique partner, possibly
+itself, producing the associated quadratic basis vector. All other internal
+products vanish. The prefix observation gives $Q_{\ge3}=0$ and $H_x\le1$.
+Thus $R=0$ and $P=q+3-\epsilon$ where $\epsilon=1$
+for an empty block and $0$ otherwise.
+
+The Koszul differential $\partial_{i+1}$ on $Q$ has rank at least
+\[
+ \binom q{i+1}+2\binom qi-\binom s{i-r}-\binom r{i-s}.
+\]
+The first term uses constant coefficients. A row with a quadratic coefficient
+and wedge $I$ of size $i$ is reached by a single-entry column whenever the
+associated block has a variable outside $I$. Adjoin that variable to the
+wedge and take its partner as coefficient. Distinct rows use distinct
+columns and each entry is a unit. The subtractions count the wedges
+containing a whole block, including all wedges if the block is empty.
+Use $c_i^U(Q)=P\binom{q-1}i-\operatorname{rank}\partial_{i+1}$
+and \eqref{eq:syzend}. For $i\ge1$ this gives
+\begin{equation}\label{eq:hole}
+ E_i\le L_i-\theta_i(v)-\rho_i\le S_i-\rho_i,\qquad
+ S_i=\begin{cases}
+ \binom{s}{i-r}+\binom{r}{i-s},&rs>0,\\
+ \mathbf1_{i=q},&rs=0 .
+ \end{cases}
+\end{equation}
+For an empty block the missing quadratic reduces $P$ by one,
+cancelling the term $\binom qi$ for that block. The calculation also
+covers $q=1$. Since $R=0$, $E_i=0$ for $i\ge q+1$.
+For $rs>0$, $S_i$ counts subsets of $J$ of size $i$ containing an entire
+block, with the full set counted twice.
+
+\subsection{The last nonzero rank}
+Write $m=pv+\ell$ with $\ell=v+1-D$, $1\le\ell\le v$.
+We will use the exact value of $c_q$ both here and for second values.
+
+\begin{lemma}\label{lem:socle}
+For one missing offset the local ring and its cone have the same
+Betti numbers, with $c_{q+1}=0$. Their common value of
+$c_q=\beta_{v-1}$ is given by
+\begin{equation}\label{eq:socle}
+\begin{array}{c|cccc}
+ &\ell=1&\ell=2&3\le\ell<v&\ell=v\\ \hline
+ rs=0&2&2&\ell&1\\
+ rs>0&v+1&2+\mathbf1_{\{2a<m-1\}}&\ell&v
+\end{array}
+\end{equation}
+The second row requires $v\ge4$.
+\end{lemma}
+\begin{proof}
+Let $\lambda(B)$ be the least length for offset $B$ using positive
+letters. For an interior omission every $B\ge0$ occurs and
+$\lambda(B)=\lceil B/v\rceil$ except that $\lambda(a)=2$.
+For $a=1$ only $B=1$ is unavailable and the ceiling formula holds
+elsewhere. For $a=v-1$ every offset occurs and the ceiling increases
+by one just at $B\equiv-1\bmod v$. Indeed the sums of two letters,
+allowing zero, fill $[0,2v]$ for an interior omission. For an edge
+omission the only missing sum is $1$ or $2v-1$, respectively.
+Adding $0$ and $v$ gives the same descriptions inductively in all
+higher lengths, with the missing edge determined by the extreme letters.
+
+In each residue modulo $m$ let $B$ be the least available offset.
+Then $\lambda(B+jm)\ge\lambda(B)$ for $j\ge1$ since $m>v$.
+Thus $\lambda(B)m+dB$ is the Ap\'ery representative and padding by
+copies of $m$ gives maximal length, by \eqref{eq:longer}. In particular
+$x$ is regular. Both reductions have basis $E_B$ on these least offsets.
+The product with a letter $j$ is $E_{B+j}$ if that index is retained
+and length increases by one, zero otherwise. The last Betti number is
+the socle dimension over the remaining $v-1$ variables by top Koszul
+homology. We count the basis elements with no nonzero product. This
+suffices since for each letter distinct surviving products are independent.
+
+For $rs>0$ the basis offsets are $0,\ldots,m-1$. Only $a$ and the
+last $v$ offsets need checking, since elsewhere adding $v$ works.
+The offset $a$ is in the socle, as are $pv+j$ for $1\le j<\ell$.
+For $B=pv-k$, $0\le k\le v-\ell$, $B\ne a$, the letters
+$k+1,\ldots,k+\ell-1$ would reach the last partial row.
+If $\ell\ge3$ at least one is present. If $\ell=1$, then $p\ge2$
+and all $v$ such $B$ are in the socle. For $\ell=2$ only
+$B=pv+1-a$ can contribute. If $B=a$ it was counted already, and
+if $B<a$ the letter $a-B$ reaches $a$ with length two. Thus the
+extra contribution is exactly $\mathbf1_{\{2a<m-1\}}$.
+
+For $a=1$ the basis replaces $1$ by $m+1$. If $\ell<v$, the $\ell$
+offsets above $pv$ are in the socle. Of the offsets $pv-k$ just
+considered, those with $k<v-\ell$ reach $m+1$ by the letter
+$k+\ell+1$. The last one reaches $pv+1$ if $\ell\ge2$, and contributes
+one more if $\ell=1$. For $\ell=v$ only $m+1$ is in the socle,
+since each $pv+j$ with $1\le j<v$ reaches it and $pv$ reaches $pv+2$.
+
+For $a=v-1$ the basis is again $0,\ldots,m-1$. If $\ell<v$, the
+$\ell-1$ offsets above $pv$ and the offset $pv-1$ are in the socle.
+For $2\le k\le v-\ell$, $pv-k$ reaches $pv-1$, and $pv$ contributes
+only when $\ell=1$. If $\ell=v$, the sole socle offset is $m-1$.
+The offsets strictly between $pv$ and $m-1$ reach it, and $pv$ reaches
+$pv+1$. In both edge cases adding $v$ works for all earlier offsets.
+\end{proof}
+
+\subsection{Two cycles and the conclusion of Theorem~\ref{thm:main}}
+Since $\theta_q(v)=v-1$, \eqref{eq:socle} and \eqref{eq:hole} give
+$E_i\le0$ for every $i$ in the edge case. Henceforth $r,s\ge1$, so
+$q\ge2$. Convexity of $\binom n{q-i}$ in $n$ gives
+\begin{equation}\label{eq:convex}
+ S_i=\binom s{q-i}+\binom r{q-i}
+ \le\binom{q-1}{i-1}+\mathbf1_{\{i=q-1\}}\qquad(1\le i<q).
+\end{equation}
+
+Consider the endpoint cycle $\xi_0=w^p e_w$.
+Indeed $(p+1)v-m=D-1$ is a sum of at most two available offsets,
+so \eqref{eq:longer} gives $w^{p+1}=0$. Project the $w$-component
+of endpoint homology to $G_S/xG_S$, which kills boundaries. The products
+$y_jw^p$ for $j<\ell$ have distinct offsets strictly between $pv$ and
+$m$. Thus they survive and are independent modulo $xG_S$, since
+a word of length $p+1$ containing $x$ has offset at most $pv$.
+If there are $b'$ such $j\in J$, the columns of the internal Koszul
+differential with coefficient $\xi_0$ on wedges meeting these indices
+give
+\[
+ \rho_i\ge\binom qi-\binom{q-b'}i .
+\]
+Indeed the projected offset and the remaining wedge recover the column.
+
+For $\ell\ge3$ we have $b'\ge2$, except if
+$\ell=3$ and $a=2$. In that case $b'=1$ and we also use
+$\xi_1=w^{p-1}y_{v-1}e_w$. It is a cycle since $(p+1)v-1-m=v-4$
+is a sum of at most two available offsets. Its columns with wedges
+containing $3$ give $\binom{q-1}{i-1}$ additional independent entries.
+Restricting to projected offset $pv+2<m$ gives a signed identity
+matrix on these columns and zero on all $\xi_0$ columns.
+Thus in every case with $\ell\ge3$ we get, for $1\le i<q$,
+\[
+ \rho_i\ge\binom qi-\binom{q-2}i
+   =\binom{q-1}{i-1}+\binom{q-2}{i-1}\ge S_i .
+\]
+For $\ell=2$ the first cycle still gives $\rho_i\ge\binom{q-1}{i-1}$.
+Combining with \eqref{eq:convex} and the last rank in \eqref{eq:socle},
+we obtain for $D<v$
+\begin{equation}\label{eq:exceptions}
+ E_i\le\mathbf1_{\{D=1,\ i=q\}}+\mathbf1_{\{D=v-1,\ i=q-1\}} .
+\end{equation}
+
+When $D=1$ the extra term $(q-1)\binom{v-1}q$ in \eqref{eq:cgap}
+covers the possible unit at $q$. In \eqref{eq:bgap} the affected indices
+are $q,q+1$. For $i\ge3$ the right side is at least $2\binom vi$,
+and at $i=2$ use $\binom v2-1\ge v$.
+When $D=v-1$ the index $q-1$ is strictly below $D$ and both affected
+Betti indices $q-1,q$ are below $D$, so the right side of
+\eqref{eq:bgap} is at least $2\binom v{i-1}$ there. The extra term
+in \eqref{eq:cgap} is again positive. In both cases the first difference
+of $K_v$ and symmetry give $K_v(D)-\min K_v\ge2^v-2v-2\ge6$.
+This covers $2\sum E_i$ in \eqref{eq:sumgap}.
+
+Finally if $D=v$ the target is $T_{v+1}$. Since each of the two
+blocks is nonempty, the number of $i$-subsets containing either specified
+block is at most $\binom{q-1}{i-1}$ per block. Hence
+$E_i\le2\binom q{i-1}$ and $\Delta c_i\ge(v-2)\binom{v-2}{i-1}$.
+Adding adjacent terms and then summing proves the remaining bounds
+as at the end of Section~\ref{sec:ordinary}, since $v-2\ge2$ and
+$v-2\ge v/2$. This completes the proof. \hfill$\square$
+
+\begin{example}\label{ex:attain}
+Take $S=\langle16,17,20,21\rangle$ and $b=1$, $L=v=5$.
+Although $e=4<v$, both rings attain $[z]T_5=10$.
+Indeed the sums of three offsets from $\{0,1,4,5\}$ fill $[0,15]$.
+The least lengths for offsets below $16$ therefore give the Ap\'ery
+representatives, and padding with $16$ gives maximal length.
+After regular reduction, let $y,t,w$ denote the letters $1,4,5$.
+The five offsets of least length two are $2,6,8,9,10$, and seven
+offsets have least length three. Thus through degree three the sole
+minimal relation is $yt=0$. All nine quartic monomials not divisible
+by $yt$ supply minimal relations. This proves the assertion.
+\end{example}
+
+\begin{example}\label{ex:weight}
+Let $S=\langle8,9,11,12\rangle$, $b=1$, $L=4$. In length $n\ge2$
+every offset from $0$ to $4n$ occurs, so exactly the offsets below eight
+survive. Thus $x=[8]$ is regular. Modulo $x$, the basis offsets are
+$0$ in degree zero, $1,3,4$ in degree one and $2,5,6,7$ in degree two.
+It follows that
+$G_S/xG_S=k[y,t,w]/(yt,w^2,y^3,y^2w,t^3,t^2w)$.
+The six relations and four socle quadrics give Betti numbers $(1,6,9,4)$.
+Hence $c_2=4>\theta_2(4)=3$. The target has Betti numbers
+$(1,7,14,11,3)$. Thus $2\Delta\beta_1+\Delta\beta_2=7$, while minimizing the same
+combination of the right sides of \eqref{eq:bgap} gives eight. Arbitrary
+positive weightings on selected degrees therefore require a different analysis.
+\end{example}
+\clearpage
+\section{Second values with both endpoints prescribed}\label{sec:fixed}
+Call a member of the class in Corollary~\ref{cor:fixed} \emph{proper}
+if $e\le v$. The second value of any statistic in \eqref{eq:bounds}
+means its largest source value on proper members. Its distance from
+the maximum is the least gap. This convention excludes \emph{all}
+maximizers. A second value need not exist, and different statistics
+may select different members.
+
+\subsection{The first layer below maximal embedding dimension}
+We first determine both polynomials when $e=m-1$. This will also
+control progressions of arbitrarily large length at fixed $v=m-1$.
+
+\begin{theorem}\label{thm:layer}
+Let $m=v+1$, $e=v\ge3$. There is a unique nonzero Ap\'ery element
+$\omega$ that is not an atom. Let $r$ count the atoms $g>m$ for which
+$\omega-g$ is an atom. Then $1\le r\le v-1$ and
+\begin{equation}\label{eq:pairing}
+ c_i(R_S)=\theta_i(v)-\binom{v-2}{i-1}+\binom{v-1-r}{i-r}
+ \qquad(i\ge1).
+\end{equation}
+If $x=[m]$ is regular, $\mathcal B(G_S)=\mathcal B(R_S)$.
+Otherwise $r=1$ and
+\begin{equation}\label{eq:torsion}
+ \mathcal B(R_S)=T_v,\qquad
+ \mathcal B(G_S)=T_v+z(1+z)^{v-1}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Write $d'=v-1$. The other $d'$ atoms account for all but one of the
+nonzero Ap\'ery elements. Each proper nonempty subword of a factorization
+of $\omega$ is again in the Ap\'ery set. Thus every such factorization
+has length two. The local reduction by $t^m$ has basis the unit, the
+$d'$ atoms and $\omega$. Products of atoms are zero except for the
+pairs summing to $\omega$. Each participating variable has a unique
+partner, possibly itself. The differential $\partial_{i+1}$ in this
+reduction has rank
+\[
+ \binom{d'}{i+1}+\binom{d'}i-\binom{d'-r}{i-r}.
+\]
+The first term comes from constants. A row with coefficient $\omega$
+is hit precisely when its wedge omits a participating variable, in
+which case adjoining that variable and using its partner realizes
+the row alone. Subtract this rank from $(d'+2)\binom{d'-1}i$ to obtain
+\eqref{eq:pairing}. In the regular case the cone reduction has exactly
+the same products.
+
+Now use $A=G_S/xG_S$, $T=(0:_{G_S}x)$ and $N$ from
+Section~\ref{sec:ordinary}. If $T\ne0$, then $N=A_{\ge3}\ne0$,
+$\nu=2$ and all jumps equal two. Hence $T$ identifies with $A_{\ge3}$
+with degrees lowered by two. A nonzero cubic in $A$ must have all three
+pairs representing $\omega$. Comparing numerical exponents forces all
+three letters to be equal, say $y$. A second representation of $y^2$
+would give another such cubic after multiplication by $y$. Thus $r=1$.
+The only surviving monomials in degrees at least two are
+$y^2,\ldots,y^l$ for some $l\ge3$. In particular the other variables
+annihilate $A_{\ge1}$. Over the polynomial ring $P$ on the $d'$ letters
+other than $x$,
+\[
+ \mathcal B_P(A)=T_v,\qquad \mathcal B_P(T)=(1+z)^{d'} .
+\]
+Indeed the rank of $\partial_{i+1}$ on $A$ is
+$\binom{d'}{i+1}+(l-1)\binom{d'-1}i$ by multiplication by $y$ in the
+positive degrees. The module $T$ is a shifted copy of $k[y]/(y^{l-2})$
+with the other variables acting by zero.
+
+It remains to rule out cancellations between the two rows after taking
+$x$-homology first. The only possible differential is
+\[
+ d_2\colon \operatorname{Tor}_i^P(A,k)\longrightarrow
+ \operatorname{Tor}_{i-2}^P(T,k)(-1),\qquad i\ge2 .
+\]
+The source is supported in internal degrees $i+1,i+l$.
+Indeed in coefficient degrees $2,\ldots,l-1$ the $y$-direction is exact,
+and constants give no cycles. The target has degrees $i,i+l-3$,
+according as the wedge omits or contains $y$. Only $l=4$ can contribute.
+
+In this case cycles in coefficient degree one are spanned modulo
+boundaries by $z_h e_F$, with $z_h$ any letter other than $x,y$.
+A term $y e_F$ in a cycle must omit $y$ from $F$, and the boundary on
+$\{y\}\cup F$ eliminates it. Lift $z_h e_F$ to the cone and divide
+its internal differential by $x$, taking zero for a zero product.
+The next internal differential represents $d_2$ up to sign.
+Only wedges containing $y$ matter in the target. Their entries come
+from deleting two letters $z_j,z_k$ other than $y$ from $F$.
+A nonzero entry would be a terminal of degree two, whose translate
+by $m$ is $y^4$. Thus the sum of the three numerical exponents of
+$z_h,z_j,z_k$ would be the exponent of $y^4$.
+
+Neither $z_hz_j$ nor $z_hz_k$ can then vanish in the cone.
+A longer expression for either pair, followed by the remaining letter,
+would represent that exponent in length at least four. Its order is four,
+and the only length-four word is $y^4$, since it survives modulo $x$
+and in $A$ no other quartic survives. Both pairs are therefore nonzero
+multiples of $x$. After division and multiplication by the remaining
+letter the numerical exponents agree, so the two terms cancel with
+opposite Koszul signs. This proves $d_2=0$ and \eqref{eq:torsion}.
+\end{proof}
+
+\begin{corollary}\label{cor:second}
+Fix $m=v+1$, $L=v\ge3$ and $\gcd(m,b)=1$. The largest proper
+polynomial of either ring in the order $\preceq_*$ is $T_v$. The
+least gaps, in the order of \eqref{eq:bounds}, are
+\[
+ v\binom{v-2}{i-1},\qquad v\binom{v-1}{i-1},\qquad v2^{v-1}.
+\]
+Omitting just $m+2b$ is the unique minimizer for every $c_i$ with
+$1\le i\le v-2$, every $\beta_i$ with $1\le i\le v-1$ and the sum.
+All proper members tie for $c_{v-1}$ and $\beta_v$.
+\end{corollary}
+\begin{proof}
+For $e<v$ use Proposition~\ref{prop:ordinary}, with the hypersurface
+case $e=2$ immediate. For $e=v$ write $a$ for the omitted index.
+If $a\ge2$ the missing Ap\'ery representative is $2m+ab$ and $r=a-1$.
+If $a=1$ it is $2m+(m+1)b$ and $r=v-1$, pairing indices from $2$ to $v$.
+Indeed these are the least attainable nonnegative offsets in the missing
+residue, measured in units of $b$, and they require two letters. All
+other representatives also use the least offset in their residue.
+Thus adding copies of $m$ always gives maximal length, so $x$ is regular.
+In \eqref{eq:pairing} the last binomial counts $i$-subsets containing
+all $r$ participating letters. For $1\le i\le v-2$ its maximum
+$\binom{v-2}{i-1}$ requires $r=1$. Subtract $T_v$ from $T_{v+1}$ to
+obtain the gaps.
+\end{proof}
+
+If $m=v+1$ is fixed but $L,b$ may vary, the largest proper local
+polynomial remains $T_v$ and the largest proper cone polynomial is
+$T_v+z(1+z)^{v-1}$ for $v\ge3$. This follows from
+Proposition~\ref{prop:ordinary} and Theorem~\ref{thm:layer}. The latter
+maximum is attained with $b=1$, $L=m+3$ and generators
+\begin{equation}\label{eq:long}
+ m,\quad m+1,\quad m+j\ (4\le j\le m-1),\quad 2m+3 .
+\end{equation}
+The last generator cannot be a sum of two earlier ones since index two
+is missing, and $3m>2m+3$. Its initial form is killed by $x$ since
+$m+(2m+3)=3(m+1)$. In particular the upper estimate in the second
+part of Proposition~\ref{prop:ordinary} is sharp in every degree.
+
+\subsection{The last two ranks for a short progression}
+The socle calculation determines the highest two rows for \emph{every}
+short progression. Here the proper members attaining a second value
+can be read off without computing a matrix.
+
+\begin{theorem}\label{thm:top}
+Let $m>v+1$, $L=v\ge3$ and $\gcd(m,b)=1$. For either ring every proper
+member has $c_{v-1}=\beta_v=0$. The second values of $c_{v-2}$ and
+$\beta_{v-1}$ coincide. They equal the largest entry in the applicable
+column of \eqref{eq:socle}, taken over the available omissions $a$.
+All and only the single deletions attaining that entry are extremizers
+for these two statistics.
+
+Consequently, with just $v\ge4$ fixed and both endpoints retained, the
+least gaps and their equality conditions are
+\begin{equation}\label{eq:top}
+\begin{array}{c|c|l}
+ \text{statistic}&\text{least gap}&\text{condition on a proper member}\\ \hline
+ c_{v-1},\ \beta_v &1&m\equiv2\bmod v\\
+ c_{v-2}&2(v-3)&m\equiv3\bmod v,\ e=v\\
+ \beta_{v-1}&2(v-2)&m\equiv3\bmod v,\ e=v .
+\end{array}
+\end{equation}
+\end{theorem}
+\begin{proof}
+If $e=v$ there is exactly one deletion and the remaining positive
+indices have gcd one. Apply Lemma~\ref{lem:socle}. If $e<v$, only
+$e=v-1$ could give a nonzero $c_{v-2}$, by the length of the Koszul
+complex. In that case there are two omissions. If the remaining indices
+have gcd one, then $R=0$ by the prefix bound $H_x\le2$, so
+\eqref{eq:syzend} gives $c_{v-2}(G_S)=0$. Otherwise $v-2\le v/2$,
+so $v=3,4$ and the source is a full progression on its shorter scale.
+Again $c_{v-2}=0$. Lemma~\ref{lem:local} gives the local assertion.
+
+For the uniform minima let $q=v-2\ge2$. At $m=v+1$ the bounds at the end
+of Section~\ref{sec:ordinary} strictly exceed the proposed minima.
+Otherwise $\Delta c_{q+1}=\Delta\beta_v$ equals $v-D$ if $D<v$ and $v$
+if $D=v$. By \eqref{eq:cgap} the other syzygy gap is
+\[
+ \Delta c_q=q+(D-q)_+\binom{q+1}2+(q-D)_+(q+1)-E_q .
+\]
+At $D=q$ every single deletion gives $c_q=3$, hence $E_q=2-q$ and
+$\Delta c_q=2q-2$. Smaller embedding dimensions give strictly larger
+gaps. For $D<q$ we have $E_q\le1$, so $\Delta c_q\ge2q$.
+For $D=q+1$ we have $E_q\le0$, hence $\Delta c_q\ge q+\binom{q+1}2$.
+For $D=q+2$ use $E_q\le2$. These inequalities give the stated minima
+also for $\Delta\beta_{v-1}=\Delta c_q+\Delta c_{q+1}$.
+The residues are realized by $m=v+2,v+3$, respectively, with $b=1$
+and any single deletion.
+\end{proof}
+
+\subsection{A finite description of all second values}
+The second values at prescribed endpoints can be computed from a finite
+list of integer matrices. The point of the next result is uniformity in
+all three parameters. For example, to minimize the gaps with only $v$
+fixed we can dispense with all but two of the progressions with $m=v+1$.
+
+\begin{theorem}\label{thm:finite}
+Fix $v\ge2$. For each field the following rules give the exact least
+gaps with both endpoints required, for the local ring and the cone.
+\begin{enumerate}
+\item For specified $m,b,L$, use the residue matrices below on increasing
+index lists $I$ containing $0,L$ with $2\le |I|\le v$.
+Discard inadmissible lists. For each statistic $\Psi$ in \eqref{eq:min}
+take
+\begin{equation}\label{eq:class}
+ \min_I\ \Psi\big(P_{v,D}-B_I\big),
+\end{equation}
+where $B_I$ is the polynomial obtained from the corresponding matrices.
+The minimizing lists are precisely all second extremizers. An empty
+list of candidates means there is no second value.
+\item If only $v$ is prescribed, take the minimum of the same expressions
+over the following finite family. For $m=v+1$ use the deletion of index
+two in Corollary~\ref{cor:second} and \eqref{eq:long}, both at $b=1$.
+For $v=2$ use just $\langle3,5\rangle$ in this step.
+For $m>v+1$ use $L=v$. For each index list put
+\[
+ g=\gcd(I),\quad J=\{j/g:j\in I,\ j>0\},\quad u=v/g,\quad
+ C_I=\max\{v+2,\ u^2+\textstyle\sum_{a\in J}a\}.
+\]
+It suffices to take
+\begin{equation}\label{eq:cutoff}
+ v+2\le m<C_I+v,\qquad
+ b\in\{1,\ldots,\lceil(u-1)/g\rceil\}\cup\{1,m+1\},
+ \qquad \gcd(m,bg)=1 .
+\end{equation}
+For $m\ge u^2$ or $g\ge u$, $b=1$ alone suffices.
+\end{enumerate}
+For literal interval completion restrict the second rule to $b=1$.
+For fixed $v$ there is a finite list of matrix pairs even for the
+first rule as $(m,b,L)$ vary. Their ranks over the prime field suffice.
+\end{theorem}
+
+\begin{proof}
+\emph{Residue matrices for bounded multiplicity.}
+Write the candidate generators as $m$ and $g_j=m+bj$ for $j\in I$
+positive. Require $\gcd(m,b\gcd(I))=1$. Consider words in the $g_j$ of
+length $n\le m-1$, including the empty word, and record their exponents
+$z=nm+b\sum j$. In each residue $\rho$ modulo $m$ let $\omega_\rho$ be
+the least exponent. This is the Ap\'ery representative. A word of length
+at least $m$ contains a nonempty subword of sum divisible by $m$, by the
+prefix argument. Removing it decreases the exponent in the same residue,
+and replacing it by copies of $m$ strictly increases length at the same
+exponent. Thus a maximal-length expression uses at most $m-1$ letters
+other than $m$. Keep the candidate precisely when each $g_j$ is its
+residue minimum and no word of length at least two realizes that minimum
+in its residue. A decomposition using $m$ would violate minimality in
+the residue, which proves the test.
+
+For each word put $p_z=(z-\omega_\rho)/m$, retaining its length $n$.
+For $s\ge0$ we have
+\begin{equation}\label{eq:ordtable}
+ o_\rho(s):=\operatorname{ord}(\omega_\rho+sm)
+   =s+\max_{p_z\le s}(n-p_z).
+\end{equation}
+Indeed the missing letters are copies of $m$. The maximum is constant
+for $s\ge m-1$, since a word at the residue minimum gives a nonnegative
+candidate. To add a generator $a$ to a basis exponent in residue $\rho$
+write $\omega_\rho+a=\omega_{\rho'}+cm$, $c\ge0$.
+In the local reduction by $t^m$ take basis $\rho$ and send it to $\rho'$
+if $c=0$, to zero otherwise. In the cone take basis $(\rho,s)$ in degree
+$o_\rho(s)$ and send it to $(\rho',s+c)$ exactly when
+$o_{\rho'}(s+c)=o_\rho(s)+1$, to zero otherwise. These are the entries
+in the usual alternating Koszul matrices, omitting $m$ in the local
+reduction. At degree $i$ subtract the two adjacent matrix ranks from
+the chain dimension to obtain $[z^i]B_I$.
+
+For the cone keep entire internal degrees through $m+e-2$, counting
+each wedge letter as degree one. Indeed the zeroth homology on $x=[m]$
+has representatives of degree at most $m-1$ by the bound on word length.
+A terminal of order $n$ gives a new such representative of degree at
+least $n+2$, so the first homology including its wedge shift also lies
+in degrees at most $m-1$. Taking homology first on $x$ leaves $e-1$
+more wedge letters. This proves the cutoff. In particular $s\le2m-2$
+suffices, irrespective of the numerical size of the generators.
+
+For fixed $m$ and $e$ there are only finitely many matrix patterns.
+More explicitly one can prescribe the index residues modulo $m$ and use
+comparisons between words of length at most $m$, allowing translations
+by at most $2m$ copies of $m$, to determine all retained entries and
+the minimality test. The signs compared have the form
+$hm+bJ'$ with $|h|\le3m$ and $m\mid J'$ for words in the same residue.
+Hence for $b>4m$ the same tests work at $b=4m+1$, which is coprime to
+$m$. The changed residue labels merely permute the bases. For each
+retained $b$ these tests are linear inequalities and equalities in
+the indices. This also covers unbounded $L$ when $m=v+1$.
+
+\medskip\noindent
+\emph{Large shifts.}
+The eventual periodicity of Betti numbers of shifted monomial curves
+and the comparison with their tangent cones have been studied by
+Vu and by Herzog and Stamate \cite{r16,r9}. We give the reduction here
+to specify the cutoff and the dependence on the step.
+
+Suppose $m>v+1$, so $L=v$. All indices are below $m$ and hence give
+minimal generators. Put $d=bg$ and $H=\langle J\rangle$.
+For $B\in H$ let $\lambda(B)$ be the least number of letters of $J$
+summing to $B$. In a shortest word fewer than $u$ letters differ
+from $u$, since a nonempty block among $u$ such letters with sum
+divisible by $u$ could be shortened. Therefore
+\[
+ B/u\le\lambda(B)\le B/u+u-1,\qquad
+ B\ge u^2\ \Longrightarrow\ B\in H,\quad
+ \lambda(B+u)=\lambda(B)+1 .
+\]
+For membership, each residue modulo $u$ is reached in at most $u-1$
+letters because $\gcd(J)=1$, and we can pad by $u$. The length identity
+follows by deleting a letter $u$ from a shortest word for $B+u$.
+
+If $d\ge u-1$ or $m\ge u^2$, then for $B,B+jm\in H$, $j\ge1$,
+\[
+ \lambda(B+jm)+jd>\lambda(B).
+\]
+Consequently, for the least offset $B\in H$ in each residue modulo $m$,
+$\lambda(B)m+dB$ is the Ap\'ery representative. Every larger offset
+in the residue gives an exponent larger by a positive multiple of $m$.
+The representation at the least offset, padded by copies of $m$, has
+maximal length since increasing the offset decreases length at fixed
+exponent. Thus $x$ is regular. The local and cone reductions coincide,
+with basis $E_B$ at these least offsets. Their product is $E_{B+B'}$
+if $B+B'$ is a least offset and lengths add, zero otherwise.
+In particular the polynomials are independent of the step in this
+range. This proves the truncation in $b$ in \eqref{eq:cutoff}.
+
+For $m\ge C_I$ we have $m\in H$, so the omitted offsets are exactly
+$m+H$. Form the algebra $D_H$ on all $E_B$, $B\in H$, multiplying
+by the length-additivity rule without any cutoff. Subadditivity
+of $\lambda$ gives associativity. Its ideal $N_m$ spanned by $m+H$
+gives the common reduction $D_H/N_m$. Use the polynomial ring on
+variables of weights $a\in J$, giving $E_B$ weight $B$.
+Both modules are finite over the last variable $Y_u$ by the length
+identity. Taking Koszul homology first on $Y_u$, the zeroth row for
+$D_H$ has weights below $u^2+u$, and the first row has the same
+bound including its wedge shift. The other wedge letters contribute
+at most $\sum_{a\in J}a-u$. Thus all Tor weights of $D_H$ are strictly
+below $C_I$. Those of $N_m$ are at least $m$. The maps on Tor vanish,
+giving
+\[
+ \mathcal B(D_H/N_m)=\mathcal B(D_H)+z\mathcal B(N_m).
+\]
+Translation by $v$ identifies $N_m$ with $N_{m+v}$ up to a degree shift,
+since $\lambda(B+v)=\lambda(B)+v/u$ throughout $m+H$.
+This proves periodicity with period $v$, also preserving the target
+parameter $D$ and the condition $\gcd(m,g)=1$. We can therefore reduce
+$m$ to \eqref{eq:cutoff} using $b=1$ in the stable range.
+For $m=v+1$ the simultaneous maxima just proved suffice in the second
+rule. When $v=2$ a proper source is a hypersurface. All these reductions
+preserve the restriction $b=1$ if imposed initially, and field extension
+preserves all ranks.
+\end{proof}
+
+\begin{example}\label{ex:split}
+At $(m,b,L)=(9,1,5)$ over $\mathbb Q$, both rings give the following
+values, listed from $\beta_0$ through the last nonzero entry.
+\[
+\begin{array}{c|l}
+ \text{indices} &\text{Betti numbers}\\ \hline
+ 0,1,2,3,4,5 &(1,12,25,25,14,3)\\
+ \text{any one interior deletion}&(1,7,14,12,4)\\
+ 0,2,3,5 &(1,8,12,5)\\
+ 0,1,4,5 &(1,6,8,3)\\
+ \text{other two interior deletions}&(1,5,6,2)
+\end{array}
+\]
+These rows follow by \eqref{eq:ordtable} using internal degrees at
+most $13$. The remaining lists have at most three generators, giving
+$(1,1)$, $(1,2,1)$ or $(1,3,2)$ here. Only $\langle9,11,12,14\rangle$ attains the
+second value of $\beta_1$. The second values of $\beta_2$ and of
+the sum each require a single deletion.
+\end{example}
+
+For illustration, the second rule gives the following least gaps when
+both endpoints must remain minimal and only $v$ is fixed.
+The entries below agree for both rings over $\mathbb Q$ and $\mathbb F_2$.
+\[
+\begin{array}{c|l|l|r}
+ v&\Delta c_i&\Delta\beta_i&\Delta(1)\\ \hline
+ 2&(2)&(2,2)&4\\
+ 3&(2,1)&(2,3,1)&6\\
+ 4&(1,2,1)&(1,4,4,1)&12\\
+ 5&(3,6,4,1)&(3,11,13,6,1)&42\\
+ 6&(5,10,14,6,1)&(5,16,30,24,8,1)&108\\
+ 7&(6,15,30,25,8,1)&(6,22,55,65,38,10,1)&252
+\end{array}
+\]
+Each entry is minimized separately. Every minimum in this table has
+a witness with $b=1$, so the table also applies to interval completion
+at fixed $v=\min(w,m-1)$. At $v=6$ retaining the endpoints raises the
+least sum gap from $60$ to $108$.
+For example, $\langle11,12,13,14,15,17\rangle$ inside the interval
+$[11,17]$ gives gaps $(6,16,30,34,18,4)$, summing to $108$.
+Finding closed formulas for the constrained minima in every degree
+remains open here.
+\appendix
+\section{Formal verification and reproducibility}\label{sec:lean}
+The Lean release of \emph{NS-P14-Lean} proves the tangent-cone
+inequality in Corollary~\ref{cor:interval}. Its declaration is
+\begin{center}
+\small\texttt{NSP14.NumericalSemigroup.p14\_totalBetti\_le\_intervalCompletion}.
+\end{center}
+It quantifies over numerical semigroups, fields and natural homological
+degrees, including $S=\N$ and degree zero. The target is generated by the
+literal interval. Each cone is defined from the completed semigroup ring
+and presented on its own minimal generators. The invariant
+\texttt{totalBetti} uses the dimension of full Koszul homology. The
+development proves its finiteness and identifies this homology with Tor
+over the corresponding polynomial ring.
+
+The formal argument predates the proof here. In particular the release
+does not certify the progression comparison, the syzygy-rank order,
+the sharp gaps, rigidity, second values or local-ring conclusions here.
+The numerical tests accompanying the manuscript are supplementary.
+To reproduce Example~\ref{ex:split}, run
+\texttt{python3 endpoints.py 9 1 5} in the \texttt{checks} directory.
+For the table following that example run \texttt{python3 endpoint\_min.py v p}
+with $v=2,\ldots,7$ and $p=0,2$. Zero selects rational arithmetic.
+
+\medskip
+\noindent
+The release \href{https://doi.org/10.5281/zenodo.24280890}{v1.0.0}
+of \href{https://github.com/stksk310/NS-P14-Lean}{\texttt{stksk310/NS-P14-Lean}}
+records Lean v4.36.0-rc2 and the following revisions.
+\begin{center}\small
+\begin{tabular}{ll}
+Release & \texttt{a5e122a4d09536b1609c5faa8d419f8faf81671f}\\
+Proof snapshot & \texttt{1a5c6bac9a4fd38a8bc5d13b4c7372e654466e6e}\\
+mathlib & \texttt{139105d28c7685a154cb3093f79edb2e16708099}
+\end{tabular}
+\end{center}
+The archived axiom inventory lists \texttt{propext}, \texttt{Classical.choice}
+and \texttt{Quot.sound}. To repeat verification, check out the proof snapshot
+with Git history, install the pinned toolchain and dependencies and run
+the following at the repository root, choosing a fresh output directory.
+\begin{verbatim}
+lake exe cache get
+python3 scripts/verify_run20.py \
+  --fresh-project-cache \
+  --output-dir verification/run20/runs/independent_new_id
+\end{verbatim}
+These instructions describe how to repeat the archived verification.
+No new Lean build was performed for this revision.
+
+\section*{Data Access Statement}
+The formal sources, dependency pins, verification scripts and archived
+evidence for the interval inequality are available at
+\url{https://doi.org/10.5281/zenodo.24280890}. The manuscript source
+bundle includes Python scripts for the finite checks of the new arguments.
+
+\section*{Declarations}
+\noindent\textit{Funding.} This research received no external funding.\\
+\textit{Conflicts of interest.} The author declares no conflicts of interest.
+\begin{thebibliography}{10}
+\bibitem{r2} H. Bresinsky, \emph{On prime ideals with generic zero $x_i=t^{n_i}$},
+Proc. Amer. Math. Soc. \textbf{47} (1975), 329--332.
+\bibitem{r3} G. Caviglia, \emph{A hyperplane restriction theorem and applications
+to reductions of ideals}, Proc. Amer. Math. Soc. Ser. B \textbf{9} (2022), 325--335.
+\bibitem{r4} G. Caviglia, A. Moscariello and A. Sammartano,
+\emph{Bounds for syzygies of monomial curves},
+Proc. Amer. Math. Soc. \textbf{152} (2024), 3665--3678.
+\href{https://arxiv.org/abs/2307.05770v2}{arXiv:2307.05770v2}.
+\bibitem{r5} M. DeVos, \emph{A short proof of Kneser's addition theorem for abelian groups},
+in \emph{Combinatorial and Additive Number Theory}, Springer Proc. Math. Stat.
+\textbf{101}, Springer, New York, 2014, 39--41.
+\bibitem{r7} P. Gimenez, I. Sengupta and H. Srinivasan,
+\emph{Minimal graded free resolutions for monomial curves defined by arithmetic
+sequences}, J. Algebra \textbf{388} (2013), 294--310.
+\href{https://arxiv.org/abs/1108.3203v1}{arXiv:1108.3203v1}.
+\bibitem{r8} M. Green, \emph{Restrictions of linear series to hyperplanes, and some
+results of Macaulay and Gotzmann}, in \emph{Algebraic Curves and Projective Geometry},
+Lecture Notes in Math. \textbf{1389}, Springer, Berlin, 1989, 76--86.
+\bibitem{r9} J. Herzog and D. I. Stamate, \emph{On the defining equations of the
+tangent cone of a numerical semigroup ring}, J. Algebra \textbf{418} (2014), 8--28.
+\href{https://arxiv.org/abs/1308.4644v3}{arXiv:1308.4644v3}.
+\bibitem{r12} M. Kneser, \emph{Absch\"atzung der asymptotischen Dichte von Summenmengen},
+Math. Z. \textbf{58} (1953), 459--484.
+\bibitem{r13} N. P. H. Lan, N. C. Tu and T. Vu,
+\emph{Betti numbers of the tangent cones of monomial space curves},
+Acta Math. Vietnam. \textbf{49} (2024), 347--365.
+\href{https://arxiv.org/abs/2307.05589v1}{arXiv:2307.05589v1}.
+\bibitem{r14} A. Moscariello and A. Sammartano,
+\emph{Open problems on relations of numerical semigroups}, in
+\emph{Recent Progress in Ring and Factorization Theory}, Springer Proc. Math. Stat.
+\textbf{477}, Springer, Cham, 2025, 365--380.
+\href{https://arxiv.org/abs/2406.00790v1}{arXiv:2406.00790v1}.
+\bibitem{r16} T. Vu, \emph{Periodicity of Betti numbers of monomial curves},
+J. Algebra \textbf{418} (2014), 66--90.
+\end{thebibliography}
+\end{document}

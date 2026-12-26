@@ -1,0 +1,28 @@
+# NS-P14 · R04 research draft
+
+**Keisuke Sato, _Syzygy ranks and extremal Betti numbers of numerical semigroups_**
+
+[Manuscript (PDF, 26 pages)](NS-P14-R04.pdf) · [Standalone LaTeX](NS-P14-R04.tex) · [Full source and checks (ZIP)](NS-P14-R04.zip)
+
+The archive includes the modular LaTeX sources, a build script, a Japanese guide, verification notes, Python checks and saved results. The [Lean release](https://doi.org/10.5281/zenodo.24280890) verifies the interval-completion inequality for tangent cones in Corollary 1.2. The stronger results in this draft have not been formalized in that release.
+
+The [R02 provisional preprint](https://github.com/stksk310/NS-P14-Lean/blob/99085f7aa8e66214e8fb49dcba16410e4cb1150e/preprints/NS-P14-R02-provisional.pdf) remains available separately.
+
+## Follow-up conjecture
+
+[Japanese research note](follow-up/NS-P14-gap-probe-JA.md) · [Note, scripts and results (ZIP)](follow-up/NS-P14-gap-probe.zip)
+
+The follow-up explores a binomial formula for the fixed-endpoint gaps in Section 8. The general formula is conjectural. The note records finite checks for v = 4 through 9 over the rationals and the field of two elements. It is separate from R04.
+
+## ファイルの確認と展開
+
+このディレクトリで次のコマンドを実行すると、配布ファイルの照合、両アーカイブの展開、R04の内部ファイルの照合ができます。
+
+```sh
+sha256sum -c SHA256SUMS
+unzip NS-P14-R04.zip
+unzip follow-up/NS-P14-gap-probe.zip
+(cd P14-R04 && sha256sum -c SHA256SUMS)
+```
+
+R04の再現手順は展開後の `P14-R04/README_JA.md` にあります。別紙の予想の検算は `gap-probe` 内で `python3 -B check.py` を実行してください。
