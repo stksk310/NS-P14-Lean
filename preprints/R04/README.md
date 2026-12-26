@@ -14,6 +14,12 @@ The [R02 provisional preprint](https://github.com/stksk310/NS-P14-Lean/blob/9908
 
 This separate note gives a proof of the binomial identity proposed below and classifies its minimizers over any field, both for the local ring and for the tangent cone. Only the appendix on the first two Betti numbers uses a finite computation. The extensions have not been formalized in Lean or independently peer reviewed.
 
+## The total Betti gap with both endpoints retained
+
+[Proof draft (PDF, 8 pages)](total-gap/NS-P14-total-gap.pdf) · [LaTeX](total-gap/NS-P14-total-gap.tex) · [Source and checks (ZIP)](total-gap/NS-P14-total-gap.zip) · [日本語解説と再現手順](total-gap/)
+
+The second companion addresses the sum left open in the first. It gives a closed formula and classifies all minimizers for fixed target embedding dimension at least five. It also solves the sum problem at prescribed short progressions. Its proof uses the first companion without the computational appendix. This is a research draft pending independent review and Lean verification.
+
 ## Original follow-up conjecture
 
 [Japanese research note](follow-up/NS-P14-gap-probe-JA.md) · [Note, scripts and results (ZIP)](follow-up/NS-P14-gap-probe.zip)
@@ -22,7 +28,9 @@ The follow-up explores a binomial formula for the fixed-endpoint gaps in Section
 
 ## ファイルの確認と展開
 
-このディレクトリで次のコマンドを実行すると、配布ファイルの照合、両アーカイブの展開、R04の内部ファイルの照合ができます。
+上の別冊2本の配布物は各ディレクトリの `SHA256SUMS` で照合できます。再現手順は [次数別の最小差](endpoint-gaps/) と [全次数の総和](total-gap/) にあります。
+
+R04 本体と最初の探索メモの照合と展開には、このディレクトリで次のコマンドを実行します。
 
 ```sh
 sha256sum -c SHA256SUMS
