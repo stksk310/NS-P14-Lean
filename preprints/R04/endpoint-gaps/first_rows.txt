@@ -1,0 +1,10 @@
+Special case 6 (1, 5) 9 3 1
+h = 2 v <= 15 lists 399 least other margin 0
+h = 3 v <= 25 lists 12066 least other margin 0
+h = 4 v <= 17 lists 6110 least other margin 0
+h = 5 v <= 21 lists 54019 least other margin 1
+h = 6 v <= 16 lists 11396 least other margin 3
+h = 7 v <= 18 lists 43704 least other margin 6
+t = 2, v = 5 distribution [(1, 1), (3, 5)]
+t = 2, v = 6 distribution [(2, 5), (6, 5)]
+PASS
