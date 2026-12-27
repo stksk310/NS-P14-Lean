@@ -1,6 +1,10 @@
 # Extremal syzygies of numerical semigroups · R08
 
-Keisuke Sato · English research draft
+Keisuke Sato · English research draft · [日本語の案内](README_JA.md)
+
+[All sources and the Omissions PDF](NS-P14-R08.zip) · [Verification record](VERIFICATION.md) · [Checksums](SHA256SUMS)
+
+The source archive contains all four standalone TeX files, the modular sources, the 18-page Omissions PDF, rerunnable checks and verification logs. Download the full, Core and Geometry PDFs separately below.
 
 | Reading edition | Pages | Contents |
 |---|---:|---|
