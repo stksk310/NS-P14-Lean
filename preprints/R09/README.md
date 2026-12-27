@@ -29,7 +29,7 @@ This research draft continues the R08 papers. It includes new proofs and reprodu
 | F | $\{2,4,7,8,9,10,11\}$ | $L\ge29$ で $j=h-i=14$ の唯一の勝者 |
 | D, E | $\{a,7,8,9,10,11,12\},\ a=2,4$ | $L\ge29$ で同じ極大多項式を実現 |
 
-$L\le14$ では条件を満たす7欠損配置が存在しない。$15\le L\le21$ の完全な達成配置は本文の表1、各ランク値は `ranks.txt` に収録した。
+$L\le14$ では条件を満たす7欠損配置が存在しない。$15\le L\le21$ の完全な達成配置は本文の表1、各ランク値は `ranks.txt` に収録した。極大値に達する20配置の全210ランクは、線形形式で割る前の環で標数2の行列を直接計算して照合した。
 
 | $L$ | 15 | 16 | 17 | 18 | 19 | 20 | 21 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -38,7 +38,7 @@ $L\le14$ では条件を満たす7欠損配置が存在しない。$15\le L\le21
 
 ## Reproduction
 
-Run from the extracted `NS-P14-R09` directory. The PDF needs only the single TeX file and a suitable TeX installation. The reference environment used pdfTeX 1.40.26, CPython 3.12.14 with the standard library, and GCC 14.2.0 with OpenMP and 128-bit integers. Keep assertions enabled. The longest enumeration can take tens of minutes. The number of OpenMP workers is adjustable. Progress goes to standard error.
+Run from the extracted `NS-P14-R09` directory. The PDF needs only the single TeX file and a suitable TeX installation. The reference environment used pdfTeX 1.40.26, CPython 3.12.14 with the standard library, and GCC 14.2.0 with OpenMP and 128-bit integers. Keep assertions enabled. The longest enumeration can take tens of minutes. The additional direct and uniform checks can be run separately. The number of OpenMP workers is adjustable. Progress goes to standard error.
 
 ```sh
 set -e
@@ -48,12 +48,12 @@ for pass in 1 2 3
 do
   pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build NS-P14-R09.tex
 done
-for name in verify anchors four
+for name in verify anchors four direct
 do
   python3 -B "$name.py" > "build/$name.txt"
   diff -u "$name.txt" "build/$name.txt"
 done
-for name in pencils ordinary late checks ranks
+for name in pencils ordinary late checks ranks uniform
 do
   g++ -O3 -std=c++17 -fopenmp "$name.cpp" -o "build/$name"
   OMP_NUM_THREADS=3 "build/$name" > "build/$name.txt"
@@ -71,5 +71,7 @@ done
 | `late.cpp` | Proposition 5.4. First three excesses at length 24 on the twelve later and six earliest three-interval models. |
 | `ranks.cpp` | Table 1. In each positive characteristic line, the case count is the number of lists with a detected change at that prime. Every comparison includes all lists. The size guard left 1 and 881 blocks with conservative bounds at lengths 20 and 21 respectively. No list relying on these bounds attains a maximal vector. |
 | `checks.cpp` | Required rank-11 certificate for F. Also directly checks the initial four ranks of F and Q at lengths 22–24, both unresolved entries from R08 Six for P at lengths 20–23 and the entire characteristic change there. Includes `ranks.cpp` and `pencils.cpp`. |
+| `direct.py` | Independent GF(2) calculation in the original homogeneous ring, before taking a linear section. It reproduces all 210 ranks of the 20 short maximal lists, and both entries of P at lengths 20–23. Reads the candidate lists and rank vectors from `ranks.txt`. |
+| `uniform.cpp` | Cross-check of Table 1. Uses the same integer reduction as `ranks.cpp` but takes the largest prime correction separately for each component, even if the primes differ. The maximal vectors and all attaining lists agree with the prime-by-prime results. |
 
 The two pencil counts use different length restrictions and may overlap. The short-list count of 17,167 is separate. Earlier papers and the preliminary note are referenced by fixed Git commits in the PDF. The earlier note is also available beside the R09 archive on GitHub.
