@@ -1,0 +1,120 @@
+\section{Filling a projective monomial curve}\label{sec:projective}
+We return to the two-dimensional algebra that recorded the length
+and the offset of a word. Now both are part of the grading data
+and there is no numerical cutoff. Fix $v\ge4$ and write
+\[
+ C_A=k[st^a:a\in A],\qquad \{0,v\}\subset A\subseteq[0,v]\cap\mathbb Z,
+ \qquad |A|\ge3 .
+\]
+We retain the standard grading by the exponent of $s$. Two letters
+alone give a polynomial ring, which we exclude from rank comparisons.
+
+\begin{theorem}\label{curve}
+Filling the segment gives the greatest polynomial $T_v$.
+Among proper subsets the greatest polynomial in the order $\preceq_*$
+has ranks
+\begin{equation}\label{curvebound}
+ P_i(v)=\theta_i(v-1)-\binom{v-3}{i-1}+H_i\qquad(i\ge1),
+\end{equation}
+where $H_i$ is as in \eqref{profiles}. It is attained exactly by
+deleting $2$ or $v-2$. For $1\le i\le v-2$ every proper subset
+has $c_i<\theta_i(v)$. The last rank $c_{v-2}$ equals $1$ for a
+single interior omission and zero for every other proper subset.
+\end{theorem}
+The correction in \eqref{curvebound} is the same as in \eqref{runner}.
+In particular the greatest proper polynomial in the numerical problem
+exceeds that in the projective problem by $vz(1+z)^{v-2}$.
+
+\begin{proof}
+The full algebra is free over its two endpoints, with basis the
+unit and all internal letters. Reduction gives the square-zero
+algebra of length $v$. For a single omission $a$, the first
+endpoint is regular. Its quotient is exactly $F$ from
+Section~\ref{sec:one}, since at each attainable offset only the
+shortest length survives. Keeping just the first comparison in
+Lemma~\ref{core} gives
+\[
+ c_i(C_A)=\theta_i(v)-v\binom{v-3}{i-1}+S_i-\lambda_i.
+\]
+Indeed $w$-homology gives $Q$ and the possible extra line in degree
+one, and only the second differential can cancel. At an edge take
+$\lambda_i=0$. In the interior use \eqref{cancel} and its equality
+analysis. Thus $S_i-\lambda_i\le H_i$ with simultaneous equality
+exactly for $a=2,v-2$. The claimed formula follows by
+\eqref{eq:scalar}. It is strictly below $\theta_i(v)$ throughout
+the stated range since $H_i<v\binom{v-3}{i-1}$ there.
+
+Suppose now that $t=v+1-|A|\ge2$. The first endpoint is regular,
+so $c_i=0$ for $i>h:=|A|-2=v-1-t$. In particular the last rank
+in the theorem vanishes. We first assume $\gcd(A)=1$. For $h=1$
+we have a hypersurface and all positive ranks vanish.
+Take $h\ge2$, use $Q=Q_C$ from Section~\ref{sec:endpoint}, and put
+$N=\dim Q-h-1$. Over the endpoints $C_A$ has rank $v$, one for
+each monomial ideal $M_r$. Thus its endpoint homology has dimensions
+$h+1+N,N-t,0$ by Euler characteristic. Taking homology in the other
+$h$ variables gives, for $1\le i\le h$,
+\begin{equation}\label{curveK}
+ c_i(C_A)\le \theta_i(h+1)-t B_i+K_i,\qquad
+ B_i=\binom{h-1}{i-1},\qquad K_i=N\binom hi-d_i ,
+\end{equation}
+where $d_i$ is the differential rank into wedge size $i$ on $Q$
+with output coefficient degree at least two. Indeed $Q$ contributes
+$\theta_i(h+1)+N\binom{h-1}i-d_i$ and the other row at most
+$(N-t)B_i$. Lemma~\ref{lem:harmonic} and the pivot argument
+of \eqref{pivot} give
+\begin{equation}\label{curveest}
+ K_i\le\frac{h+2}{i+2}N B_i,\qquad
+ K_i\le\sum_{j=0}^{h-1} N_j\binom{h-1-j}{i-1}.
+\end{equation}
+
+We give the numerical comparison explicitly. The allowance for
+$K_i/B_i$ in \eqref{curvebound} is
+\[
+ R_i=\frac{\theta_i(v-1)-\theta_i(h+1)-\binom{v-3}{i-1}+H_i}{B_i}+t.
+\]
+For $t=2$ it equals $h+3-h/(h-i+1)+H_i/B_i$.
+Here $N\le4$ by \eqref{eq:layers} and $|A\bmod v|>v/2$.
+At $i=h$ we have $K_h=N$ and $R_h=h+4$.
+For $i<h$, \eqref{cuts} gives $K_i/B_i\le4+(h-i)/(h-1)$,
+which suffices for $h\ge4$ since $R_i\ge h/2+3$.
+At $h=3$ the two allowances are $5,9/2$ as needed.
+For $h=2,i=1$ the allowance is four. In the case analysis following \eqref{vfive}, $N=2$ except for
+$Y=\{1,4\}$. There $Q=k[y,z]/(yz,y^4,z^4)$ and $d_1=4$ by
+the four columns with coefficients $y,y^2,z,z^2$, so $K_1=4$.
+
+For $t\ge3$ combine the negative binomial in $R_i$ with the
+last term of \eqref{eq:scalar}. Its coefficient on $\binom{v-4}{i-1}$
+becomes $v-3-(i-1)/(v-2-i)\ge0$. Hence
+\[
+ R_i\ge (t-1)(h+1+t/2)-(i-1)/(t-1).
+\]
+Use $N\le N^*$, where by Section~\ref{sec:strict} and \eqref{W}
+\[
+ N^*=\begin{cases}
+ 2t&t\le h,\\
+ 2t+t^2/(h+1)&t>h\ge4,\\
+ t^2/4+3t/2+1/4&t>h,\ h=2,3.
+ \end{cases}
+\]
+In the last line $s=2$ in \eqref{W}. Since
+$(h+2)N^*/12\ge(h-1)/(t-1)$, it suffices by \eqref{curveest}
+to check $i=1$. In the first two cases the margins
+$(t-1)(h+1+t/2)-(h+2)N^*/3$ are respectively
+\[
+ h(t/3-1)-5t/6-1+t^2/2,\qquad
+ h(t/3-1)-5t/6-1+\frac{(h-1)t^2}{6(h+1)} .
+\]
+The first is nonnegative for $h\ge t\ge3$, the second for
+$h\ge4,t\ge5$, by monotonicity starting at $(3,3)$ and $(4,5)$.
+For $h=2,3$ in the last case the margins are $t^2/6+t/2-10/3$
+and $t^2/12+t-53/12$, nonnegative from $t=4$ on. For $(h,t)=(2,3)$
+use $K_1\le\lfloor28/3\rfloor=9=R_1$ and $K_2=N\le7<R_2$.
+
+Finally divide by $g=\gcd(A)>1$ if necessary. The algebra is unchanged
+up to relabelling and the preceding comparison bounds it by $T_{v/g}$,
+also for lengths two and three by the hypersurface and full cases.
+For $v=4,5$ this has no positive ranks. For $v\ge6$, $v/g\le v-3$
+and $\theta_i(v-3)\le P_i(v)$ by \eqref{eq:scalar}. Indeed the
+last summand $(v-2)\binom{v-4}{i-1}$ absorbs $\binom{v-3}{i-1}$
+for $1\le i\le v-4$, and the smaller ranks vanish thereafter.
+\end{proof}

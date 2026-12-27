@@ -1,0 +1,6 @@
+All endpoint subsets of size >=3, Q v=4..7, F2 v=4..8: {'curves': 359, 'nonprimitive': 17}
+Lengths (4,1), delete offset 2, char 0 : [1, 9, 18, 15, 6, 1, 0] vs [1, 10, 20, 15, 4, 0, 0, 0]
+Lengths (4,1), delete offset 2, char 2 : [1, 9, 18, 15, 6, 1, 0] vs [1, 10, 20, 15, 4, 0, 0, 0]
+One deletion, Q and F2, dimensions 3..6: {'full': 32, 'positive': 35, 'reversed': 38}
+Two omissions in length 6, F2, rows 2 : [1, 16, 49, 64, 42, 14, 2, 0]
+Two omissions in length 6, F2, rows 3 : [1, 27, 114, 221, 245, 168, 72, 18, 2, 0]

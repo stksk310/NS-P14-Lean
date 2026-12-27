@@ -30,11 +30,10 @@ For instance, at $v=7$ the minimum $252$ is isolated up to $270$,
 where both a different edge residue and an interior deletion occur.
 
 \subsection{A uniform estimate}
-For a real $z>0$ write $u=1+z$, $X=R_S$ or $G_S$, and define
+For real $z>0$ write $\B(X;z)$ for evaluation at $z$. Put $u=1+z$, $X=R_S$ or $G_S$, and define
 \[
  F_z(X)=\B(X;z)/u^e,\qquad F_z(T)=\B(G_T;z)/u^{v+1}.
 \]
-In this section we also use $\B(X;z)$ for evaluation at $z$.
 The powers divide out the contribution of the exterior spaces in
 the Koszul complex. Put
 \[
@@ -274,3 +273,67 @@ same positive limit. Both sequences exist with $b=1$, $m>2L$
 and index $1$ retained. For $z_1=1,z_2=2$ the entire curve is the
 triangle with vertices $(1,1),(1/2,1/2),(2/3,1/3)$. The two readings
 are simply the total Betti number and the Betti polynomial at two.
+
+\subsection{The sharp relative error threshold}
+For the integer $t$ the errors need not vanish. In fact, given an
+upper limit on the arguments, two suitably chosen readings are as
+robust in the worst case as any fixed finite list.
+
+\begin{theorem}\label{noise}
+Fix $0<z_1<z_2$, $u_i=1+z_i$ and put
+\[
+ b_*=\frac1{u_1}+\frac{z_1}{u_2}<1,\qquad
+ \epsilon_*=\frac{1-b_*}{1+b_*}.
+\]
+Suppose $t=o(L)$ and $|w_i/W_{z_i}-1|\le\epsilon$ with fixed
+$\epsilon<\epsilon_*$. For all sufficiently large $L$,
+\begin{equation}\label{threshold}
+ t=\min\left\{j\ge0:u_1^jw_1+z_1u_2^jw_2>
+                         \frac{2b_*}{1+b_*}\right\}.
+\end{equation}
+For every $\epsilon>\epsilon_*$ the two readings can be ambiguous
+at arbitrarily large lengths, even between zero and one omission.
+For a fixed largest argument $Z$, the best supremal tolerance among
+all fixed finite sets of positive arguments is attained by
+$\{\sqrt{1+Z}-1,Z\}$.
+\end{theorem}
+\begin{proof}
+We have $g_{z_1}(y)+z_1g_{z_2}(y)\ge1$ by taking
+$1-z_1(1-y)$ in the first maximum and $1-y$ in the second.
+At $j=t$ the test statistic is at least $1-\epsilon-o(1)$.
+At $j=t-1$ it is at most $(1+\epsilon)b_*+o(1)$. The threshold
+lies strictly between these bounds for large $L$.
+
+For sharpness take a full progression with $1-y$ tending to
+$1/(u_2 b_*)$, between $1/u_2$ and $1/u_1$. Its limiting readings
+are $1/(u_i b_*)$. A single omission with $D=L$ has limiting
+readings $1/u_i$. These choices are possible with $b=1$ and
+$m>2L$ by rounding the first residue. The two error intervals
+overlap in both coordinates for large $L$ if
+$(1-\epsilon)/b_*<1+\epsilon$.
+
+Finally let $U=1+Z$ and minimize $1/(1+z)+z/U$ for $0<z\le Z$.
+The minimum $b_0=(2\sqrt U-1)/U$ is attained at $\sqrt U-1$.
+For the same two examples with $1-y\to x=1/(U b_0)$ in the
+full case, the ratio of limiting readings at every $0<z\le Z$
+lies in $[1,1/b_0]$. Indeed $(1+z)x\le1/b_0$, and
+$(1+z)(1-zx)\le1/b_0$ is the minimizing inequality just proved.
+Thus no fixed finite list improves the threshold of this pair.
+\end{proof}
+
+At $1$ and $2$ the supremal tolerance is $1/11$, and the test is
+$2^jw_1+3^jw_2>10/11$. The limiting ambiguous pairs are
+$(3/5,2/5)$ and $(1/2,1/3)$. Allowing arguments up to three, the optimal pair $1,3$
+raises the tolerance to $1/7$.
+
+A finite sufficient condition follows by replacing the error on
+each coordinate by $\epsilon+(1+\epsilon)u_i E_{z_i}$, where
+\[
+ E_z=\frac{(A_z+1/u)t+L\sqrt z/(u\sqrt{L+1})+1/(uz)}
+               {T_{L+1}(z)/u^{L+1}} .
+\]
+Indeed for $L\ge6t$ the proof of \eqref{shape} bounds the absolute
+error there by $E_z$. The last term in the numerator accounts for
+replacing $T_{L+1}(z)/u^{L+1}$ by $L/u$. Since $g_z\ge1/u$,
+the test is valid whenever both enlarged errors are below
+$\epsilon_*$. A known upper bound on $t$ can be used in this check.
