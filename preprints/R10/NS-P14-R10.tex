@@ -42,8 +42,8 @@
 \title[Cubic relations and the Betti profile]{Cubic relations and the tails of the Betti profile}
 \author{NS-P14 research notes \textnormal{---} R10 draft}
 \begin{abstract}
-For a progression with $t$ omitted terms and all pair sums
-present, we compare Betti numbers with those of the best
+For a progression of length $L\ge3t+2$ with $t$ omitted terms
+and all pair sums present, we compare Betti numbers with those of the best
 consecutive block of omissions. In the initial range the cubic
 count determines every normalized gain up to $o(t^{3/2})$,
 uniformly over individual lists. A reflection argument gives
@@ -51,7 +51,7 @@ a strict gap below the triangle upper bound. At the transition
 scale the maxima are asymptotically independent of length,
 and the possible limiting curves have right derivative at zero
 given by the corresponding equation constants. The first
-length improving the total Betti number is $3t+\Theta(\sqrt t)$.
+admissible length improving the total Betti number is $3t+\Theta(\sqrt t)$.
 For fixed $t$ we give a finite description of the maxima
 outside a bounded final segment. We locate the first strict
 rank improvement counted from the end for $4\le t\le31$
@@ -264,7 +264,7 @@ at most
 Choose $B_0$ large, then $\delta,\gamma$ small, then $k$ large.
 \end{proof}
 
-\subsection{Three occurrences of a letter set}
+\subsection{Counting the letters from the chosen set}
 Apply just the first two comparisons of Lemma~\ref{lem:alphabet}
 to the multiplication table, retaining every tied pair. The
 table now splits by the number of $U$-letters in a product.
@@ -317,6 +317,28 @@ For the second use $N_i+N_{i-1}=\binom{h+1}{i-1}$ with
 $N_0=0$. The final assertion follows from the positive uniform
 lower bound for $D_1/t^{3/2}$ in \cite[Theorem 1.1]{nine}.
 
+
+\begin{corollary}\label{cor:rate}
+For $x=i\sqrt t/h\le1/8$ and $y=x+t^{-1/2}$, the error
+in each formula of Theorem~\ref{thm:transfer} is
+$O(t^{3/2}y^{1/12})$.
+\end{corollary}
+\begin{proof}
+For $y$ small put $\xi=y^{1/12}$. In the proof of
+Lemma~\ref{lem:alphabet} use $B_0=1/\xi$, $\delta=\xi$,
+$\gamma=\xi^2/8$ and $k=\lceil 1024\xi^{-4}\log(1/\xi)\rceil$.
+The neighbor union bound still tends to zero since
+$\delta\sqrt t\ge t^{11/24}$. The triangle cost is
+$O(\xi)t^{3/2}$ and
+$|U|=O(\xi^{-5}\log(1/\xi))\sqrt t$.
+After division by $t^{3/2}N_i$, the discarded rows cost
+$O(x\xi^{-10}\log^2(1/\xi))=O(\xi)$, the longer cycles
+cost $O(x)$, and the repeated terms cost $O(t^{-1/2})$.
+The lower estimate of \cite[Lemma 2.2]{nine} costs $O(y)$
+on this scale. Away from zero the uncompressed graph bound
+and the same lower estimate suffice. Use adjacent indices as
+before.
+\end{proof}
 
 \section{A strict gap below the triangle bound}\label{sec:gap}
 
@@ -614,8 +636,9 @@ count as in the overlap case bounds the total number of
 internal labels by $O_K(\sqrt t)$.
 
 In the successful case every internal label has exactly the
-same representations in its prefix, in both lists. The two
-sides use disjoint vertices. Unused letters of $U$ may be
+same representations in its prefix, in both lists. Low labels are determined by positions at most $l$. For high
+labels use positions at most $r$ in the reversed coordinate.
+The two sides use disjoint vertices. Unused letters of $U$ may be
 copied as arbitrary additional distinct interior letters.
 Projecting the new table onto the copied labels recovers the
 old internal table with all other products zero. In either
@@ -669,6 +692,37 @@ $\sqrt t/h=o(x_m)$. Then
 $i\sqrt t/h\sim x_m$ and $\sqrt t N_i/C\sim x_m$.
 Theorem~\ref{thm:transfer} gives $F(x_m)/x_m\to b$, proving
 the derivative assertion and Theorem~\ref{thm:profile}.
+
+
+\begin{corollary}\label{cor:interval}
+The set of possible $b$ in Theorem~\ref{thm:profile} is a
+closed interval, possibly a point. For each fixed field and
+each fixed $x$, the same holds for the set of values $F(x)$.
+\end{corollary}
+\begin{proof}
+The copying argument also works with $t+1$ omissions at any
+allowed new length. Use one additional alternating pair in
+the padding. The same gap test applies, and the exceptional
+case still costs only $O_K(\sqrt t)$ labels. The Poisson means
+for the same $u$ change by $o(1)$ at fixed $x$, and the two
+normalizations change by a factor $1+o(1)$. Thus both
+sequences, at any choice of lengths, have downward steps
+of size at most $o(1)$, by first fixing the tolerance in
+the compression argument and then sending it to zero.
+Every value strictly between the lower and upper limits
+is approached along downward crossings. Theorem~\ref{thm:profile}
+extracts the corresponding limiting curves.
+\end{proof}
+
+
+In fact Corollary~\ref{cor:rate} gives
+$F(x)=bx+O(x^{13/12})$ uniformly among the limiting curves
+near zero. They are also locally H\"older continuous with
+exponent $1/7$. Indeed, for fixed tolerance $\xi$ the choices
+in that corollary give $O_X(\xi)$ limiting error in
+\eqref{eq:compression} after division by $t$, and Lipschitz
+constant $O(\xi^{-5}\log(1/\xi))$ for the Poisson averages.
+Take $\xi=|x-x'|^{1/7}$ for small distances.
 
 
 \section{An interval of exact optimality for total Betti numbers}
@@ -749,7 +803,7 @@ strict improvement in total Betti number satisfies
  2a_{1/2}\le\liminf\frac{L_*(t)-3t}{\sqrt t}
  \le\limsup\frac{L_*(t)-3t}{\sqrt t}\le 8 .
 \]
-Here $a_{1/2}>0$. There is no assumption of monotonicity in length.
+Numerically $2a_{1/2}\approx2.81614$. No monotonicity in length is assumed.
 \end{theorem}
 \begin{proof}
 The first term of \eqref{eq:stars} bounds the normalized gain
@@ -795,6 +849,54 @@ count in the second regime it is at least $hp-t-o(1)$,
 since the upper truncation costs exponentially little.
 This proves positivity. At $p=1/2$ the positive part at
 zero has mean $1/(2\sqrt\pi)<\sqrt2$. Substitute $L=h+t+1$.
+\end{proof}
+
+
+\subsection{A strict envelope at every finite transition point}
+\begin{corollary}\label{cor:shape}
+Every limiting curve in Theorem~\ref{thm:profile} satisfies
+\[
+ F(x)\le 1-\frac{\sqrt2}{x}
+              +\frac{1-e^{-\sqrt2 x}}{x^2}<1
+              \qquad(0<x<\infty).
+\]
+In particular $\sqrt2\le\liminf_{x\to\infty}x(1-F(x))
+\le\limsup_{x\to\infty}x(1-F(x))\le2$.
+\end{corollary}
+\begin{proof}
+Write $w_l=v_{l+1}$ for $l\ge1$, $\delta=2t-s$ and
+$R=\sqrt{2\delta}$. Among strictly decreasing positive
+integer sequences extended by zeros, the following lower
+bound on initial masses is convenient.
+\[
+ \sum_{l=1}^m w_l\ \ge\ \int_0^m (R-y)_+\,dy .
+\]
+For $m\ge R$ this follows since there are at most $R$
+positive terms. For $0<m<R$, failure would leave a positive
+tail of mass greater than $(R-m)^2/2$. Strict decrease up
+to that tail would give
+$w_{m+1}\le m^{-1}\sum_{l=1}^m w_l-(m+1)/2<R-m-1/2$.
+But the tail has mass at most $\binom{w_{m+1}+1}2$, a
+contradiction.
+
+At $i=\lfloor xh/\sqrt t\rfloor$ for fixed $x>0$, the first
+term of \eqref{eq:stars} divided by $C$ is $s+O_x(\sqrt t)$.
+The later increments are all at most $t$ and are untruncated
+for large $t$, since $j\ge2t-O_x(\sqrt t)$ and there are
+at most $\sqrt{2t}$ of them. Their weights
+$(j)_l/(h)_l$ decrease and equal $e^{-xl/\sqrt t}+o(1)$
+uniformly up to $\sqrt{2t}$. This follows by expanding the
+logarithms of $1-i/(h-a)$ for $0\le a<l$, using $h\ge2t$.
+Apply summation by parts to the mass bound. Along any
+subsequence with $\delta/t\to c$ this gives
+\[
+ \limsup\frac{\Delta_i}{tC}
+ \le c-\int_0^{\sqrt{2c}}(\sqrt{2c}-y)e^{-xy}\,dy
+ =\int_0^{\sqrt{2c}}(\sqrt{2c}-y)(1-e^{-xy})\,dy .
+\]
+The right side increases with $c\in[0,1]$. Apply this to
+maximizing lists and integrate at $c=1$. The lower bound
+in Theorem~\ref{thm:profile} gives the last assertion.
 \end{proof}
 
 
@@ -949,7 +1051,7 @@ range endpoint minus $d$ gives the second row. The row is
 increasing, and a basis for a longer range can be truncated
 at $e+d$ and padded to $d+1$ letters if needed.
 
-We certify $\rho(A)\ge d_e$ through $e=31$. On growing a
+We certify $\rho(A)\ge d_e$ through $e=31$. Use $H$ locally for the holes of a prefix. On growing a
 prefix the rank never decreases. After multiplying by
 $\ell_0^{-1}$, the rank is that of
 \[
@@ -1030,7 +1132,7 @@ necessary in terms of $t$. In each end distinguish a near
 prefix of width $q$ (positions $0,\ldots,q-1$), ending with
 a hole, or take $q=0$. The remaining holes in that end are
 called distant. Write $q_1,q_2$ for the two widths, $d$ for
-the sum of the dimensions $|A|-1$ on the two nonempty near
+the sum of the dimensions $|A|-1$ over nonempty near
 prefixes, and $f$ for the total number of distant holes.
 An empty prefix contributes zero to $d$. Choose
 \[
@@ -1225,7 +1327,10 @@ This research draft was developed with OpenAI Codex (GPT-6)
 under the project initiator's direction. The new arguments
 have no Lean certification or independent human review.
 The finite part of Theorem~\ref{thm:tail} uses the accompanying
-C++ source and transcript. The asymptotic arguments and
+C++ source and transcript. A separate check over $\mathbb F_2$
+computes $1\,433$ ranks on $199$ short lists directly in the
+original homogeneous presentation and compares the endpoint
+bounds. The asymptotic arguments and
 Theorem~\ref{thm:finite} require no enumeration.
 
 
