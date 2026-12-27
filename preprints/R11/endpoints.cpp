@@ -1,5 +1,5 @@
 // Two-stamp ranges and characteristic-free ranks of truncated multiplication.
-// Compile g++ -O3 -std=c++17 tails.cpp -o tails, assertions enabled.
+// Compile g++ -O3 -std=c++17 endpoints.cpp -o endpoints, assertions enabled.
 #include <algorithm>
 #include <cassert>
 #include <cstdint>
@@ -49,12 +49,13 @@ Z det(U A,U H,int goal,int style){
    r++;
  }
  Z last=1;int k=0;
- for(int j=0;j<c&&k<goal;j++){
+ for(int ij=0;ij<c&&k<goal;ij++){
+   int j=c-1-ij;
    int row=k;while(row<r&&!m[row][j])row++;
    if(row==r)continue;
    if(row!=k)for(int w=0;w<c;w++)swap(m[row][w],m[k][w]);
    Z pivot=m[k][j];
-   for(int v=k+1;v<r;v++)for(int w=j+1;w<c;w++){
+   for(int v=k+1;v<r;v++)for(int w=0;w<j;w++){
      __int128 x=(__int128)pivot*m[v][w]-(__int128)m[v][j]*m[k][w];
      assert(x%last==0);x/=last;
      assert(x>=-(Z(1)<<55)&&x<=(Z(1)<<55));
@@ -94,9 +95,29 @@ void grow(U A,U H,U sums,int left,int limit,int goal,int lower){
  if(!left){if(!leaf(A,H,goal))exit(2);return;}
  if(p+left-1>limit)return;
  int e=pop(H);
+ // All earlier jumps are known by induction.
+ int cap[]={0,1,2,5,8,11,14,19,24,31,36,43};
+ while(cap[lower]<e)lower++;
+ if(left==1&&(A&bit(p-1)))return;
+ if(lower+2==goal && left>=2){
+   // An additional interval of length 2 followed by 2 holes
+   // forces 2 independent new rows. Without such an interval,
+   // at most one letter is inserted before the penultimate hole.
+   // If the old sums and one inserted letter cannot do it, prune.
+   U needed=(bit(p+left)-bit(p))&~sums;
+   if(needed){
+     bool ok=false;
+     for(int z=p;z<=first(needed);z++){
+       U add=bit(z)|(A<<z);
+       if(2*z<127)add|=bit(2*z);
+       if(!(needed&~add)&&((sums|add)&bit(p+left))){ok=true;break;}
+     }
+     if(!ok)return;
+   }
+ }
  if(p>=2*e+2*goal-lower-1 && left>=goal-lower)return;
  // A new retained run followed by holes must provide new pivots.
- if(lower+1==goal && p+left>length(sums|(bit(p)-1)))return;
+ 
  if(lower+1==goal && ((~sums)&(bit(p+left)-bit(p))))return;
  if((sums&bit(p))){
    int pairs=0;
@@ -111,7 +132,7 @@ void grow(U A,U H,U sums,int left,int limit,int goal,int lower){
        for(U a=A-1;a;a&=a-1){
          b=max(b,pop((A<<first(a))&h)); if(b>=goal){resolved=true;counts[5]++;break;}
        }
-       if(!resolved && b<pop(h) && pop(A)>b+1){
+       if(!resolved && b<pop(h) && pop(A)>b+1 && (left>3 || pop(h)<=goal+1)){
          int target=min({pop(h),pop(A)-1,goal});
          Z g=0;
          for(int i=0;i<3 && g!=1;i++)g=gcd(g,det(A,h,target,0));
@@ -122,7 +143,8 @@ void grow(U A,U H,U sums,int left,int limit,int goal,int lower){
      if(!resolved)grow(A,h,sums,left-1,limit,goal,b);
    }
  }
- if(lower+1<goal && p+left<=limit){
+ if(lower+2==goal && left>=2 && (A&bit(p-1)) && H)return;
+ if(left>=2 && lower+1<goal && p+left<=limit){
    U ss=sums|(A<<p);
    if(2*p<128)ss|=U(1)<<(2*p);
    grow(A|bit(p),H,ss,left,limit,goal,lower);
@@ -137,7 +159,7 @@ int main(){
    for(U a=basis;a;a&=a-1)cout<<" "<<first(a);
    cout<<endl;
    int b=prev+1;
-   if(d>=9){
+   if(d>=2){
      fill(counts,counts+8,0);
      int limit=2*b+d-3;
      assert(limit+1<N);

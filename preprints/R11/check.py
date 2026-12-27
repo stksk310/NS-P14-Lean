@@ -168,6 +168,44 @@ def example():
     print('ten-hole example, activity', bounds[-1], 'minor',determinant(mat))
 
 
+def terminal():
+    # Independent check before any linear section. Use total weights in
+    # the full homogeneous Koszul matrix as in R10, Section 2.1.
+    examples = [(12,[2,5,6]), (13,[4,5,6]), (14,[2,5,6,7]), (15,[2,5,6,7]),
+                (17,[2,5,6,7,8]), (20,[2,4,7,8,9,10,11]), (19,[2,4,7,8,9,10])]
+    lists = ranks = estimates = losses = 0
+    for L,H in examples:
+        I = sorted(set(range(L+1))-set(H))
+        assert sums(I)==set(range(2*L+1))
+        h, t = len(I)-2,len(H)
+        A = [i for i in I if i < max(H)]
+        a = sum(any(m-b in A for m in H) for b in A if b)
+        run = L-max(H)
+        assert run >= t+1
+        m = next(j for j in range(1,a+1) if j*a-comb(j,2)>=t)
+        rt = next(j for j in range(1,a+1) if comb(j+1,2)>=t)
+        for j in range(h):
+            i = h-j
+            C = comb(h,i)
+            strand = ((h+2)*comb(h+2,i+1)-comb(h+2,i+2)
+                      - gf2_rank(I,set(range(2*L+1)),i))
+            E = 2*t*C-(i+1)*comb(h+1,i+2)+strand
+            rank = 2*t*C-E
+            assert rank <= min(j,t+a)*comb(h+1,j)
+            for k in range(1,min(j,t+a)+1):
+                q = 1+max(0,k-t-rt)
+                if run>=t+q:
+                    assert rank*h >= C*(k*h-j*comb(q,2))
+                    estimates += 1
+            if 1<=j<=m:
+                assert rank == j*comb(h+1,j)-comb(h+1,j-1)
+                losses += 1
+            ranks += 1
+        lists += 1
+    print('GF(2) full lists',lists,'ranks',ranks,'ordered bounds',estimates,
+          'terminal equalities',losses)
+
+
 def constants():
     assert (F(18,7)*F(895,1000)*(F(895,1000)+F(5,6))**2
             *(F(4,3)-F(893,1000)))<F(64,21)
@@ -194,6 +232,7 @@ if __name__=='__main__':
     constants()
     compression()
     exteriors()
+    terminal()
     runs = 0
     for r in (4,5,7,11,17):
         for a in (r-1, r, 3*(r-1)//2, 2*(r-1), 21*(r-1)//5):

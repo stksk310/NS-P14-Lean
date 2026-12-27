@@ -4,7 +4,7 @@
 \pdfinfoomitdate=1
 \pdftrailerid{}
 \pdfsuppressptexinfo=15
-\usepackage[a4paper,textwidth=158mm,textheight=238mm,centering]{geometry}
+\usepackage[a4paper,textwidth=158mm,textheight=242mm,centering]{geometry}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,mathtools}
 \usepackage[expansion=false]{microtype}
@@ -46,6 +46,8 @@ We study the gains in Betti numbers over the optimal contiguous
 block of $t$ omissions in a progression retaining all pair sums.
 At fixed distance from the last rank the leading gain is determined,
 for every $t$, by a minimum over pairs of two-stamp bases.
+For $4\le t\le43$ we certify the exact first strict gain
+at sufficiently large lengths, over every field.
 At the transition scale every limiting profile $F$ has a second
 asymptotic invariant $\lim_{x\to\infty} x(1-F(x))$.
 We identify it with the cost of controlling almost all the
@@ -54,7 +56,9 @@ recovers the same two-stamp minimum. A generic flag gives an
 explicit improvement to the upper envelope at every positive
 argument. A construction with translated intervals raises the
 uniform lower bound for the equation coefficient from
-$1/(6\sqrt6)$ to $(47/6)(5/94)^{3/2}$.
+$1/(6\sqrt6)$ to $(47/6)(5/94)^{3/2}$. A multiscale
+comparison gives a cube-root error estimate for the passage
+from equations to higher Betti numbers.
 \end{abstract}
 \maketitle
 
@@ -74,6 +78,16 @@ a kernel and then taking leading terms. These reductions
 allow us to treat both scales without assuming that the
 transition curve is unique.
 
+
+Sections~\ref{sec:tail} and \ref{sec:cubics} give the
+terminal formula and the new construction. Sections
+\ref{sec:inverse}--\ref{sec:bounds} study the transition.
+The question of uniqueness reduces to a single prefix,
+and both the initial slope and the coefficient at infinity
+are independent of the field along a common convergent
+sequence. Sections~\ref{sec:ends} and \ref{sec:finite}
+return to strict inequalities, for which a leading term of
+zero alone is inconclusive.
 
 \section{Ranks and the two scales}
 Write $I\subset[0,L]$ for an integral list with $0,L\in I$ and
@@ -382,6 +396,52 @@ so the asserted error bounds follow. If $j>\tau$ and
 $d>\tau$, using $k=\tau+1$ lowers the upper estimate for
 that list by a full unit, without increasing the stated
 error. This rules it out.
+\end{proof}
+
+
+\subsection{The first correction}
+
+For a fixed end with active quotient $P_\nu$ of dimension
+$a_\nu$, let
+\[
+ u_\nu=\dim\{T\in\operatorname{End}(P_\nu):
+       \mu_\nu(Tx,y)=\mu_\nu(x,Ty)\ \text{for all }x,y\}.
+\]
+The end multiplication $\mu_\nu$ uses the generic unit jet
+as in \eqref{eq:activejets}. Write $\rho$ for the generic
+rank of $y\mapsto\mu_\nu(x,y)$. Define $\gamma_t$ to be the
+maximum of $\sum_\nu(u_\nu-a_\nu)$ over the finite end
+patterns with $d=\tau=t+d_t^*$. It may be computed in the
+chosen characteristic.
+
+\begin{corollary}\label{cor:second}
+At fixed $t\ge4$ and fixed $j>\tau$,
+\[
+ \frac{M_{h-j}}{\binom hj}
+   =\min(j,2t)-\tau+\frac jh\gamma_t+O_{t,j}(h^{-2}).
+\]
+At $j=\tau$ the same right side computes the maximum
+restricted to $d=\tau$. In particular $\gamma_t>0$ would
+force an earlier strict improvement. An end with
+$\rho=a_\nu$ always satisfies $u_\nu\le a_\nu$.
+\end{corollary}
+\begin{proof}
+For $j\ge d$ use the full differential in
+\eqref{eq:activejets}. In a nonempty end of dimension $a$
+count its $a\binom nj$ input directions by the number of
+end directions missing from the wedge in a split basis.
+With none missing, injectivity follows from the zero radical.
+With one missing, identify $\bigwedge^{a-1}P_\nu$ with
+$P_\nu^*\otimes\det P_\nu$. The kernel condition for the
+resulting endomorphism is exactly the displayed symmetry,
+by reading the two omitted directions of each output.
+This also holds for $a=1$, when there is no such output.
+The contribution to the kernel is $u_\nu\binom{n-a}{j-1}$.
+The terms missing at least two have dimension $O_{t,j}(h^{j-2})$
+on the minimizing patterns. Divide by $\binom hj$ and use
+Theorem~\ref{thm:fixed} for $j>\tau$. Finally, if multiplication
+by $x$ is injective then $Tx$ determines $T$ by the same
+symmetry. The hypothesis $\rho=a_\nu$ supplies such an $x$.
 \end{proof}
 
 
@@ -711,6 +771,190 @@ the component count of \cite[Section 7]{om}.
 \end{proof}
 
 
+
+\section{A quantitative comparison in the initial range}\label{sec:transfer}
+
+For $U\subset I^\circ$ use the table of all labels controlled
+by $U$, now at the original length $L$. For $U\subset W\subset
+I^\circ$ write $K_a(U;W)$ for its cokernel dimension with the
+letters in $W\setminus U$ acting by zero. Thus, writing
+$K_a(U)=K_a(U;U)$,
+\[
+ K_a(U;W)=\sum_b K_b(U)\binom{|W|-|U|}{a-b}.
+\]
+Projection of the labels gives monotonicity in $U$ for fixed
+$W$. We use the endpoint inequalities
+\cite[Sections 2.1 and 4.1]{ten},
+\[
+ K_i(I^\circ)-2t N_i\le E_i\le K_i(I^\circ).
+\]
+
+\begin{lemma}\label{lem:relative}
+For $t^{-1/6}\le\xi\le1$ and sufficiently large $t$
+there exists $U$ with $|U|=O(\xi^{-3}\sqrt t)$ such that
+simultaneously for every $U\subset W\subset I^\circ$,
+$1\le a\le |W|$,
+\begin{equation}\label{eq:relative}
+ 0\le K_a(W)-K_a(U;W)
+       \le O(\xi t^{3/2})\binom{|W|}{a-1}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We first construct an order on representing pairs, refining
+\cite[Lemma 2.2]{ten}. A letter is incident to a label if
+it belongs to any representing pair. Put $B=1/\xi$ and
+$k=\lceil \xi^{-2}\rceil$. Choose a set $P$ meeting a pair
+for each label of width greater than $3t$. As in that lemma,
+$O(\log t)$ independent samples suffice, since in the
+appropriate first or last $3t$ positions at least $t$ choices
+work. Remove every label meeting $P$ in some representation.
+While a letter is incident to more than $B\sqrt t$ remaining
+labels, put it in $P$ and remove all those labels. Then
+$|P|=O(\xi\sqrt t)$ and the graph of \emph{all} remaining
+pairs has maximum degree at most $B\sqrt t$, since distinct
+neighbors give distinct sums. Its letters lie within the
+first or last $3t$ positions.
+
+Start $U$ empty. For each remaining label prefer pairs with
+as many factors outside $U$ as possible. When this number
+is positive and at most $k$ pairs tie for first place, mark
+their outside endpoints for this label. While some letter
+has marks from more than $\xi\sqrt t$ labels, put it into
+$U$ and recompute. During either positive value of the
+preferred number the tied set can only shrink. Thus each
+label pays for at most $4k$ insertions and
+$|U|\le8k\sqrt t/\xi$. In particular $U$ is disjoint from $P$.
+
+Give the remaining letters independent uniform scores in
+$[0,1]$. Put the letters of $U$ last and order each group
+by increasing score. Break ties on pairs by preferring the
+last letter present, then the next to last, with multiplicities.
+This is an additive comparison by lexicographic weights.
+Orient each selected nonloop edge with an outside endpoint
+from earlier to later, ignoring internal edges. Write $d_v^+$
+for the outdegree. We claim the scores can be chosen so that
+\begin{equation}\label{eq:fork}
+ \sum_{v\notin U}\binom{d_v^+}2=O(\xi t^{3/2}).
+\end{equation}
+
+For a label with at most $k$ tied pairs, its chosen outside
+endpoint was marked. Outgoing pairs of edges involving
+at least one such label cost at most $2t\xi\sqrt t$.
+For any other label with outside letters put $D$ equal to
+one minus the score of the later endpoint of the chosen
+pair, allowing the same definition for loops. The score
+being maximized is in $U$ if exactly one letter is outside,
+and otherwise is the larger outside score. Different
+representations of a label are disjoint. Hence
+$\Pr(D>z)\le e^{-kz}$ for $0\le z\le1$.
+
+For $z_l=\min(1,2^l/k)$, from $l=0$ until $z_l=1$, with
+probability tending to one every letter has at most
+$2B\sqrt t\, z_l$ distinct other neighbors of score at
+least $1-z_l$ in the graph of all remaining pairs.
+This follows by a binomial tail bound and a union bound,
+since $B\sqrt t/k\ge \xi\sqrt t/2$. Charge a pair of
+outgoing edges to the one with larger $D$. In the first
+range $D\le z_0$ the charge per edge is at most
+$2B\sqrt t/k$. In range $z_{l-1}<D\le z_l$ it is at
+most $2B\sqrt t\, z_l$ and the expected number of eligible
+edges is at most $2t\exp(-2^{l-1})$. Summing the expected
+bounds on the simultaneous neighbor event gives
+$O(Bt^{3/2}/k)=O(\xi t^{3/2})$. This proves
+\eqref{eq:fork} for some choice.
+
+We explain why the same choice works for all $W$. Every
+label controlled by $W$ keeps all its representations, so
+the orders above merely restrict. In the contraction on $W$
+first prefer the largest number of $P$-factors in each
+pair. Such a comparison can only lower rank, by filtering
+the source and target using total weight, including the
+wedge. Give the output label its preferred weight. Equality
+of weights retains the tied products in the diagonal blocks.
+We may continue comparisons separately in each block.
+
+In positive total $P$-weight, break all ties additively
+to one pair per label. On squarefree supports of size $a+2$
+the matrix is signed graph incidence as in
+\cite[Lemma 2.1]{nine}. Edges whose remaining wedge misses
+$P$ form a forest on each support. They are a star if it
+contains one $P$-letter, at most one edge for two, and
+absent for more. Hence the cokernel costs at most
+$2t|P|\binom{|W|}{a-1}$ by counting the other rows.
+
+In weight zero project to the labels controlled by $U$.
+This part costs at most $K_a(U;W)$, since only wedges
+avoiding $P$ occur. Columns with coefficient outside $U$
+project to zero. On these columns and the remaining rows
+use the comparisons defining \eqref{eq:fork}, first by
+the number outside $U$, then by the letter order.
+On each squarefree support choose one outgoing edge at
+each outside vertex having one. Their rows against the
+columns at these vertices are triangular in vertex order,
+with diagonal $\pm1$. The excess rows are bounded by
+pairs of outgoing edges on that support. Each such pair
+uses three fixed letters and occurs at most
+$\binom{|W|}{a-1}$ times.
+
+In both monomial counts rows with a wedge meeting an edge
+endpoint cost at most $4t\binom{|W|}{a-1}$. The remaining
+repeated rows are loops with disjoint wedges and have
+separate pivots by adjoining the loop letter to the wedge
+and using it as coefficient. In the second count that letter
+is outside $U$. Together with \eqref{eq:fork} these estimates
+prove \eqref{eq:relative}.
+\end{proof}
+
+\begin{theorem}\label{thm:cuberoot}
+Uniformly for $1\le i\le h$, $x=i\sqrt t/h\le1$,
+\[
+ \max\left\{\left|\frac{\Delta_i}{N_i}-\Delta_1\right|,
+ \left|\frac{\Delta_i+\Delta_{i-1}}{\binom{h+1}{i-1}}-\Delta_1\right|\right\}
+   =O\!\left(t^{3/2}(x+t^{-1/2})^{1/3}\right).
+\]
+Consequently all limiting profiles satisfy
+$F(x)=bx+O(x^{4/3})$ at zero.
+\end{theorem}
+\begin{proof}
+For an arbitrary alphabet $W$ the estimate
+$K_a(W)\le O(t^{3/2})\binom{|W|}{a-1}$ follows by breaking
+all ties and peeling successive vertices of minimum degree.
+The outdegree is at most $2\sqrt t$ since there are at most
+$2t$ edges. Use the outgoing-edge count above.
+
+Take $\xi_l=2^{-l}$ down to the last value at least $t^{-1/6}$.
+Replace the alphabets of Lemma~\ref{lem:relative} by successive
+unions $U_l$ starting with $U_0$, and put $U_{-1}=\varnothing$.
+This preserves the size estimate and the bound by monotonicity.
+Write $u_l=|U_l|$. At step $l$, the differences
+\[
+ D_{l,a}=K_a(U_l)-K_a(U_{l-1};U_l)
+\]
+are nonnegative, vanish at $a=0$, and for $a\ge1$ are
+bounded by $O(\xi_l t^{3/2})\binom{u_l}{a-1}$, using
+the preceding scale or the arbitrary-alphabet bound at zero.
+
+Extend each step to the full alphabet. Its $a=1$ term
+contributes at most $D_{l,1}N_i$ and these coefficients
+telescope to at most $K_1(I^\circ)$. The terms with $a\ge2$
+contribute at most
+\[
+ O(\xi_l t^{3/2})N_i\min\{1,u_l(i-1)/h\}.
+\]
+Indeed convolve with $\binom{h-u_l}{i-a}$ and require a
+uniform $(i-1)$-set to meet $U_l$. The last step to the
+full alphabet costs $O(t^{-1/6}t^{3/2})N_i$.
+Since $\sum_l \xi_l\min(1,x\xi_l^{-3})=O(x^{1/3})$ by
+splitting at $x^{1/3}$, the upper estimate follows from
+$K_1(I^\circ)\le E_1+2t$. The lower estimate is
+\cite[Lemma 2.2]{nine}, with error $O(t^{3/2}(x+t^{-1/2}))$
+after division by $N_i$, including block subtraction.
+Add adjacent estimates for Betti numbers. Finally maximize,
+use $N_i/\binom hi=i/(h-i+1)$ and pass to the profile limit.
+\end{proof}
+
+
 \section{A one-ended criterion for uniqueness}\label{sec:single}
 
 Here is a version of the optimization involving just prefixes
@@ -869,6 +1113,103 @@ by a sequence of constructions. It suffices to prove convergence
 of the one-ended curves on omission counts $t_n$ with
 $t_{n+1}/t_n\to1$. Interpolate at the same $p$ in
 \eqref{eq:step} and then use the modulus in $x$.
+
+
+
+\subsection{Rates for changing the length and the budget}
+
+\begin{proposition}\label{prop:rate}
+The two errors in \eqref{eq:single} are $O_X(t^{-1/8})$
+uniformly for $0\le x\le X$, also with the width cutoff.
+In particular changing lengths at fixed $t$ costs
+$O_X(t^{-1/8})$ in either statistic. For $s\le t$,
+\[
+ 0\le C_t-C_s\le O(t^{3/2})\left((1-s/t)^{1/4}+t^{-1/8}\right).
+\]
+The last estimate also holds for $B_t-B_s$.
+\end{proposition}
+
+\begin{proof}
+For $t^{-1/8}\le\xi\le1$ the alphabet of
+Lemma~\ref{lem:relative} has $u=O(\xi^{-3}\sqrt t)$.
+On each list its cubic dimension divided by $t^{3/2}$
+approximates $E_1/t^{3/2}$ to $O(\xi)$.
+Its binomial average divided by $t$ approximates the whole
+normalized curve to $O_X(\xi+u/t)$ by the endpoint inequalities,
+since $N_i/\binom hi=O_X(t^{-1/2})$ and the block subtraction
+costs $O_X(t^{-1/2})$ after normalization.
+
+Here is the sampling detail. The convolution giving
+$K_i(U;I^\circ)/\binom hi$ uses a hypergeometric sample of
+$u$ draws from $h$ positions with $i$ successes. Its total
+variation distance from $\operatorname{Bin}(u,i/h)$ is
+$O(u/h)$. For $p=i/h\in(0,1)$ let $p_l$ be the conditional
+success probability after $l$ draws. The relative entropy of
+the ordered draws with respect to independent draws is bounded
+by
+\[
+ \sum_{l<u}\frac{\mathbb E(p_l-p)^2}{p(1-p)}
+ \le\sum_{l<u}\frac{l}{(h-l)^2}=O(u^2/h^2).
+\]
+Indeed expand the log likelihood as a sum and use
+$\log v\le v-1$ and the hypergeometric variance.
+Total variation is at most the square root of relative entropy
+by Cauchy--Schwarz on the square roots of the masses and
+$-\log v\ge2(1-\sqrt v)$. Constant samples are immediate.
+Changing $p$ to $x/\sqrt t$ costs at most $u/h$ by coupling.
+
+For completeness the copying argument of
+\cite[Section 4.2]{ten} has cost $O((u+1)/t)$ on the curve
+and $O(((u+1)/t)^{3/2})$ on the equation scale.
+Indeed the low and reversed high controlled widths $l,r$
+are at most $2t+u+1$. If the intervals overlap, they
+contain at least $(l-1-u)/2,(r-1-u)/2$ holes respectively.
+Subtracting their overlap gives $l+r\ge2(L-t)-O(u+1)$.
+Then $L=3t+O(u+1)$, both widths are $2t+O(u+1)$, and
+all but $O(u+1)$ holes are in the intersection. Hence
+at either end the first $t$ positions have $O(u+1)$ holes.
+Counting pairs within those positions forces each controlled
+width to be within $O(u+1)$ of $0$ or $2t$.
+
+For disjoint intervals copy them to the new length, appending
+a retained position followed by a hole at the left for each
+unused omission. The middle has at least $t-O(u+1)$ letters
+by the two hole counts. Translates of it give coverage unless
+a gap between retained letters is longer than the middle.
+Such a gap would come from an original run of $t-O(u+1)$
+holes. Its last hole is represented by two letters before
+the run, so its first hole has position at least $t-O(u+1)$
+in that orientation. The last lies within $2t+u+1$.
+Again both first $t$ positions in the two orientations
+have only $O(u+1)$ holes. In either exceptional case discard
+the table. It has only $O(u+1)$ labels, so the cubic cost
+follows from the arbitrary-alphabet bound at $a=1$ with
+the actual label count in place of $2t$. In a successful
+copy project onto the copied labels as before.
+
+Taking $\xi=t^{-1/8}$ proves the rate for changing length.
+The proof of Theorem~\ref{thm:single} now gives the rates
+in \eqref{eq:single}, since the lower comparison at arbitrarily
+large length costs only $O_X(t^{-1/2})$ in addition and the
+upper comparison uses $L=10t$.
+
+Finally embed a prefix approaching $C_t$ into an arbitrarily
+long list without adding any other holes. Call its actual
+budget $e\le t$. If $e\le s$ there is nothing to show.
+Apply Lemma~\ref{lem:relative} with $t$ as an upper budget
+(the same bounds in its proof hold with fewer labels).
+The length can be chosen so all reversed labels exceed
+the width bound for control. Thus the small table approximates
+the cubic dimension of that prefix from below up to
+$O(\xi t^{3/2})$ by projection and the lemma. Truncating
+the prefix to its first $s$ holes deletes at most $t-s$
+output labels of the table, costing at most $(t-s)u$ cubic
+rows. Later letters have zero products on the remaining
+labels. The remaining cubic dimension is at most $C_s$.
+Take $\xi=\max(t^{-1/8},(1-s/t)^{1/4})$. Applying the same
+argument to a pair of prefixes, distributing the deletions
+between them, proves the assertion for $B_t$.
+\end{proof}
 
 
 \section{Explicit bounds from almost complete coverage}
@@ -1133,8 +1474,9 @@ We supply the last estimate next.
 \end{proof}
 
 \subsection{A seven-block basis and total Betti number}
-Here is a self-contained two-stamp construction for the upper
-bound. Put $m=r^2$ and use the following seven blocks, with
+We include the two-stamp construction for the upper
+bound to make the constant self-contained. No claim of
+priority is made for this classical type of basis. Put $m=r^2$ and use the following seven blocks, with
 integer $r\ge2$.
 \[
 \begin{array}{c|c}
@@ -1263,16 +1605,30 @@ since the preceding goal is $d-1$. By
 at most $\rho-1$ ordered representations and $m\le 2e+\rho-2$.
 Thus we need only go to $2e+d-3$.
 
-The jumps through $20$ were certified in
-\cite[Section 6.3]{ten}. The source \texttt{endpoints.cpp}
-tests $25,32,37$, growing prefixes within this bound. A new hole must already be covered. Here are
+The source \texttt{endpoints.cpp} checks all jumps from
+$2$ through $37$, growing prefixes within this bound. At every
+earlier hole count one may use the already proved lower
+bound from the table. A new hole must already be covered. Here are
 the rank tests with current lower bound $b$.
 \begin{enumerate}
 \item A hole following a retained position supplies a new
 pivot $z_1$. A hole with at least $b$ ordered representations
 also raises the bound to $b+1$, by the dependent-hole test.
 Once $b=d-1$, all remaining holes must be consecutive and
-already covered.
+already covered. The last hole must always follow another
+hole, since the penultimate goal is already $d-1$.
+\item With $b=d-2$ and at least two holes remaining, one
+may insert at most one further letter. Two separated new
+runs each supply a pivot at the next hole. If a run has two
+letters followed by two holes, the last two letters give the
+new minor $z_2^2-z_1z_3$. This is generically nonzero over
+every field. Use $\ell_0=1$ and $v=y^2$ if $2$ is retained.
+Otherwise $3$ is retained by coverage and $v=y+y^3$ works.
+The two columns were zero on all old hole rows. If the run
+is followed by just one hole before another run, the two
+separate pivots apply. The search checks coverage even with
+the possible extra letter, which cannot exceed the first
+uncovered position.
 \item If the next position is $p$ and there are $e'$ earlier
 holes, the $k$th future hole has at least $p-2e'-k$
 ordered representations. This counts all pairs through its
@@ -1289,8 +1645,8 @@ The search uses fraction-free elimination with size and
 exact-division checks. Seeded choices only propose minors.
 Unsuccessful searches cannot certify a branch. The transcript
 \texttt{endpoints.txt} gives the jump counts. For $e=37$,
-$25\,523\,276$ branches close by prefix minors and the one
-remaining terminal case closes by a shift.
+$7\,952\,929$ branches close by prefix minors, $61\,240$
+by prefix shifts and no unresolved terminal cases remain.
 The rank inequality now follows by induction. The first
 length condition guarantees the retained run needed in
 \cite[Lemma 6.2]{ten}, so summing the two end bounds proves
@@ -1330,15 +1686,102 @@ are maximal in the simultaneous order.
 \end{proof}
 
 
-\section*{Scope and status}
-The coefficient in Theorem~\ref{thm:packing} is optimal for
-the family and parameter range specified there. The global
-sharp coefficient, convergence of the equation constants and
-uniqueness of the whole limiting curve remain open here.
-Theorem~\ref{thm:fixed} concerns gains on the binomial scale.
-Earlier strict improvements of lower order require a separate
-argument. This draft was developed with OpenAI Codex (GPT-6)
-under the project initiator's direction. The new proofs have
+\subsection{A common terminal segment of competing polynomials}
+A pattern that is good just beyond the first improvement
+has to pay a definite price closer to the end. The following
+gives the exact loss on a growing number of coordinates.
+
+\begin{proposition}\label{prop:terminal}
+For any $t\ge1$ and $L\ge3t+2$, a list beating the block
+at any rank has $\Delta_{h-2}=-(h-1)$. In particular the
+block is maximal in rank order.
+
+Suppose a central run has at least $t+1$ letters. Put
+$a=d-t$ and let $m$ be the least $l\in[1,a]$ such that
+$la-\binom l2\ge t$. Then for every $1\le j\le m$,
+\begin{equation}\label{eq:loss}
+ \Delta_{h-j}=\binom{h+1}{j-1}-j\binom h{j-1}.
+\end{equation}
+For every list attaining a positive limiting maximum in
+Theorem~\ref{thm:fixed} at sufficiently large length one
+can take $a=d_t^*$. The same holds for the rank maximizers
+above $\tau$ in Theorem~\ref{thm:growing}. Their common
+segment extends at least
+$(\sqrt{7/2}-\sqrt{3/2}-o(1))\sqrt t$ places.
+\end{proposition}
+\begin{proof}
+Let $v_b$ be the increase in the span of all mixed products
+incident to one of the first $b$ letters on adding the $b$th.
+By \cite[Lemma 5.1]{ten} they decrease strictly until zero.
+Write $\lambda$ for the number of positive terms. For
+$1\le j\le\lambda$ that lemma gives
+\[
+ \rk\Phi_i\ge\sum_{b=1}^j (j+1-b)\binom{n-b}i
+ = j\binom nj-\binom n{j-1}
+\]
+by summing Pascal's identity. The right side is also an
+upper bound. For each $(i+2)$-set the alternating sum of
+its mixed columns is zero by symmetry, and different sets
+use disjoint columns. This proves \eqref{eq:loss} since
+$\lambda\le2t$. If $\lambda=1$, then $s=2t$ and the block
+dominates by the same lemma. Otherwise set $j=2$.
+
+With the long run, the span at each single letter splits
+as all $t$ residual values plus its image under the end
+products. Indeed the other letters map onto $P$ by central
+interpolation, and the chosen letter is nonzero at every
+residual root \cite[Lemma 4.1]{nine}. Each such end image
+has dimension $v_1-t\le a$. The first two end images
+share their mutual product in the end coordinates, nonzero
+by generic symmetry since the end products span dimension
+$t>0$. Thus $v_1-t,v_2,\ldots,v_\lambda$ decrease strictly
+while positive and sum to $t$. This gives $m\le\lambda$.
+The final bound follows by solving the quadratic inequality
+using $a=d_t^*\le\sqrt{7t/2}+O(1)$.
+\end{proof}
+
+\begin{corollary}\label{cor:approx}
+At fixed $t$, finitely many fixed end patterns suffice to
+dominate every list simultaneously up to an additive error
+$O_t(\binom hi/h)$ at each rank $1\le i\le h$. The error
+can be taken zero except at a bounded number of terminal ranks.
+\end{corollary}
+\begin{proof}
+Use the comparison in \cite[Theorem 7.1]{ten} at
+$j\ge J_0(t)$. Its construction leaves lists with bounded
+ends unchanged. Every list to which it moves a distant hole
+may also be left unchanged if $d<J_0$, since the width bound
+after Lemma~\ref{lem:compression} gives only finitely many
+additional patterns. For $d\ge J_0$ and $j<J_0$, the original
+rank of $\Phi_i$ divided by $\binom hi$ is $j+O_t(1/h)$
+by Lemma~\ref{lem:ordered}. For the replacement it is at
+most $j+O_t(1/h)$ by the column count. Subtract in
+\eqref{eq:phi}.
+\end{proof}
+
+
+\section*{Scope and reproducibility}
+The best global equation constant and its existence as a
+limit remain open here. Theorem~\ref{thm:single} reduces
+convergence of the full curves to the one-ended problem.
+Agreement of the two boundary coefficients does not settle
+field independence in the interior. We do not know whether
+allowing a vanishing proportion of uncontrolled sums changes
+the asymptotic two-stamp cost, whether $d_t^*=d_t$ always,
+or whether an earlier strict gain of lower order occurs for
+some $t>43$. The optimal error exponent in
+Theorem~\ref{thm:cuberoot}, the sharp constant and possible
+single crossing in \eqref{eq:weighted}, and the complete
+classification in simultaneous rank order even at seven
+omissions also remain unsettled.
+
+The finite certificate for Theorem~\ref{thm:cert} is included
+with the source. A separate Python check tests compression
+on $32\,057$ prefixes, computes $7\,344$ contraction ranks
+over $\mathbb F_2$, and checks the counts and constants on
+sample inputs. The limit proofs use no enumeration.
+This draft was developed with OpenAI Codex (GPT-6) under
+the project initiator's direction. The new results have
 no Lean certification or independent human review.
 
 \begin{thebibliography}{4}
