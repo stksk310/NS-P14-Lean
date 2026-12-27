@@ -1,0 +1,4 @@
+Residue words, L=4..40, all entries and pair distances: 814
+Exact triangle data, then +1% and -1% perturbations (synthetic): 252
+Actual full arithmetic Betti polynomials at L=120: 120
+Endpoint families L=4..8, m=2..2L+2, steps 1,2, Q and F2: {'pairs': 6970, 'different': 506, 'runner': 72, 'stability': 7376}

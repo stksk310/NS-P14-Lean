@@ -57,7 +57,7 @@ def winners(L,data,metric):
 if __name__=='__main__':
     p=ArgumentParser(description=__doc__)
     p.add_argument('L',type=int)
-    p.add_argument('readings',nargs='+',help='e.g. b1=24 c2=46')
+    p.add_argument('readings',nargs='+',help='e.g. b1=24 c2=61')
     p.add_argument('--metric',choices=['hamming','max'],default='hamming')
     args=p.parse_args()
     L=args.L
