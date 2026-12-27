@@ -1,0 +1,220 @@
+\subsection{A finite description at every number of omissions}
+An endpoint list $I\subseteq[0,L]\cap\mathbb Z$ has $e\ge2$ entries,
+including $0,L$. Put
+\[
+ g=\gcd(I),\qquad u=L/g,\qquad J=(I/g)\setminus\{0\},
+ \qquad \tau=u+1-e,\qquad H=\langle J\rangle .
+\]
+Thus $\tau$ counts the omissions in the shortest progression.
+For the original step $b$ write $d=bg$.
+
+\begin{theorem}\label{thm:finite}
+Fix the list $I$ and a field. All attainable pairs of local and cone
+Betti polynomials, including the target parameter for the original
+progression, are obtained with
+\begin{equation}\label{eq:cutoff}
+ \begin{gathered}
+ e\le m<M_I+L,\qquad M_I=\max\{e,(\tau+1)u\},\qquad
+ \gcd(m,bg)=1,\\
+ 1\le b<b_0\quad\text{or}\quad b=\min\{j\ge b_0:\gcd(j,m)=1\},\\
+ b_0=\max\{1,\lceil(\tau+1-\lfloor m/u\rfloor)/g\rceil\}.
+ \end{gathered}
+\end{equation}
+Retain only minimal lists. For literal intervals use just $b=1$.
+For $m\ge M_I$ both rings have the same polynomial and the following
+formula, periodic in $m$ with period $u$ on the admissible inputs:
+\begin{equation}\label{stablecore}
+ \B(X)=\B(C_{I/g})+z\B_U(D_m).
+\end{equation}
+Here $C_{I/g}$ is the projective algebra of Section~\ref{sec:endpoint},
+$U$ is the polynomial ring on the $e-2$ internal letters and $D_m$
+is a module of dimension $u$ over $k$ described below. Two endpoint
+letters alone give a polynomial ring as core.
+\end{theorem}
+
+At fixed $L,t=L+1-e$ take all lists of this size and apply
+\eqref{eq:cutoff}. For either ring, discard duplicate rank vectors
+and those dominated coordinatewise by another vector. The remaining
+vectors are the unique minimal list for maximizing all coordinatewise
+nondecreasing objectives. Indeed an indicator of domination of any
+one maximal vector forces its inclusion. A greatest polynomial exists
+precisely when this list is a singleton. For a fixed $I$, only the
+bounded part and at most $u$ modules are needed for the source.
+For fixed $t$ there are at most $\binom{L-1}t$ lists and
+$O_t(L)$ representatives per list. This counts inputs, not the cost
+of computing ranks.
+
+\begin{proof}
+Write $\lambda(B)$ for the shortest length at offset $B\in H$.
+In the core take an endpoint-minimal word. Its length is at most
+$\tau+1$ by the prefix argument of Section~\ref{sec:strict}.
+Indeed no prefix of length at least two can have a retained residue
+modulo $u$, and the prefix residues are distinct. It follows that
+\begin{equation}\label{layershift}
+ 0\le\lambda(B)-\lceil B/u\rceil\le\tau,\qquad
+ B\ge\tau u\ \Longrightarrow\ B\in H,\quad
+ \lambda(B+u)=\lambda(B)+1.
+\end{equation}
+For the first assertion remove as many copies of the last endpoint
+as possible from a shortest word. For the second, every residue has
+a shortest representative of length at most $\tau+1$ by the same
+prefix argument in the cyclic group. In a nonzero residue its
+offset is strictly below $(\tau+1)u$ and hence at most $B$ in
+that residue. Pad by copies of $u$. Any shortest word at $B+u$
+can be taken to contain $u$, since otherwise it would be endpoint-minimal
+and its offset would be strictly below $(\tau+1)u$. The case $u=1$
+is immediate.
+
+When $\lfloor m/u\rfloor+d>\tau$, \eqref{layershift} gives
+$\lambda(B+jm)+jd>\lambda(B)$ for $B,B+jm\in H$, $j\ge1$.
+Thus in each residue modulo $m$ the least attainable offset $B$
+gives the Ap\'ery representative $\lambda(B)m+dB$. All larger
+offsets give strictly larger exponents in the residue and use
+fewer letters at fixed exponent. Padding the shortest word by
+copies of $m$ always gives maximal length. In particular the
+minimality test is independent of $b$ in this range. Each letter
+must be the least attainable offset in its residue, which also
+suffices. The first variable is regular on the cone and the two
+reductions have the same basis $E_B$ of least offsets, multiplying
+by offset addition when the sum is least and lengths add, with
+zero product otherwise. This proves the step bound.
+
+Now take $m\ge M_I$. We have $m>u$ and $m\in H$. Let
+$F=C_{I/g}/(x)$ with $x$ the first endpoint, so its basis is
+$E_B$ for $B\in H$ with the length-additivity rule. The common
+reduction is $F/N_m$ where $N_m$ is spanned by the offsets in $m+H$.
+On $N_m$ the last letter $w$ acts regularly by shifting by $u$.
+Moreover its inclusion in $F$ factors through multiplication by $w$.
+The dividing map $E_B\mapsto E_{B-u}$ is module-linear up to shift,
+since every offset involved after division is at least $\tau u$
+and \eqref{layershift} preserves every length comparison.
+Thus the maps on Tor vanish. Reducing $N_m$ by $w$ gives
+$D_m$ on the offsets
+\[
+ m+B,\qquad B\in H\setminus(u+H).
+\]
+Use the same multiplication rule, discarding products outside the
+list. There is exactly one basis element per residue modulo $u$.
+This proves \eqref{stablecore}. Translation by $u$ preserves the
+multiplication table. Translation by $L$ preserves also coprimality
+with $g$ and the original target, so the range for $m$ follows.
+For earlier periodicity results see \cite{r16,r9}.
+\end{proof}
+
+\subsection{Exact matrices and all second values}
+We give the remaining finite calculation, including the minimality
+test. The same matrices recover ties when weights vanish.
+Write the candidate generators as $m$ and $g_j=m+bj$ for $j\in I$
+positive. Require $\gcd(m,b\gcd(I))=1$. Consider words in the $g_j$ of
+length $n\le m-1$, including the empty word, and record their exponents
+$z=nm+b\sum j$. In each residue $\rho$ modulo $m$ let $\omega_\rho$ be
+the least exponent. This is the Ap\'ery representative. A word of length
+at least $m$ contains a nonempty subword of sum divisible by $m$, by the
+prefix argument. Removing it decreases the exponent in the same residue,
+and replacing it by copies of $m$ strictly increases length at the same
+exponent. Thus a maximal-length expression uses at most $m-1$ letters
+other than $m$. Keep the candidate precisely when each $g_j$ is its
+residue minimum and no word of length at least two realizes that minimum
+in its residue. A decomposition using $m$ would violate minimality in
+the residue, which proves the test.
+
+For each word put $p_z=(z-\omega_\rho)/m$, retaining its length $n$.
+For $s\ge0$ we have
+\begin{equation}\label{eq:ordtable}
+ o_\rho(s):=\operatorname{ord}(\omega_\rho+sm)
+   =s+\max_{p_z\le s}(n-p_z).
+\end{equation}
+Indeed the missing letters are copies of $m$. The maximum is constant
+for $s\ge m-1$, since a word at the residue minimum gives a nonnegative
+candidate. To add a generator $a$ to a basis exponent in residue $\rho$
+write $\omega_\rho+a=\omega_{\rho'}+cm$, $c\ge0$.
+In the local reduction by $t^m$ take basis $\rho$ and send it to $\rho'$
+if $c=0$, to zero otherwise. In the cone take basis $(\rho,s)$ in degree
+$o_\rho(s)$ and send it to $(\rho',s+c)$ exactly when
+$o_{\rho'}(s+c)=o_\rho(s)+1$, to zero otherwise. These are the entries
+in the usual alternating Koszul matrices, omitting $m$ in the local
+reduction. At degree $i$ subtract the two adjacent matrix ranks from
+the chain dimension to obtain $[z^i]B_I$.
+
+For the cone keep entire internal degrees through $m+e-2$, counting
+each wedge letter as degree one. Indeed the zeroth homology on $x=[m]$
+has representatives of degree at most $m-1$ by the bound on word length.
+A terminal of order $n$ gives a new such representative of degree at
+least $n+2$, so the first homology including its wedge shift also lies
+in degrees at most $m-1$. Taking homology first on $x$ leaves $e-1$
+more wedge letters. This proves the cutoff. In particular $s\le2m-2$
+suffices, irrespective of the numerical size of the generators.
+
+For fixed $m$ and $e$ there are only finitely many matrix patterns.
+More explicitly one can prescribe the index residues modulo $m$ and use
+comparisons between words of length at most $m$, allowing translations
+by at most $2m$ copies of $m$, to determine all retained entries and
+the minimality test. The signs compared have the form
+$hm+bJ'$ with $|h|\le3m$ and $m\mid J'$ for words in the same residue.
+Hence for $b>4m$ the same tests work at $b=4m+1$, which is coprime to
+$m$. The changed residue labels merely permute the bases. For each
+retained $b$ these tests are linear inequalities and equalities in
+the indices. This also covers unbounded $L$ when $m=v+1$.
+
+
+For a specified progression, enumerate the lists with $2\le e\le v$
+and compute the source polynomial $B_I$ as above. For any nonnegative
+linear functional $\Psi$ on the rank gaps the least gap is
+\begin{equation}\label{eq:class}
+ \min_I\ \Psi\big(P_{v,D}-B_I\big).
+\end{equation}
+All minimizing lists give the second extremizers. An empty family
+means there is no second value. When only $v\ge2$ is fixed, use
+\eqref{eq:cutoff} for $L=v$ and $m\ge v+2$, increasing the start
+of the periodic block to $\max(M_I,v+2)$ if necessary.
+The remaining case $m=v+1$ is covered by the simultaneous maxima
+in Section~\ref{sec:fixed}, obtained by deleting index two and
+by \eqref{eq:long} at step one. For $v=2$ use $\langle3,5\rangle$.
+The same procedure applies for interval completion by restricting
+to $b=1$.
+
+\begin{example}\label{ex:split}
+At $(m,b,L)=(9,1,5)$ over $\mathbb Q$, both rings give the following
+values, listed from $\beta_0$ through the last nonzero entry.
+\[
+\begin{array}{c|l}
+ \text{indices} &\text{Betti numbers}\\ \hline
+ 0,1,2,3,4,5 &(1,12,25,25,14,3)\\
+ \text{any one interior deletion}&(1,7,14,12,4)\\
+ 0,2,3,5 &(1,8,12,5)\\
+ 0,1,4,5 &(1,6,8,3)\\
+ \text{other two interior deletions}&(1,5,6,2)
+\end{array}
+\]
+These rows follow by \eqref{eq:ordtable} using internal degrees at
+most $13$. The remaining lists have at most three generators, giving
+$(1,1)$, $(1,2,1)$ or $(1,3,2)$ here. Only $\langle9,11,12,14\rangle$ attains the
+second value of $\beta_1$. The second values of $\beta_2$ and of
+the sum each require a single deletion.
+\end{example}
+
+The comparison with the closed formulas is as follows. These are
+the least gaps when both endpoints remain minimal, over every field,
+for either ring. For $v\ge4$ use Theorems~\ref{main} and~\ref{thm}.
+For $v=2$ the source is a hypersurface and $D=2$, since in the short
+case $\gcd(m,2b)=1$. For $v=3$ the vector $(2,1)$ is simultaneously
+minimal. At $m=4$ use the multiplicity estimate. At $m>4$ use
+\eqref{eq:socle} and \eqref{eq:F}, taking $m=5$ with one deletion
+for equality. A two-generator source only lowers the source ranks.
+\[
+\begin{array}{c|l|l|r}
+ v&\Delta c_i&\Delta\beta_i&\Delta(1)\\ \hline
+ 2&(2)&(2,2)&4\\
+ 3&(2,1)&(2,3,1)&6\\
+ 4&(1,2,1)&(1,4,4,1)&12\\
+ 5&(3,6,4,1)&(3,11,13,6,1)&42\\
+ 6&(5,10,14,6,1)&(5,16,30,24,8,1)&108\\
+ 7&(6,15,30,25,8,1)&(6,22,55,65,38,10,1)&252
+\end{array}
+\]
+Each entry is minimized separately. Every minimum in this table has
+a witness with $b=1$, so the table also applies to interval completion
+at fixed $v=\min(w,m-1)$. At $v=6$ retaining the endpoints raises the
+least sum gap from $60$ to $108$.
+For example, $\langle11,12,13,14,15,17\rangle$ inside the interval
+$[11,17]$ gives gaps $(6,16,30,34,18,4)$, summing to $108$.

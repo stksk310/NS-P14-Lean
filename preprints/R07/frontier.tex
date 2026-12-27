@@ -1,0 +1,278 @@
+\section{Extrema with a prescribed number of omissions}\label{sec:layers}
+For fixed $L$ let $I$ run over endpoint lists with $t$ omissions.
+Allow $m,b$ to vary subject to minimality and coprimality. We use
+the rank order throughout. Theorem~\ref{thm:finite} computes the
+entire set of maximal vectors. Here we give a closed formula on a
+large subclass and show why there cannot be a greatest polynomial
+in general.
+
+\subsection{A simultaneous optimum for each list with full pair sums}
+Write $2I=\{a+b:a,b\in I\}$. In the next theorem $L\ge2$ and
+$h=e-2\ge1$. Put $C=C_I$ as in Section~\ref{sec:projective}.
+\begin{theorem}\label{pairmax}
+If $2I=[0,2L]\cap\mathbb Z$, then the greatest polynomial of either
+numerical ring at this list is
+\begin{equation}\label{additive}
+ \widehat B_I(z)=\B(C)+Lz(1+z)^h .
+\end{equation}
+It is attained for $m\equiv1\bmod L$, $m>L+1$, at every admissible
+step. Every other residue loses strictly in $\beta_1$. In particular
+the ordering of the optima for different lists of the same size
+with full pair sums is exactly the ordering of the projective rings.
+More precisely,
+\begin{equation}\label{linearcomparison}
+ [z^i]\frac{\widehat B_I-T_e}{1+z}
+ =2t\binom hi-(i+1)\binom{h+1}{i+2}
+      +\beta_{i+1,i+2}(C)\qquad(i\ge1).
+\end{equation}
+\end{theorem}
+\begin{proof}
+The indices $1,L-1$ belong to $I$. All sums of $n\ge2$ letters
+fill $[0,nL]$, by translating by the endpoints. Hence $\lambda(B)$
+is $\lceil B/L\rceil$ except at the omitted indices, where it is two.
+We must have $m>L$. Otherwise $L=m$ violates minimality, and for
+$L>m$ the offset $L-m$ represents the last generator after padding
+to length $1+b$. For $m>L$ we have $\lambda(B+m)\ge\lambda(B)$.
+Thus the regular reduction in Theorem~\ref{thm:finite} applies at
+once. The ideal $N_m$ is free over the last letter $w$ on the $L$
+offsets $m,\ldots,m+L-1$. Consequently
+\[
+ \B(X)\preceq_*\B(C)+z\B_U(D_m)\preceq_*\widehat B_I,
+\]
+by consecutive cancellations and the Koszul chain dimensions.
+If $m\not\equiv1\bmod L$ there is a multiple of $L$ among
+$m,\ldots,m+L-2$. The letter of index one acts nontrivially
+there on $D_m$, decreasing its zeroth Betti number.
+
+At $m\equiv1\bmod L$ all $L$ offsets have the same length,
+so $D_m$ is trivial under the internal letters. For $m>L+1$
+that length is at least three. The inclusion $N_m\to F$ induces
+zero on Tor since $F=C/(x)$ has regularity at most two.
+Indeed the full projective ring modulo $C$ is $k(-1)^t$ by the
+pair-sum condition, and the full ring has regularity one also on
+the retained variables by endpoint reduction. For the last identity
+apply the two-strand formula used in Theorem~\ref{sixrows} to the
+numerator $(1+(L-1)x)(1-x)^h-tx(1-x)^{h+2}$ of $C$. Subtract
+$\theta_i(h+1)$ and add $t\binom{h-1}{i-1}$, giving
+\eqref{linearcomparison} by Pascal's identity.
+\end{proof}
+The argument also gives \eqref{additive} as the greatest polynomial
+in the stable range $m\ge M_I$ for any list containing $1,L-1$.
+In fact $H=\N$ and $\lambda(B)$ is eventually $\lceil B/L\rceil$
+by using copies of $L-1$ to lower the offset from a multiple of $L$.
+By \eqref{layershift} this is already true at $B\ge tL$.
+
+\subsection{Three omissions force incomparable optima}
+\begin{theorem}\label{three}
+For every $L\ge6$ and every field the cone has no greatest polynomial
+at $t=3$. This holds also with $b=1$. For $L\ge10$ put $e=L-2$.
+Then $c_{e-1}(G_S)$ is either zero or one. It equals one exactly for
+\[
+ I=\{0,1,5,6,\ldots,L\},\qquad b=1,\qquad m=L+k,\quad
+ 1\le k\le L-4.
+\]
+On these lists
+\begin{equation}\label{torsionprice}
+ \beta_1(G_S)=\binom e2-k+\ind_{k=L-4}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+We first prove the assertion for $L\ge10$. At $m=e$ the first
+variable is regular. At $m=L-1$ the indices $1,m$ must be absent,
+the first because the last index is $m+1$. In each residue modulo
+$m$ take the least attainable offset and a shortest word for it.
+Nonempty prefix residues are distinct. A prefix of length at least
+two cannot have a retained residue. The only unusually large
+representative is $m+1$, and a prefix of offset one is impossible.
+Thus these shortest words have length at most two, as only one
+residue is unrepresented by the list. Raising any offset by $jm$
+requires at least one letter, so returning to the least offset and
+padding by $jb$ always works. The first variable is again regular.
+The case $m=L$ is impossible.
+
+For $m>L$ the gcd of the indices is one by cardinality. To have
+$c_{e-1}=\beta_e>0$ the socle must be nonzero. By \eqref{eq:resources}
+this requires $H_x\ge3$. The prefix bound forces an endpoint-minimal
+word of length four and offset below $L$. In any order its last
+three prefix sums are exactly the three missing indices, in increasing
+order. Permuting the letters shows they are all equal, say to $d$.
+If $d>1$, the missing offset $3d$ can be represented by $1,3d-1$,
+contradicting minimality of the prefix. This forces $d=1$ and the
+stated list.
+
+On this list the shortest lengths are the ceilings except at
+$2,3,4$, where they are the offsets themselves. Indeed $[5,L]$
+and $[10,2L]$ overlap, and adding $L$ suffices thereafter.
+A word at offset $B\ge m$ of length $n$ has $n\ge2$ and can be
+replaced at $B-m$ in length $n+b$ except possibly for
+\[
+ B=m+4,\qquad n=2,\qquad b=1.
+\]
+This exception occurs exactly for $k\le L-4$. Its class is killed
+by all variables and is the full socle, since multiplication by
+$x$ is injective on all lower offsets $B<m$. Without it the
+socle vanishes.
+
+To count the relations, let $y$ have index one and $z_j$ index
+$j\in[5,L]$. In $G_S/xG_S$ the basis in degrees at least two consists
+of $y^2,y^3,y^4$ and the quadratic offsets
+\[
+ L+1,\ldots,L+k-1,\quad L+k+4.
+\]
+There are $\binom e2-k-1$ independent quadratic equations. The only
+additional minimal generators are $y^5$ and, when $k=L-4$, $z_L^3$.
+Here are details of the cubic check. Two high letters may be replaced
+by any two high letters of the same sum, modulo the quadrics. Thus
+all high triples of a fixed total are equivalent by unit transfers
+between indices. For total $T\le2L$, choose the largest possible
+single letter, leaving a pair of sum at most $L$. For
+$2L<T\le3L$ the possible pair sums fill
+$[T-L,\min(2L,T-5)]$. For $T<3L$ this interval contains at least
+two integers and ends above $2L-5$, so cannot be contained in the
+displayed list. At $T=3L$ the pair survives only if $k=L-4$.
+In a mixed triple the only possible surviving pair involving one
+$y$ and one high letter is $yz_L$. Replace it, if nonzero,
+by $z_5 z_{L-4}$. This kills $y^2z_L$ and reduces $yz_L^2$ to
+the preceding check. Finally no product involving a high letter
+can be equivalent modulo the quadrics to a pure power of $y$.
+
+Lifting back to the cone can add at most the relation killing the
+exceptional class by $x$. Indeed reduce a relation modulo $x$,
+subtract lifted equations and divide the remainder by $x$.
+The result lies in the ideal up to a multiple of the exceptional
+class, so induction on degree applies. That extra relation already
+follows from quadrics:
+\[
+ xz_Lz_{k+4}=y z_{L-1}z_{k+4}=0
+\]
+since the last pair has offset $m+3$. Here the quadratic
+count is unchanged by lifting since the kernel of $x$ begins in
+degree two. This proves \eqref{torsionprice}.
+
+In contrast take the same list at $m=5L+1$, $b=1$.
+The stable formula gives $\beta_1(G_S)=\beta_1(C_I)+L$.
+In $C_I$ there are $\binom{e+1}2-(2L-1)$ independent quadrics,
+since the missing pair sums are $3,4$. There is also the minimal
+relation $y^5-x^4 z_5$, since no smaller power of $y$ has another
+representation at its length. Hence $\beta_1(G_S)\ge\binom e2$,
+strictly larger than \eqref{torsionprice}. No one polynomial
+maximizes both entries. For $6\le L\le9$ the exact calculation below
+completes the proof.
+\end{proof}
+
+\subsection{Finite frontiers over every field}\label{sec:unit}
+We give the small calculations as reproducible finite proofs.
+Write a vector as $(c_1,\ldots,c_{e-1})$, keeping final zeros.
+For $t=3$ the maximal cone vectors at $L=6,7,8$ are respectively
+\[
+\begin{array}{c|cc}
+ L &\text{also maximal for the local ring}&\text{cone only}\\\hline
+ 6&(11,9,0)&(6,5,1)\\
+ 7&(12,20,9,0)&(10,14,7,1)\\
+ 8&(20,47,39,11,0)&(15,30,25,9,1)
+\end{array}
+\]
+At $L=9,t=3$ the local ring itself has no greatest polynomial.
+The first two rows below form its entire maximal list. All six
+rows form the maximal list for the cone. The witnesses have step one.
+\begin{equation}\label{sixfront}
+\begin{array}{c|c|rrrrrr}
+ m&\text{omissions}&c_1&c_2&c_3&c_4&c_5&c_6\\\hline
+19&3,4,5&24&66&79&45&10&0\\
+19&2,4,7&22&68&91&54&12&0\\
+10&2,3,4&19&45&45&19&7&1\\
+11&2,3,4&18&41&39&19&8&1\\
+12&2,3,4&17&38&39&24&9&1\\
+14&2,3,4&16&45&55&34&11&1
+\end{array}
+\end{equation}
+This finishes the small lengths in Theorem~\ref{three}.
+For two omissions the same calculation gives a greatest polynomial
+for either ring at $5\le L\le10$. At $5,6$ the rank vectors are
+$(9,7,0)$ and $(13,20,8,0)$. For $7\le L\le10$ the result, writing
+$h=L-3$, is
+\begin{equation}\label{twopol}
+ T_{L-1}+(1+z)\sum_{j=0}^3(4-j)\binom hj z^{h-j}.
+\end{equation}
+These finite assertions hold for arbitrary steps and for intervals.
+We do not extrapolate \eqref{twopol} to all lengths.
+
+\smallskip\noindent\emph{Verification of the tables.}
+Here are the full loop bounds and an integer certificate procedure.
+They avoid any assumption of characteristic independence of individual
+matrices. Use \eqref{eq:cutoff} and the matrices of
+Section~\ref{sec:fixed} on each of the $\binom{L-1}t$ lists.
+For $m>L$ one shortcut is useful. In each offset residue check
+$\lambda(B+jm)+j>\lambda(B)$ for its least attainable offset $B$
+and every larger one of length at most $m-1$, working with the
+original indices. This uses the ordinary shortest-length recursion
+through $(m-1)L$. On success the same least offsets and products
+work for every step, by the prefix bound modulo $m$ on shortest
+Ap\'ery words. The numbers of admissible representatives after
+this shortcut, with arbitrary steps, are
+\[
+ \begin{array}{c|rrrrrr}
+ L&5&6&7&8&9&10\\\hline
+ t=2&88&176&306&491&736&1054\\
+ t=3& &239&582&1156&2047&3391 .
+ \end{array}
+\]
+
+For each differential eliminate its integer columns from the
+smallest occupied row. At a repeated leading row, Euclidean division
+and swaps replace the two columns by one with gcd pivot and one
+with that row zero. Continue on the latter. Drop zero columns.
+If a nonunit pivot remains, repeat on the transpose of the surviving
+matrix. The number of pivots gives the rational rank, and just the
+unit pivots give a lower bound over every field by a triangular
+minor. For each $i$, the alternating sum of chain dimensions through
+$i$ minus the rank of the differential out of degree $i+1$ is $c_i$.
+Thus subtracting the two pivot counts gives a lower and an upper
+vector for each input. The finite check is the following.
+\begin{enumerate}
+\item Keep all undominated lower vectors, identifying duplicates.
+\item Check every upper vector lies below one of the retained
+lower vectors. A witness for a retained vector must then give
+that vector over every field, by maximality.
+\item Repeat with step one only.
+\end{enumerate}
+For example, the $2047$ representatives at $(9,3)$ use $14663$
+matrices with total rational rank $1506322$. After the transpose
+step just $17$ pivots are nonunits, all of absolute value two.
+The script \texttt{units.py} and its output in the source bundle
+give the calculation, including witnesses.
+
+\subsection{Characteristic dependence inside a layer}
+Even an infinite family of two-omission examples has a characteristic
+jump. Take $m=11$, $I=\{0,2,3,5,6,7\}$, and any step prime to $11$.
+For either ring the Betti polynomial is
+\begin{equation}\label{jump}
+ 1+11z+21z^2+26z^3+20z^4+5z^5+
+       \ind_{\operatorname{char}k=2}\,z^2(1+z).
+\end{equation}
+Indeed the least offsets are $0,2,\ldots,10,12$ with $1$ excluded.
+The shortest-length test above holds already at step one. Both
+rings therefore give the same table at all admissible steps.
+On the local reduction the pivot procedure gives rational ranks
+$(10,11,15,5,0)$ in the $c$ coordinates and a single nonunit
+of absolute value two, in the third differential. The following
+small complex explains the extra cancellation.
+
+At step one label the generators $11,13,14,16,17,18$ by $0$ through
+$5$. In numerical degree $63$ of the full Koszul complex a subset
+is present precisely when subtracting its generators leaves a
+semigroup element. Each surviving wedge has a unique monomial
+coefficient and the differential deletes one vertex with its usual
+sign. This gives the augmented simplicial chain complex shifted by
+one. The faces are all edges and the triangles
+\[
+ 012,\ 014,\ 023,\ 035,\ 045,\ 125,\ 134,\ 135,\ 234,\ 245
+\]
+with no tetrahedra, the six-vertex triangulation of the real projective
+plane. For an integral check contract the tree of edges at vertex zero.
+The first five triangles set $12,14,23,35,45$ to zero. The remaining
+relations identify $13,15,25,24,34$ up to sign and impose twice
+one generator equal to zero. Hence in characteristic two homological
+degree two gains one. The pivot bounds force exactly \eqref{jump}.
+The passage to the completed local ring preserves the Koszul homology,
+by flat completion at the homogeneous maximal ideal.

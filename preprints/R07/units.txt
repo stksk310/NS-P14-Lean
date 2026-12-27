@@ -1,0 +1,81 @@
+L 9 t 3 interval False {'matrices': 14663, 'rank_sum': 1506322, 'tables': 2047, 'transposed': 100, 'nonunit_2': 17}
+local (24, 66, 79, 45, 10, 0) witness ((3, 4, 5), 19, 1)
+local (22, 68, 91, 54, 12, 0) witness ((2, 4, 7), 19, 1)
+cone (24, 66, 79, 45, 10, 0) witness ((3, 4, 5), 19, 1)
+cone (22, 68, 91, 54, 12, 0) witness ((2, 4, 7), 19, 1)
+cone (19, 45, 45, 19, 7, 1) witness ((2, 3, 4), 10, 1)
+cone (18, 41, 39, 19, 8, 1) witness ((2, 3, 4), 11, 1)
+cone (17, 38, 39, 24, 9, 1) witness ((2, 3, 4), 12, 1)
+cone (16, 45, 55, 34, 11, 1) witness ((2, 3, 4), 14, 1)
+L 9 t 3 interval True {'matrices': 14089, 'rank_sum': 1485281, 'tables': 1967, 'transposed': 98, 'nonunit_2': 17}
+local (24, 66, 79, 45, 10, 0) witness ((3, 4, 5), 19, 1)
+local (22, 68, 91, 54, 12, 0) witness ((2, 4, 7), 19, 1)
+cone (24, 66, 79, 45, 10, 0) witness ((3, 4, 5), 19, 1)
+cone (22, 68, 91, 54, 12, 0) witness ((2, 4, 7), 19, 1)
+cone (19, 45, 45, 19, 7, 1) witness ((2, 3, 4), 10, 1)
+cone (18, 41, 39, 19, 8, 1) witness ((2, 3, 4), 11, 1)
+cone (17, 38, 39, 24, 9, 1) witness ((2, 3, 4), 12, 1)
+cone (16, 45, 55, 34, 11, 1) witness ((2, 3, 4), 14, 1)
+Identical maxima for interval and general steps True
+L 6 t 3 interval False {'matrices': 1006, 'rank_sum': 14967, 'tables': 239}
+local (11, 9, 0) witness ((2, 3, 4), 25, 1)
+cone (11, 9, 0) witness ((2, 3, 4), 25, 1)
+cone (6, 5, 1) witness ((2, 3, 4), 8, 1)
+L 6 t 3 interval True {'matrices': 898, 'rank_sum': 14382, 'tables': 213}
+local (11, 9, 0) witness ((2, 3, 4), 25, 1)
+cone (11, 9, 0) witness ((2, 3, 4), 25, 1)
+cone (6, 5, 1) witness ((2, 3, 4), 8, 1)
+Identical maxima for interval and general steps True
+L 7 t 3 interval False {'matrices': 3023, 'rank_sum': 84932, 'tables': 582}
+local (12, 20, 9, 0) witness ((2, 3, 4), 22, 1)
+cone (12, 20, 9, 0) witness ((2, 3, 4), 22, 1)
+cone (10, 14, 7, 1) witness ((2, 3, 4), 10, 1)
+L 7 t 3 interval True {'matrices': 2833, 'rank_sum': 82930, 'tables': 545}
+local (12, 20, 9, 0) witness ((2, 3, 4), 22, 1)
+cone (12, 20, 9, 0) witness ((2, 3, 4), 22, 1)
+cone (10, 14, 7, 1) witness ((2, 3, 4), 10, 1)
+Identical maxima for interval and general steps True
+L 8 t 3 interval False {'matrices': 7144, 'rank_sum': 378175, 'tables': 1156}
+local (20, 47, 39, 11, 0) witness ((2, 4, 6), 17, 1)
+cone (20, 47, 39, 11, 0) witness ((2, 4, 6), 17, 1)
+cone (15, 30, 25, 9, 1) witness ((2, 3, 4), 12, 1)
+L 8 t 3 interval True {'matrices': 6742, 'rank_sum': 370930, 'tables': 1091}
+local (20, 47, 39, 11, 0) witness ((2, 4, 6), 17, 1)
+cone (20, 47, 39, 11, 0) witness ((2, 4, 6), 17, 1)
+cone (15, 30, 25, 9, 1) witness ((2, 3, 4), 12, 1)
+Identical maxima for interval and general steps True
+L 5 t 2 interval False {'matrices': 360, 'rank_sum': 3564, 'tables': 88}
+local (9, 7, 0) witness ((2, 3), 16, 1)
+cone (9, 7, 0) witness ((2, 3), 16, 1)
+L 5 t 2 interval True {'matrices': 348, 'rank_sum': 3523, 'tables': 85}
+local (9, 7, 0) witness ((2, 3), 16, 1)
+cone (9, 7, 0) witness ((2, 3), 16, 1)
+Identical maxima for interval and general steps True
+L 6 t 2 interval False {'matrices': 895, 'rank_sum': 16922, 'tables': 176}
+local (13, 20, 8, 0) witness ((2, 4), 13, 1)
+cone (13, 20, 8, 0) witness ((2, 4), 13, 1)
+L 6 t 2 interval True {'matrices': 870, 'rank_sum': 16775, 'tables': 171}
+local (13, 20, 8, 0) witness ((2, 4), 13, 1)
+cone (13, 20, 8, 0) witness ((2, 4), 13, 1)
+Identical maxima for interval and general steps True
+L 7 t 2 interval False {'matrices': 1860, 'rank_sum': 68894, 'tables': 306, 'transposed': 1, 'nonunit_2': 1}
+local (18, 38, 31, 9, 0) witness ((2, 5), 15, 1)
+cone (18, 38, 31, 9, 0) witness ((2, 5), 15, 1)
+L 7 t 2 interval True {'matrices': 1830, 'rank_sum': 68481, 'tables': 301, 'transposed': 1, 'nonunit_2': 1}
+local (18, 38, 31, 9, 0) witness ((2, 5), 15, 1)
+cone (18, 38, 31, 9, 0) witness ((2, 5), 15, 1)
+Identical maxima for interval and general steps True
+L 8 t 2 interval False {'matrices': 3472, 'rank_sum': 252113, 'tables': 491, 'transposed': 67, 'nonunit_2': 13}
+local (20, 60, 75, 44, 10, 0) witness ((3, 4), 17, 1)
+cone (20, 60, 75, 44, 10, 0) witness ((3, 4), 17, 1)
+L 8 t 2 interval True {'matrices': 3423, 'rank_sum': 250863, 'tables': 484, 'transposed': 67, 'nonunit_2': 13}
+local (20, 60, 75, 44, 10, 0) witness ((3, 4), 17, 1)
+cone (20, 60, 75, 44, 10, 0) witness ((3, 4), 17, 1)
+Identical maxima for interval and general steps True
+L 9 t 2 interval False {'matrices': 5936, 'rank_sum': 851445, 'tables': 736, 'transposed': 332, 'nonunit_2': 54, 'nonunit_3': 2}
+local (27, 85, 145, 129, 59, 11, 0) witness ((3, 4), 19, 1)
+cone (27, 85, 145, 129, 59, 11, 0) witness ((3, 4), 19, 1)
+L 9 t 2 interval True {'matrices': 5880, 'rank_sum': 848234, 'tables': 729, 'transposed': 332, 'nonunit_2': 54, 'nonunit_3': 2}
+local (27, 85, 145, 129, 59, 11, 0) witness ((3, 4), 19, 1)
+cone (27, 85, 145, 129, 59, 11, 0) witness ((3, 4), 19, 1)
+Identical maxima for interval and general steps True

@@ -1,0 +1,24 @@
+L 10 t 2 interval False {'matrices': 9549, 'rank_sum': 2703355, 'tables': 1054, 'transposed': 895, 'nonunit_2': 138, 'nonunit_3': 27}
+local (35, 133, 245, 294, 203, 76, 12, 0) witness ((3, 4), 21, 1)
+cone (35, 133, 245, 294, 203, 76, 12, 0) witness ((3, 4), 21, 1)
+L 10 t 2 interval True {'matrices': 9468, 'rank_sum': 2694794, 'tables': 1045, 'transposed': 895, 'nonunit_2': 138, 'nonunit_3': 27}
+local (35, 133, 245, 294, 203, 76, 12, 0) witness ((3, 4), 21, 1)
+cone (35, 133, 245, 294, 203, 76, 12, 0) witness ((3, 4), 21, 1)
+Identical maxima for interval and general steps True
+L 10 t 3 interval False {'matrices': 27638, 'rank_sum': 5532866, 'tables': 3391, 'transposed': 1367, 'nonunit_2': 140, 'nonunit_3': 4}
+local (33, 115, 185, 159, 71, 13, 0) witness ((2, 5, 8), 21, 1)
+cone (33, 115, 185, 159, 71, 13, 0) witness ((2, 5, 8), 21, 1)
+cone (26, 79, 110, 79, 26, 8, 1) witness ((2, 3, 4), 11, 1)
+cone (25, 73, 96, 63, 26, 9, 1) witness ((2, 3, 4), 12, 1)
+cone (24, 67, 84, 56, 32, 10, 1) witness ((2, 3, 4), 13, 1)
+cone (23, 61, 77, 63, 38, 11, 1) witness ((2, 3, 4), 14, 1)
+cone (22, 61, 100, 89, 50, 13, 1) witness ((2, 3, 4), 16, 1)
+L 10 t 3 interval True {'matrices': 26758, 'rank_sum': 5469578, 'tables': 3284, 'transposed': 1364, 'nonunit_2': 140, 'nonunit_3': 4}
+local (33, 115, 185, 159, 71, 13, 0) witness ((2, 5, 8), 21, 1)
+cone (33, 115, 185, 159, 71, 13, 0) witness ((2, 5, 8), 21, 1)
+cone (26, 79, 110, 79, 26, 8, 1) witness ((2, 3, 4), 11, 1)
+cone (25, 73, 96, 63, 26, 9, 1) witness ((2, 3, 4), 12, 1)
+cone (24, 67, 84, 56, 32, 10, 1) witness ((2, 3, 4), 13, 1)
+cone (23, 61, 77, 63, 38, 11, 1) witness ((2, 3, 4), 14, 1)
+cone (22, 61, 100, 89, 50, 13, 1) witness ((2, 3, 4), 16, 1)
+Identical maxima for interval and general steps True
