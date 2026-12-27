@@ -1,0 +1,939 @@
+\documentclass[11pt,reqno]{amsart}
+\pdfcompresslevel=9
+\pdfobjcompresslevel=3
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\usepackage[a4paper,textwidth=158mm,textheight=238mm,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\hypersetup{pdftitle={Five omissions and the first possible final interval},pdfauthor={NS-P14 research notes}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\emergencystretch=1.5em
+\raggedbottom
+\newcommand{\B}{\mathcal B}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\ex}{\bigwedge}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\C}[2]{\binom{#1}{#2}}
+\newcommand{\W}{\widehat{\B}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Sym}{\operatorname{Sym}}
+\usepackage{booktabs}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\bl}{\mathsf{B}}
+\newcommand{\pl}{\mathsf{P}}
+\newcommand{\laa}{\lambda}
+\newcommand{\dd}{\partial}
+\begin{document}
+\title[Five omissions and three intervals]{Five omissions and the first possible final interval}
+\author{NS-P14 research note \textnormal{---} supplement to R08}
+\begin{abstract}
+Delete five terms of an arithmetic progression while keeping both
+ends and all pair sums. We determine the maximal Betti polynomials
+in syzygy rank order, over every field and at every length.
+From length seventeen on there are two. The sum of the Betti numbers
+changes winner at length twenty-five. A two-point calculation on a
+hyperplane section reduces the classification to finitely many small
+matrices. We also treat an arbitrary number of omissions when the
+retained indices form three intervals and the last starts as early
+as possible. A single count of subsets gives the positive rank
+gains in this class and the unrestricted rank gains for four
+and five omissions under the pair sum hypothesis.
+\end{abstract}
+\maketitle
+
+\section{Five omissions}
+
+Let $I\subset[0,L]$ contain $0,L$ and put
+$H=[0,L]\setminus I$, $t=|H|$, $h=L-t-1$.
+All intervals of indices are integral. Assume throughout that
+$2I=[0,2L]$. Over an arbitrary field $k$ consider the numerical
+semigroup with minimal generators $m+bj$ for $j\in I$.
+The parameters are $m>L$, $b>0$, $\gcd(m,b)=1$.
+Indeed $1\in I$. If $m\le L$, the offset $L-m$ can be padded
+to length $1+b$, contradicting minimality at the last term.
+Conversely a longer expression for a generator must decrease
+its offset by at least $m$.
+
+Write $X$ for either the completed semigroup ring or its tangent
+cone in a minimal presentation. Put
+\[
+ \B(X)=\sum_i\beta_i(X)z^i,\qquad c_i(X)=[z^i]\frac{\B(X)}{1+z}.
+\]
+The $c_i$ are syzygy ranks, with $c_0=1$. Write $P\preceq_* Q$
+if $(Q-P)/(1+z)$ has nonnegative coefficients. For fixed $I$
+there is a greatest polynomial $\W_I$ as $m,b$ vary.
+By \cite[Section 3]{om}, with $C_I=k[sy^j:j\in I]$ graded by
+the exponent of $s$,
+\begin{equation}\label{cut}
+ \W_I=\B(C_I)+Lz(1+z)^h .
+\end{equation}
+It is attained exactly at $m=k_0L+1$, $k_0\ge2$, with any
+coprime step. Reflection preserves $\W_I$.
+
+\begin{theorem}\label{main}
+For five omissions the following are all the maximal polynomials
+in rank order. All attaining omission sets are listed up to
+reflection. The multiplicities and steps are those of \eqref{cut}.
+\begin{enumerate}
+\item At $L\ge17$ there are exactly two maximal polynomials,
+$\bl$ and $\pl$, obtained respectively by omitting
+\[
+ H_{\bl}=\{6,7,8,9,10\},\qquad H_{\pl}=\{2,5,6,7,8\}.
+\]
+\item At $L=16$ the greatest polynomial is $\bl$,
+also attained by $\{2,5,8,11,14\}$.
+\item At $L=15$ there are two maximal polynomials. At
+$L=12,13,14$ there is a greatest polynomial. Table~\ref{short}
+gives the lists and ranks. There is no admissible list for $L<12$.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[ht]
+\centering\small
+\caption{Short lengths. The first column includes the number of
+reflection classes in parentheses. Each row gives one rank vector.}
+\label{short}
+\begin{tabular}{@{}lll@{}}
+\toprule
+$L$ & $H$ up to reflection & $(c_1,\ldots,c_h)$\\
+\midrule
+12 (4)&$\{2,4,6,8,10\}$&$(37,145,245,214,95,17)$\\
+13 (28)&$H_{\pl},\ \{2,5,6,8,11\}$&$(45,193,395,474,323,118,18)$\\
+14 (93)&$H_{\pl},\ \{2,5,6,9,12\}$&$(47,245,609,889,826,461,143,19)$\\
+&$\{3,4,8,9,10\}$&\\
+15 (201)&$\{5,6,7,8,10\}$&$(55,320,910,1574,1785,1336,631,170,20)$\\
+&$H_{\pl}$&$(56,300,882,1554,1764,1336,631,170,20)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Here are explicit formulas. Use $\binom ni=0$ unless $0\le i\le n$
+and $x_+=\max(x,0)$. At $L\ge16$ write $h=L-6$, $j=h-i$,
+$S_i=\binom{h-1}i$ and $T_i=\binom{h-1}{i-1}$. For $1\le i\le h$,
+\begin{align}
+ c_i(\bl)&=(h+2)\C hi-\C{h+1}{i+1}+(10-j)_+\C hi,\label{block}\\
+ \Delta_j&:=c_i(\pl)-c_i(\bl)=
+ \begin{cases}
+ 0&j=0,1,\\
+ -\min(j-1,3)S_i &2\le j\le7,\\
+ -2S_i&j=8,\\
+ T_i-S_i&j=9,\\
+ 2T_i&j\ge10 .
+ \end{cases}\label{gain}
+\end{align}
+In particular $H_{\pl}$ gains two equations at every $L\ge17$.
+The maximum of any coordinatewise nondecreasing function of the
+ranks is the larger of its two evaluations. The same applies to
+Betti entries since $\beta_i=c_{i-1}+c_i$, with zero extension.
+
+\begin{corollary}\label{cross}
+For $16\le L\le24$ the block wins in the sum of Betti numbers.
+For every $L\ge25$ the winner is $\pl$. For $L\ge17$ the two
+polynomials cross exactly once on $z>0$, with $\pl$ larger before
+the crossing. Its location satisfies
+\[
+ z_h\sim (h^8/9!)^{1/7}.
+\]
+\end{corollary}
+\begin{proof}
+By \eqref{gain}, $(\pl-\bl)/(1+z)$ changes coefficient sign
+once. On summing its coefficients we get
+\[
+ 2^h-\sum_{j=0}^9 b_j\C{h-1}j,\qquad
+ (b_0,\ldots,b_9)=(2,3,4,5,5,5,5,4,3,1).
+\]
+Direct substitution gives negative values for $10\le h\le18$,
+ending at $-21605$, and $61390$ at $19$. Thereafter each
+subtracted term grows by a factor at most $h/(h-9)<2$.
+For the asymptotic set $z=x(h^8/9!)^{1/7}$ with $x>0$ fixed.
+Divide the rank difference polynomial by $(h-1)z^{h-2}$.
+The terms $j=2,9$ tend to $-1,x^{-7}$ respectively.
+The intervening terms vanish, and the tail starting at $j=10$
+is $O(h/z)$ by the ratios of consecutive binomials. The unique
+root is therefore at $x=1+o(1)$.
+\end{proof}
+For individual Betti numbers only two transitions need addition
+of opposite signs. At $j=9,8$ respectively the differences
+$\beta_i(\pl)-\beta_i(\bl)=\Delta_j+\Delta_{j+1}$ are
+\[
+ \frac{h(h-14)}{45}\C{h-1}8,\qquad
+ \frac{h(h-26)}{72}\C{h-1}7 .
+\]
+The identities include $h=10$ by the binomial convention.
+
+\section{A two-point bound}
+
+We give details of the reduction to small matrices, including
+the role of the second point. We can extend the field to its
+algebraic closure. Write $H_d$ for the binary forms of degree $d$,
+$W=\langle y^a:a\in I\rangle\subset H_L$ in affine notation,
+$\pi$ for extraction of the coefficients in $H$, and
+$\lambda_i=\beta_{i+1,i+2}(C_I)$. For any full pair sum list
+\begin{equation}\label{linear}
+ c_i(\W_I)= (h+2)\C hi-\C{h+1}{i+1}
+ +2t\C hi-(i+1)\C{h+1}{i+2}+\lambda_i .
+\end{equation}
+This is the linear strand identity of \cite[Section 3]{om}.
+Indeed the full Veronese ring modulo $C_I$ has only its
+$t$ missing terms in degree one. Thus $C_I$ has regularity at
+most two and its Hilbert numerator is
+$(1+(L-1)x)(1-x)^h-tx(1-x)^{h+2}$. Summing the alternating
+Betti entries through internal degree $i+2$, then adding the
+cutoff term in \eqref{cut}, gives \eqref{linear}.
+The best contiguous block at $L\ge3t+1$ omits $[t+1,2t]$
+or its reflection. Its linear strand is
+\begin{equation}\label{blockstrand}
+ \lambda_i^{\rm block}=(i+1)\C h{i+2}+(h-i-2t)_+\C hi
+\end{equation}
+by \cite[Section 4]{om}. These are the only blocks attaining
+its polynomial. For $t=5$ this gives \eqref{block}.
+The strand of $H_{\pl}$ from \cite[Theorem 6.2]{pair} is
+\[
+ (i+1)\C{h-1}{i+2}
+ +\big((j-4)_++(j-7)_+\big)S_i+(j-8)_+ T_i.
+\]
+We will also recover it in Section~\ref{scroll}. Subtraction
+gives \eqref{gain}.
+
+Choose $h+1$ general distinct points of the projective line.
+Evaluations are independent on $W$ since the full system of
+evaluations spans its dual. The common vanishing line is
+$k\ell$. The member $\ell$ is general in $\PP W$ because this
+map from ordered points has finite fibers and both dimensions
+are $h+1$. Its roots are simple. Indeed the terms $1,y$ give
+two independent conditions for a double root at any finite
+point, and the general member avoids infinity. In
+$D=C_I/(\ell)$ let $u_0,\dots,u_h$ be the interpolation basis
+of $D_1$. The mixed products span the kernel $Q$ of evaluation
+in degree two, of dimension $2t$. The squares map to a basis
+of values at the chosen points.
+
+Let $\Phi_i$ be the Koszul differential on the columns
+$u_a e_J$ with $|J|=i+1$ and $a\notin J$, taking values in
+$Q\otimes\ex^i D_1$. All other columns have distinct square
+entries. Subtracting also the boundaries on constants gives
+$\lambda_i=(i+1)\binom{h+1}{i+2}-\rk\Phi_i$. For any
+$j+1$ indices let $r_b(j)$ be the dimension of the span of
+the mixed products on them incident to at least one of $b$
+designated indices, $b=1,2$. The general value is the same
+for every choice, by permutation and a finite intersection of
+open sets. Set $r_1(0)=0$.
+
+\begin{lemma}\label{two}
+For $1\le i\le h-1$, $j=h-i$,
+\[
+ \rk\Phi_i\ge r_1(j)T_i+r_2(j)S_i .
+\]
+\end{lemma}
+\begin{proof}
+Order output wedges lexicographically. For a wedge $F$ of
+size $i$ avoiding $0$, the columns $u_a e_{\{0\}\cup F}$
+with $a\notin F\cup\{0\}$ have leading entries $\pm u_0u_a$
+at $F$. If $F$ also avoids $1$, we may use $1$ in place of $0$
+as well. The complement of $F$ has size $j+1$.
+There are $T_i$ wedges avoiding $0$ and containing $1$, and
+$S_i$ avoiding both. Choose independent leading entries at
+each wedge. Triangularity gives the claim.
+\end{proof}
+
+\subsection{Testing a span of products}
+Fix $j+1$ indices and remove the remaining $i$ points by their
+vanishing polynomial $D_0\in H_i$. For $b$ designated indices
+remove also the other $j+1-b$ points of this set by
+$q_0\in H_{j+1-b}$. Put
+\[
+ U=\ker(\pi(D_0\,\cdot):H_{t+j+1}\to k^t),\qquad
+ K=\ker(\pi(D_0q_0\,\cdot):H_{t+b}\to k^t).
+\]
+Their dimensions are $j+2$ and $b+1$ by interpolation.
+The polynomials $D_0,q_0$ are independently general by splitting.
+If $KU$ denotes the span of their products, then
+\begin{equation}\label{products}
+ r_b(j)=\dim KU-(j+2)-b .
+\end{equation}
+Indeed $D_0U$ is spanned by $\ell$ and the $j+1$ interpolation
+lifts, and $D_0q_0K$ by $\ell$ and the designated lifts.
+Their products span $D_0^2q_0 KU$. The intersection with
+$\ell W$ is precisely $\ell D_0 U$. If $\ell V$ is in the
+product space, each root of $D_0$ occurs twice in $\ell V$
+and only once in $\ell$, hence $D_0\mid V$. After quotienting,
+the $b$ designated squares are independent modulo mixed products.
+
+For $b=1$ use the smaller matrices of \cite[Section 2]{om}.
+If $K=\langle f,g\rangle$ is coprime and
+\begin{equation}\label{pencil}
+ H_j\longrightarrow k^{2t},\qquad
+ v\longmapsto\big(\pi(D_0fv),\pi(D_0gv)\big)
+\end{equation}
+has rank $j$, then $r_1(j)=j$. In fact all relations between
+$fU$ and $gU$ come from multiples of $(g,-f)$ by elements of
+the kernel of \eqref{pencil}. This kernel is the line $kq_0$.
+The assertion follows from \eqref{products}. These are open
+conditions and may be tested at separate specializations.
+
+\section{The classification for five omissions}
+
+Assume $L\ge16$. Set aside contiguous blocks, $H_{\pl}$,
+the periodic set $\{2,5,8,11,14\}$ at length $16$, and all
+their reflections. Call a remaining list exceptional if in
+one orientation all its omissions are at most nine, or the
+first four are $\{2,5,6,7\}$ or $\{3,4,6,7\}$.
+
+\begin{lemma}\label{cert}
+For all remaining lists $r_2(2)=3$.
+For the ordinary lists $r_1(10)=10$.
+For the exceptional lists $r_1(9)=9$ and
+\[
+ (r_2(4),r_2(5),r_2(6),r_2(7))\ge (7,8,9,10)
+\]
+componentwise, in every characteristic.
+\end{lemma}
+\begin{proof}
+We give a computer-assisted proof with an exact certificate
+procedure. For coprimality and $r_2(2)$ we include $H_{\pl}$
+and its reflection as well. Let
+$M_d(F)=([y^{a-j}]F)_{a\in H,\,0\le j\le d}$, where
+$\deg F=L-d$ homogeneously. Each kernel matrix used below must
+have rank five. The tests are as follows.
+\begin{enumerate}
+\item The two kernel forms of $M_6(F)$ times the six degree-five
+monomials must be independent, certifying coprimality. For
+$M_8(F)$ the ten unordered products of four kernel forms must
+be independent. This gives independence of all three mixed
+products on a triple by the same division by $D_0$ as in
+\eqref{products}, now using $U^2$.
+\item For $j=10$ or $9$ test \eqref{pencil} on the kernel of
+$M_6(D_0q_0)$. In the second case delete a column at a nonzero
+coefficient of $q_0$ before testing column independence.
+\item For $j=4,5,6,7$ use $M_{6+j}(D_0)$ and $M_7(D_0q_0)$.
+Require rank at least $j+4+\min(j+3,10)$ on their kernel
+products, by \eqref{products}.
+\end{enumerate}
+Write the gaps between $0$, the five holes in increasing order
+and $L$. Cap them at $10,17,14$ in the three tests respectively.
+Only coefficients in $[a-d,a]$ enter a row of $M_d(F)$, with
+zeros outside the range of $F$. For products of a free $D_0$
+with an auxiliary form use $d=L-\deg D_0$ to bound this window.
+The respective maximal widths in steps are $8,16,13$. Thus a
+longer gap just separates disjoint sets of coefficients. Capping
+renames the relevant variables and preserves zero padding.
+It preserves $L\ge16$ because the two end gaps are at least
+two. It also preserves the exclusions and, where needed, the
+exceptional class. The pair sum test needs only missing offsets
+below ten at either end. Each larger offset through $L$ has
+at least six disjoint unordered decompositions before deletion.
+
+Reflect to take the inner four gaps lexicographically no larger
+than their reverse. For each inner tuple vary the two end gaps
+from two to the cap. Keep only coordinatewise minimal end pairs
+for the same test. Increasing them by $a,b$ permits multiplying
+the free form by $Y^a X^b$ without changing a matrix. These
+reductions leave the following counts.
+\[
+\begin{array}{lrrrrr}
+\toprule
+ &\text{pencil}&\text{triple}&j=10&j=9&\text{each two-point test}\\
+\midrule
+\text{representatives}&5262&5262&42096&42&36\\
+\bottomrule
+\end{array}
+\]
+
+At integer specializations, solve for each kernel using a
+nonzero maximal minor, scaling the free coordinate vectors by
+that minor. Record the product of the solving minors with
+one minor of the required order on the final matrix, using zero
+on failure. A prime not dividing this product admits the same
+witness. Take gcds across trials. For $p=2,3$ a separate success
+in the extension with modulus $x^7+x+1$ or $x^3-x+1$, respectively,
+allows removal of the full $p$-part. The program checks inverses
+of all nonzero elements. Every final gcd is one.
+The complete loops in \texttt{windows\_five.py} use
+$54090,305130,1080$ integer trials in the three groups.
+Random choices only locate witnesses. All successful minors
+are checked by exact elimination.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main} for $L\ge16$]
+By \eqref{linear}, the difference of a rank from the block is
+\[
+ \min(j,10)\C hi-\rk\Phi_i .
+\]
+At $j=0$ this is zero. For ordinary lists use
+$r_2(j)\ge r_1(j)\ge\min(j,10)$, by taking subsets or supersets
+of ten products. This gives the block bound. At $j=2$ it is
+strict by $r_2(2)=3$.
+
+For exceptional lists we similarly have $r_1(j)\ge\min(j,9)$.
+For $2\le j\le9$ the second-point dimensions are bounded below
+in order by
+\[
+ 3,\ 5,\ 7,\ 8,\ 9,\ 10,\ 10,\ 10 .
+\]
+Indeed at $j=4$ all seven products are independent, giving the
+smaller cases by restriction. For $j>7$ use inclusion.
+Lemma~\ref{two} therefore gives a rank difference from the block
+at most $-(r_2(j)-j)S_i$, at most \eqref{gain} in every case.
+At $j=1$ both bounds agree. For $j\ge10$ the rank difference is
+at most $T_i<2T_i$. Thus $\pl$ dominates every exceptional
+polynomial, strictly in at least one coordinate when $L\ge17$.
+
+The periodic list at $L=16$ gives the block polynomial by
+\cite[Section 5]{om}. By \eqref{gain}, at that length $\pl$
+is below the block, with strict loss at $j=2$. For $L\ge17$
+the gain at $i=1$ and loss at $j=2$ give incomparability.
+Now use the equality cases of \eqref{cut} and \eqref{blockstrand}.
+\end{proof}
+
+\subsection{Short lengths and dependence on the field}
+For $6\le L\le15$ enumerate all five-subsets of $[2,L-2]$
+up to reflection and retain the full pair sums. Smaller lengths
+cannot supply five omissions. At $m=2L+1$ reduce by the regular
+first letter as in \cite[Section 3]{om}. There are $h+1$ letters
+in degree one, indexed by $I\setminus\{0\}$. The degree-two basis
+is $[0,2L]\setminus I$ and higher degrees vanish. The Koszul
+matrix on linear coefficients has columns $(a,J)$ with $a$
+a positive letter and $J$ a wedge of size $i+1$ on positive
+letters. Removing $b\in J$ gives the usual signed entry at
+$(a+b,J\setminus\{b\})$ if $a+b\notin I$. If its rank is $\rho_i$,
+\[
+ c_i=(2L+1)\C hi-\C{h+1}{i+1}-\rho_i.
+\]
+Indeed the rank on constants is $\binom{h+1}{i+1}$, and
+alternating the Koszul chain dimensions through $i$ gives the
+first term.
+
+The program \texttt{short\_five.py} splits by total offset, removes
+unit pivots over the integers, then diagonalizes any remaining
+block by Euclidean row and column operations. A nonzero diagonal
+entry contributes one to the rank except in characteristics
+dividing it. Compare the resulting vectors at all these primes
+and in characteristic zero. The $326$ reflection classes give
+Table~\ref{short}, completing the proof. Individual vectors
+can depend on the field. At length $14$ with holes
+$\{3,5,6,9,11\}$, $c_3$ is $507$ in characteristic two and
+$505$ otherwise. At length $15$ with $\{2,4,9,10,12\}$, $c_4$
+is $1356$ in characteristic three and $1355$ otherwise.
+Neither change reaches a maximal vector.
+
+\section{Three intervals and four residue classes}\label{runs}
+
+The list giving $\pl$ has three runs of retained indices.
+The rest of the note concerns a restricted extremal problem
+valid for arbitrary $t\ge4$. Among lists with three maximal
+runs, first minimize the start of the last run. Among these
+lists compare the optimal rank vectors. We impose no such
+restriction in Theorem~\ref{main}.
+
+Write
+\[
+ I=[0,u]\cup[p,p+v]\cup[q,L],\quad c=L-q,\quad
+ n=u+v,\quad q=t+n+2,\quad h=c+n+1.
+\]
+There are $3n+3$ low products when the three pair intervals
+from the first two rows are counted with multiplicity.
+They cover $[0,q-1]$. Write
+\[
+ s=3n+3-q=2n+1-t .
+\]
+This counts repetitions and entries past $q-1$.
+In Table~\ref{models} use $t=4a+r$, $0\le r\le3$, $a\ge1$,
+and $w=a+1$.
+
+\begin{table}[ht]
+\centering\small
+\caption{All models at the earliest start, given as $(u,p)$.
+The bold labels give the greatest rank vector in each row.}
+\label{models}
+\begin{tabular}{@{}ccclll@{}}
+\toprule
+$r$&$s$&$n$&$q$&$c_{\min}$&models\\
+\midrule
+0&1&$2a$&$6a+2$&$3a$&
+ $\mathbf A:(a,2a+1),\ B:(2a,4a+1)$\\
+1&0&$2a$&$6a+3$&$3a+1$&
+ $\mathbf P:(a,2a+1)$\\
+2&1&$2a+1$&$6a+5$&$3a+2$&
+ $\mathbf D:(a+1,2a+2),\ \mathbf E:(a,2a+1)$\\
+&&&&& $B:(2a+1,4a+3)$\\
+3&2&$2w$&$6w+1$&$3w$&
+ $\mathbf D:(w+1,2w+1),\ \mathbf E:(w-1,2w-1)$\\
+&&&&& $M:(w,2w),\ A:(w,2w+1)$\\
+&&&&& $B:(2w,4w+1),\ C:(2w,4w)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{theorem}\label{mod}
+For $L\ge q+c_{\min}$ using Table~\ref{models}, the displayed
+$q$ is the earliest start, the lists are exhaustive, and precisely
+the bold labels give the greatest polynomial among these lists.
+In the last two rows $D,E$ have identical optimal polynomials.
+
+For $L\ge3t+1$ let $\Gamma_i$ be the winning rank minus the
+optimal block rank with the same $t,L$. Mark $n$ elements in
+a set of size $h$. For each $i$-subset count its marked
+elements in excess of $s$, counting zero if there are fewer.
+Let $G_i$ be the sum over these subsets. For $1\le i\le h$,
+\begin{equation}\label{heads}
+ G_i=\sum_{b=0}^n (b-s)_+\C nb\C{h-n}{i-b},\qquad
+ (\Gamma_i)_+=\left(G_i-(2t-h+i)_+\C hi\right)_+ .
+\end{equation}
+The ranks improving on the block form a single interval,
+nonempty exactly for $L\ge3t+s+2$. The first improvement is at
+$i=s+1$ and has size $\binom n{s+1}$.
+In order of the residues the first indices are $2,1,2,3$.
+\end{theorem}
+For $t=4,5$ the maximum rank over \emph{all} full pair sum
+lists is the block rank plus the positive gain in \eqref{heads},
+by \cite[Theorem 1.3]{om} and Theorem~\ref{main}.
+Here $G_i$ is respectively $\binom{h-2}{i-2}$ and
+$2\binom{h-1}{i-1}$.
+At $t=7$ the first improvement in this class is four at $i=3$
+once $L\ge25$. Other lists can already improve at $i=1$
+by the two-ended construction of \cite[Section 7]{om}.
+
+\begin{proof}[Proof of the list classification]
+The low pair intervals are $[0,2u],[p,p+n],[2p,2p+2v]$.
+The bound $s\ge0$ first gives $n\ge\lceil(t-1)/2\rceil$.
+At $s=0$ these intervals must be consecutive and disjoint,
+so $p=2u+1=n+1$ and $n$ is even. This rules out the first
+possible $n$ exactly at $r=3$, giving the displayed lower bounds.
+
+At these bounds $s\le2$. For $v>0$ the third interval has at
+least three entries, so it must start before $q$. The overlaps
+\[
+ x=2u+1-p,\qquad y=n+1-p
+\]
+are nonnegative and $x+y\le s$. Also $x-y\equiv n\bmod 2$.
+These conditions give $(0,0)$ in the first two rows,
+$(1,0),(0,1)$ in the third, and
+$(2,0),(0,2),(1,1),(0,0)$ in the fourth, respectively.
+For $v=0$, one has $u=n$, $p\le2n+1$ and
+$p\ge 2n+1-s$ by the first overlap. The singleton $2p$ is
+at least $q$ for the possible parameters with $s=1,2$
+at this lower bound, so $2n+1-p\le s-1$. This gives exactly
+the additional models of the table. At $s=0$ the required
+$u=v$ excludes this case. In each displayed model the low
+pairs cover $[0,q-1]$. The inequalities
+$c\ge p-u-1$ and $c\ge q-p-v-1$ ensure that the two translates
+of the last interval by the low runs cover $[q,2q-1]$.
+The remaining sums are supplied by the last run itself.
+\end{proof}
+
+\section{Counting lifts on a scroll}\label{scroll}
+
+We prove the comparison in Theorem~\ref{mod}. This part uses no
+finite certificates. We give the bundle calculation to specify
+how two extra quadrics interact.
+
+\subsection{The common calculation}
+Use coordinates $X,Y$ on the projective line, $x=Y/X$, and
+the three row labels $U,V,Z$. Write
+\[
+ E=\OO(u)U\oplus\OO(v)V\oplus\OO(c)Z,\quad
+ W=H^0(E)=W_U\oplus W_V\oplus W_Z .
+\]
+Write $e_{R,j}$ for the letter in row $R$ at internal index $j$,
+evaluating to $x^jR$ on the $X$ chart. The scroll ring with
+graded pieces $H^0(\Sym^m E)$ is generated by $W$ and maps
+onto $C_I$ by giving the rows their true offsets $0,p,q$.
+Let $J$ be its kernel. The scroll has regularity one and strand
+$(i+1)\binom{h-1}{i+2}$, also for $v=0$ when it is a polynomial
+extension of a two-row scroll, as in \cite[Section 3]{pair}.
+Since $J$ begins in degree two, the Tor sequence gives
+\[
+ \lambda_i=(i+1)\C{h-1}{i+2}+
+ \dim\ker\left(\ex^iW\otimes J_2\xrightarrow{\dd}
+              \ex^{i-1}W\otimes H^0(\Sym^3E)\right).
+\]
+Here $\dd$ denotes exterior contraction by evaluation with
+multiplication in the symmetric factor.
+
+Set $\alpha=p-u$, $\beta=q-p-v$ and $d=c+1-i$.
+Write $K$ for the evaluation kernel of $W\otimes\OO\to E$,
+$F$ for that of $E\to\OO(L)$ at the true offsets, and $P$ for
+the inverse image of $F$ in $W\otimes\OO$. Then
+\[
+ K=\OO(-1)^{h-1},\qquad
+ P=K\oplus\OO(-\alpha)\oplus\OO(-\beta).
+\]
+Indeed the adjacent relations are independent in every fiber,
+both within rows and across the two gaps. Within row $R$ use
+$E_{R,j}=xe_{R,j-1}-e_{R,j}$ for $1\le j\le\deg R$,
+where $\deg R$ denotes the row length in steps.
+The gap generators are $x^\alpha e_{U,u}-e_{V,0}$ and
+$x^\beta e_{V,v}-e_{Z,0}$. Their images in $E$ are
+\[
+ l=x^p U-V,\qquad N=x^{q-p}V-Z.
+\]
+All affine expressions below denote their homogenizations
+in the indicated bundles.
+
+The subspace of $J_2$ divisible by $Z$ is $ZH^0(F(c))$.
+The quotient has dimension $s$. Indeed each repetition or
+surplus among the low pair intervals gives one relation,
+using $Z$ to match an offset at least $q$. Choose such
+quadrics $f_1,\dots,f_s$ as representatives. The contribution
+of the scroll and the $Z$-divisible kernel together is
+\begin{equation}\label{common}
+ B_i(\alpha,\beta)=(i+1)\C{h-1}{i+2}+
+ \big((d-\alpha)_++(d-\beta)_+\big)S_i+(d-t-1)_+T_i.
+\end{equation}
+In fact the kernel sheaf after stripping $Z$ is the image by
+$\dd$ of
+\begin{equation}\label{sheaf}
+ \mathcal Z_i=\left(\ex^{i+1}P/\ex^{i+1}K\right)(c)
+ \ \lhook\joinrel\longrightarrow\ \ex^i W\otimes F(c).
+\end{equation}
+Locally split off $K$. On the remaining factors this is the
+usual Koszul kernel on $\ex^j E\otimes E$ restricted to
+coefficients in $F$, hence $\ex^{j+1}F$, by a basis adapted
+to $F$. Counting sections with one and two gaps and using
+$\alpha+\beta=t+2$ gives \eqref{common}. Spreading the two
+gap degrees at fixed sum only increases this expression, by
+convexity.
+
+We call a tuple $(v_\nu)\in(\ex^i W)^s$ a lift if
+$\sum_\nu v_\nu f_\nu$ can be completed to a cycle by adding
+terms divisible by $Z$. Its space has dimension
+$\lambda_i-B_i(\alpha,\beta)$. First the differential must
+vanish after setting $Z=0$. Once it does, divide by $Z$.
+We need a global preimage of the result under $\dd$ on
+$\ex^i W\otimes F(c)$, with sign reversed for the correction.
+For any two local preimages their difference is in
+\eqref{sheaf}. Its class in $H^1(\mathcal Z_i)$ vanishes
+exactly when we can adjust the preimages to glue. In a summand
+$\OO(e)$ the surviving Laurent powers on the overlap are
+$x^j$ for $e<j<0$ in the $X$ trivialization. We use this
+test repeatedly. Contraction by any constant covector takes
+a lift to a lift in the preceding degree, since it
+anticommutes with the Koszul differential.
+
+\subsection{Two elementary tests}
+Call a tuple pure if all its wedges are in $\ex^i W_Z$.
+Write $K_Z$ for the last-row summand of $K$.
+For a pure wedge $v_0$ let $\theta=\dd_Zv_0$ denote contraction
+by last-row evaluation with the label stripped. Its coordinates
+in $\ex^{i-1}K_Z(c)$ have degree at most $d$ on the affine
+chart. The map is injective for $i\ge1$ because the coefficients
+of the evaluation polynomial are all coordinate functionals.
+
+First take $f=R\,l$ with $R=U$ or $V$ of row length $\alpha$,
+or $f=R\,N$ with $R$ of row length $\beta$. Denote the relevant
+gap by $G$ and its degree by $b$. Local preimages of the target
+$f\theta$ use
+$e_{R,0}\wedge\theta\otimes G$ and
+$x^{-b}e_{R,b}\wedge\theta\otimes G$.
+They are regular on the two charts by their twists. In the
+summand with this gap, their difference is represented up to
+sign by
+\[
+ \sum_{j=1}^b x^{-j}E_{R,j}\wedge\theta
+\]
+with the gap generator understood, in twist $d-b-1$.
+If $d<b$, every coefficient of $\theta$ at exponent $k$ is
+detected at $-1$ by $j=k+1$. If $d\ge b$, there is no
+obstruction. For different choices of $R$ with the same gap
+these pure tests occupy independent summands.
+
+The second test is for a quadric of the form
+\begin{equation}\label{last}
+ f=x^{2v-\sigma}V^2-x^{p-\rho}UZ,\qquad
+ \rho=q-p-2v+\sigma .
+\end{equation}
+Here $\sigma=0$ for one such quadric, and $\sigma=1$ when
+the representatives are $f,xf$ with $f$ viewed in
+$\Sym^2 E(-1)$. For pure wedges package the coefficients as
+$\psi=v_0$ or $\psi=v_0+xv_1$ and set $\theta=\dd_Z\psi$.
+The twist of its coordinates is $d+\sigma$. Write
+$b_j=x^{-j}e_j$ in absolute offsets. The following two tensors, wedged with $\theta$, give local preimages of $f\theta$.
+\[
+ x^{p-\rho} b_0\otimes N-x^{q-\rho} b_p\otimes l,\qquad
+ x^{p-\rho} b_{p+v}\otimes N-x^{q-\rho} b_L\otimes l .
+\]
+Direct evaluation gives \eqref{last}. The first expression is
+regular at zero and the powers after changing chart in the
+second are $\beta-\rho-v+\sigma=0$ and
+$\alpha-\rho-c+\sigma\le0$ in the cases used below.
+The component with both gaps of their difference is, up to sign,
+\begin{equation}\label{ob}
+ x^{-\rho}\theta\quad\text{in twist }d-\alpha-\beta .
+\end{equation}
+Indeed modulo within-row relations $b_0-b_{p+v}$ and
+$b_p-b_L$ give the two gaps scaled by $x^{-p},x^{-q}$.
+Contracting their wedge gives the two terms of the difference.
+The omitted terms involving a within-row relation use just
+one gap. Consequently if $d-\alpha-\beta<-\rho$ and
+$d+\sigma<\rho$, all coefficients must vanish. When $\sigma=1$
+and $i>1$, $\dd_Z\psi=0$ also implies $\psi=0$, since
+$H^0(\ex^i K_Z(1))=0$.
+
+\subsection{At most one surplus product}
+For $r=1$ there are no lifts to count and \eqref{common}
+is the full strand. For $r=0$ the comparison is
+\cite[Theorem 1.3]{pair}, with $A$ strictly better in at least
+one rank. In the range $d\ge t+1$ its lift count is
+$\binom{c+1}i$ by the individual strand formula in
+\cite[Section 5]{pair}.
+
+For $r=2$ the additional quadrics for $D,E$ are $Ul,Vl$
+respectively. In each case the projected condition forces
+purity, since evaluation into the low rows detects every low
+coordinate. Both gap pairs are $(a+1,3a+3)$ and the first
+test gives
+\[
+ \lambda_i(D)=\lambda_i(E)=B_i(a+1,3a+3)
+       +\ind_{d\ge a+1}\C{c+1}i.
+\]
+The remaining model $B$ has balanced gaps $(2a+2,2a+2)$ and
+one quadric \eqref{last} with $\sigma=0$, $\rho=2a+2$.
+Its projection also forces purity. For $d<a+1$ the second
+test forbids any lift. Otherwise the pure dimension is already
+attained by $D,E$. Convexity proves the comparison, strict
+for instance at $d=2a+2$ in the common term.
+
+\section{Two surplus products}\label{double}
+Here $r=3$. Write $w=a+1\ge2$. Then
+$n=2w$, $q=6w+1$ and $c\ge3w$. The least balanced gap pair
+$(w,3w+1)$ occurs in $D,E,M$. It gives the largest common
+term in \eqref{common}. We will prove that for $D,E$ the
+dimension of lifts is
+\begin{equation}\label{lift}
+ \begin{cases}
+ 2\binom{c+1}i+2w\binom{c+1}{i-1}&d\ge w,\\
+ \binom{c+2}i&d=w-1,\\
+ 0&d<w-1 .
+ \end{cases}
+\end{equation}
+For $M$ the same formula holds with $2w$ replaced by $w+1$.
+In particular the distinction between the three occurs away
+from the boundary.
+
+\subsection{The two models with a common row factor}
+In $D$ put $R=U$ and in $E$ put $R=V$. The length of this
+row is $w+1$. The low intervals overlap twice and the two
+extra quadrics are $Rl,xRl$. Package their wedges as
+$\psi=v_0+xv_1$. The condition after setting $Z=0$ is precisely
+that $\psi$ be a section of
+\[
+ \ex^i(K_{\rm low}\oplus W_Z\otimes\OO)(1),\qquad
+ K_{\rm low}=\OO(-1)^{2w},
+\]
+where $K_{\rm low}$ consists of adjacent relations in the two
+low rows. Indeed after stripping $Rl$ the differential is
+exterior contraction by low evaluation. Splitting locally
+shows its kernel is the exterior power of the evaluation kernel.
+Thus $\psi$ has a pure part and a sum of
+$E_{R',j}\wedge v_{R',j}$ with $R'=U,V$ and
+$v_{R',j}\in\ex^{i-1}W_Z$. The dimension is the first line
+of \eqref{lift}.
+
+Pass to $\theta=\dd_Z\psi$. As in the first test use
+$e_{R,0}$ and $x^{-w-1}e_{R,w+1}$ as the local representatives
+of $R$. The latter compensates both the degree $w$ of $l$ and
+the extra twist one of $\psi$. The obstruction in the first-gap
+summand is
+\begin{equation}\label{matrix}
+ \left(\sum_{j=1}^{w+1}x^{-j} E_{R,j}\right)\wedge\theta
+ \qquad\text{in twist }d-w-1 .
+\end{equation}
+Indeed the kernel in \eqref{sheaf} has total twist $c$,
+with $i$ unit relations and the gap of degree $w$.
+For $d\ge w$ every projected tuple lifts. For $d<w$ a
+pure lift must vanish. Each coefficient of its $\theta$,
+of degree at most $d+1$, is detected at $-1$ in
+\eqref{matrix}, and $i>1$ here. For $d<w-1$ contracting by
+any low covector would give a pure lift at $d+1<w$.
+Thus the mixed part vanishes as well.
+
+At $d=w-1$ only exponent $-1$ survives. The pure and mixed
+tests are separate since they use one and two low relations,
+respectively. The row $R'\ne R$ gives no mixed lifts since
+each coefficient is detected separately. In row $R$ write
+$P_j(x)$ for any fixed coordinate of $\dd_Z v_{R,j}$ in
+$\ex^{i-2}K_Z(c)$. Its degree bound is $w$. The remaining
+test is symmetry of the matrix
+\begin{equation}\label{symmetric}
+ \left([x^b]P_{a+1}(x)\right)_{0\le a,b\le w}
+\end{equation}
+for every coordinate. We count these tuples below.
+
+\subsection{When the two factors are different}
+For $M$ the extra quadrics are $Ul,Vl$. Their projected
+kernel has two pure parts and the mixed pairs
+\[
+ \left(e_{V,j}\wedge v_j,-e_{U,j}\wedge v_j\right),
+ \quad 0\le j\le w,\qquad v_j\in\ex^{i-1}W_Z .
+\]
+Indeed after stripping $l$, the $U^2,V^2$ equations eliminate
+all letters in the respective rows. In the $UV$ equation
+nonconstant wedges in different low rows cannot cancel. The
+remaining one-letter contributions pair off coefficient by
+coefficient. This gives the stated projected dimension for $M$.
+
+The pure tests use distinct low rows and forbid pure lifts
+for $d<w$. Again contraction handles $d<w-1$. For the mixed
+part put $\theta_j=\dd_Z v_j$. Use $A=e_{U,0}, B=e_{V,0}$
+on the first chart and
+$A'=x^{-w}e_{U,w}, B'=x^{-w}e_{V,w}$ on the second.
+Local preimages, up to a common sign, are sums of
+\[
+ (A\wedge e_{V,j}+e_{U,j}\wedge B-x^j A\wedge B)
+       \wedge\theta_j\otimes l
+\]
+and the corresponding primed expressions. Contraction verifies
+this since evaluation sends $A,B$ to $U,V$. The primed
+expression is regular at infinity as $j\le w$.
+The difference lies in the summand with the first gap and
+two low relations, again in twist $d-w-1$. Thus $d\ge w$
+allows every tuple. For $d=w-1$ the coefficient at
+$E_{U,r'}\wedge E_{V,s'}$ before extracting exponent $-1$
+is
+\[
+ \sum_{j=0}^w x^{j-r'-s'}
+ (\ind_{r'\le j}+\ind_{s'\le j}-1)\theta_j .
+\]
+This follows by telescoping $A'-A$ and $B'-B$ as in
+\eqref{matrix}. For $1\le r'\le s'\le w$, write $P_j$ for
+one coordinate of $\theta_j$, zero outside $0\le j\le w$.
+The test reads
+\[
+ \sum_{j=0}^{r'-1}
+ \left([x^j]P_{r'+s'-1-j}-[x^{r'+s'-1-j}]P_j\right)=0 .
+\]
+Subtract the equation for $(r'-1,s'+1)$, taking an empty
+or out-of-range equation as zero. This gives precisely
+$[x^{r'-1}]P_{s'}=[x^{s'}]P_{r'-1}$. Conversely symmetry
+makes all equations vanish. This is the same test as
+\eqref{symmetric}, with indices starting at zero.
+
+\subsection{The common boundary count}
+At $d=w-1$ we have $c+2-i=w$. Use a volume form to identify
+$\ex^{i-1}W_Z$ with alternating $w$-forms on $W_Z=H_c$.
+The coordinates of $\dd_Z v_j$ are evaluations of these forms
+on $w$ adjacent relations in the last row, up to signs independent
+of $j$. This is complementary minor expansion in the basis
+consisting of $e_{Z,0}$ and all adjacent relations, whose
+determinant is a unit on the affine chart.
+
+For clarity, identify $\ex^w H_c$ with alternating determinants
+in $w$ variables and divide by the Vandermonde determinant.
+The image is the symmetric polynomials of degree at most $i-1$
+in each variable. Indeed the determinants have distinct supports,
+and the monomials in the elementary symmetric functions
+$e_1,\ldots,e_w$ of total degree at most $i-1$ have distinct
+leading monomials and the required count $\binom{c+1}w$.
+The symmetric space has this same dimension by orbit sums.
+This proof works in characteristic two. Homogenizing with a
+variable $e_0$ identifies the space with the degree $i-1$ part
+of a polynomial ring in $w+1$ variables. For the adjacent
+relations the source is $\ex^w H_{c-1}$, of degree $i-2$ in
+this description. Evaluation of their wedge multiplies by
+$\sum_{b=0}^w(-1)^{w-b}x^b e_{w-b}$, by taking the product of
+the $w$ factors $x-x_\nu$.
+
+Write $y_b=(-1)^{w-b}e_{w-b}$. Thus the matrix symmetry says
+that the $w+1$ functionals $L_a$ of degree $i-1$ obey
+$L_a(y_b Q)=L_b(y_a Q)$ for every monomial $Q$ of degree
+$i-2$. These are exactly the families $L_a(P)=L(y_aP)$
+for a single degree-$i$ functional. To define it on a monomial
+choose any one of its factors. Symmetry makes the result
+independent of that choice. This gives $\binom{i+w}i=\binom{c+2}i$
+and proves \eqref{lift} and the formula for $M$.
+
+\subsection{The other three models}
+We bound their projected kernels for $d\ge w$, and exclude
+lifts when $d\le w-1$.
+\begin{itemize}
+\item For $A$ the quadrics are $f,xf$ of \eqref{last} with
+$\sigma=1$, $\rho=2w+1$. Their low parts share a nonzero
+factor times $1,x$, giving the same projected dimension as
+in $D$. In particular there is at most one low letter.
+\item For $B$ they are $UN$ and \eqref{last} with $\sigma=0$,
+$\rho=2w$. After setting $Z=0$ and stripping $V$ the
+two factors are $x^{2w}U,V$. As in $M$ there is just one
+matched pair of low letters, $e_{V,0},e_{U,2w}$.
+The dimension is $2\binom{c+1}i+\binom{c+1}{i-1}$.
+\item For $C$ they are $Ul$ and \eqref{last} with $\sigma=0$,
+$\rho=2w+1$. The low quadrics $Ul,V^2$ are relatively prime
+over $k(x)$, so no relation with linear coefficients is
+possible. Only the two pure parts remain.
+\end{itemize}
+In all three cases the second test kills the pure component
+of type \eqref{last} for $d\le w$. Indeed both inequalities
+following \eqref{ob} hold, and the other quadric in $B,C$
+has no two-gap obstruction. The first test then excludes the
+remaining pure part in $B,C$, of gap degree $2w$.
+For $d\le w-1$ contract by a low covector to exclude mixed
+lifts too. This proves dominance by $D,E$ in every rank,
+strict at $d=w-1$ against $A,B,C$ and at $d=w$ against $M$.
+
+\subsection{The subset formula}
+For $j=h-i\ge t+n+1$ we have $d\ge t+1$, so the positive parts in \eqref{common}
+are in their linear range. Subtract \eqref{blockstrand} and
+add the winning lift count. Using $c+1=h-n$ gives
+\begin{equation}\label{unified}
+ \Gamma_i+(2t-j)_+\C hi=
+ n\C{h-1}{i-1}
+ -s\left(\C hi-\C{h-n}i\right)
+ +\ind_{s=2}n\C{h-n}{i-1}.
+\end{equation}
+The first term on the right counts marked elements in all
+$i$-subsets. The second subtracts $s$ per subset meeting the
+marked set. Only $s=2$ can overcharge, by one on subsets
+containing exactly one mark. The last term restores precisely
+these, giving $G_i$.
+
+If $j\le t+n$, then $2t-j\ge n+1-s$ and each subset contributes
+at most $n-s$. We check that $\Gamma_i\le0$ as well.
+Before lifts the loss relative to the block is
+\[
+ S_i\big((j-1)_+-(j-n-\alpha)_+-(j-n-\beta)_+\big).
+\]
+The factor in parentheses is at least $\min((j-1)_+,n+1)$
+by $\alpha,\beta\ge2$ and $\alpha+\beta=t+2$.
+For $s=1$ the lift count is at most $\binom{h-n}i\le S_i$
+and vanishes unless $j\ge n\ge2$. For $s=2$ the count is at
+most $2\binom{h-n}i+n\binom{h-n}{i-1}\le 2S_i$, by expanding
+$S_i$ over $n-1$ distinguished elements. It vanishes unless
+$j\ge n-1\ge3$. There are no lifts for $s=0$.
+
+Finally $G_i/\binom hi$ is the expected excess of marks in the
+first $i$ positions of a uniform ordering. It is nondecreasing
+with increments at most $n/h<1$, since an increase requires
+the next element to be marked. It first becomes positive at
+$i=s+1$, where $G_i=\binom n{s+1}$. After $i=h-2t$ the
+normalized expression inside the positive part in \eqref{heads}
+decreases strictly. Thus improvement occurs exactly when
+$h-2t\ge s+1$, with the stated first value and no gaps.
+This completes Theorem~\ref{mod}.
+
+\section*{Status and reproducibility}
+This research supplement was developed with OpenAI Codex
+(GPT-6) under the project initiator's direction. The new arguments
+have no Lean certification or independent human review.
+The five-omission classification uses the exact programs
+\texttt{windows\_five.py} and \texttt{short\_five.py}.
+The other programs provide cross-checks. The three-interval
+theorem is a symbolic calculation and does not classify the
+global maxima for six or more omissions.
+
+\begin{thebibliography}{2}
+\bibitem{om} K. Sato, \emph{Omitted terms and extremal syzygies of
+monomial curves}, NS-P14 R08,
+\href{https://github.com/stksk310/NS-P14-Lean/blob/4218327181f3ff5062bcdaab0e453e71818551fe/preprints/R08/NS-P14-R08-Omissions.pdf}{Omissions edition}.
+\bibitem{pair} NS-P14, \emph{Comparing the two exceptional monomial curves},
+\href{https://github.com/stksk310/NS-P14-Lean/blob/40120fc7d8031a4241ff4bdf9835adcb1bf1f59f/preprints/R08/pair/NS-P14-R08-Pair.pdf}{R08 supplement}.
+\end{thebibliography}
+\end{document}
