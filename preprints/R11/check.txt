@@ -1,0 +1,12 @@
+bases checked 11 splits checked 990
+seven blocks checked for r = 2 through 120
+ten-hole example, activity 8 minor -1
+packing optimum 0.096097000836, large-x floor 1.434274331201
+rounding upper error in the limit 0.208497377871
+covered prefixes 32057 nontrivial compressions 5348
+GF(2) prefix tables 532 contraction ranks 7344
+packing parameters tested 125
+r 16 candidates and rigid triples after exclusions 22820 22155
+r 32 candidates and rigid triples after exclusions 217205 214100
+r 48 candidates and rigid triples after exclusions 774870 767533
+r 64 candidates and rigid triples after exclusions 1887559 1874198

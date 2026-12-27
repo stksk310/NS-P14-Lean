@@ -168,7 +168,7 @@ as $L\to\infty$,
 The same estimate holds with $D_{h-j}/\binom{h+1}{j+1}$
 and $j+1$ on the right. For $t\ge4$, the first strictly
 positive limiting rank gain is therefore at $t+d_t^*+1$.
-At each $j$ with positive limiting gain, all maximizing
+For either maximum with positive limiting gain, all maximizing
 lists at sufficiently large length belong to a finite
 collection of fixed end patterns, and only finitely many
 primes can change the maximum.
@@ -221,8 +221,9 @@ orientations. Put
 \[
  d=t+a(A_1)+a(A_2).
 \]
-We may suppose the central run has at least $t+j+2$ letters.
-This is automatic at sufficiently large length for fixed $t,j$.
+Suppose the central run has at least $t+q$ letters,
+where $q$ is specified below. This is automatic at
+sufficiently large length for fixed $t,j$.
 
 For clarity we recall the section calculation of
 \cite[Section 3]{six} and \cite[Sections 5--6]{ten}.
@@ -257,45 +258,53 @@ $\mu:P\times P\to Q$ with zero common radical on a space of
 dimension $d$, using the images $p_a$ of $u_a$. The $t$
 evaluation coordinates act separately by scalar multiplication.
 The map $V\to P$ is onto, even on the span of all letters
-outside any $j$ specified letters. Prescribe both jets and
+outside any $q$ specified letters. Prescribe both jets and
 residual values, then impose zero values at the specified
 points using the central run and ordinary Vandermonde
 interpolation.
 
-\begin{lemma}\label{lem:finiteanchor}
-With $i=h-j$ and $k=\min(j,d)$ one has
-\[
- k\binom{n-k}j\ \le\ \rk\Phi_i\ \le\
- \min\left(j\binom nj,\ d\binom n{i+1}\right).
-\]
+\begin{lemma}\label{lem:ordered}
+Write $s$ for the rank of multiplication incident to a single
+interpolation letter. It is at least $t+r_t$, where
+$r_t$ is the least integer with $\binom{r_t+1}2\ge t$,
+by \cite[Lemmas 6.2 and 6.3]{ten}.
+Suppose $1\le k\le\min(j,d)$, $q=1+(k-s)_+$ and the
+central run has at least $t+q$ letters. Then
+\begin{equation}\label{eq:ordered}
+ \frac{\rk\Phi_i}{\binom hj}\ge k-\frac jh\binom q2 .
+\end{equation}
 \end{lemma}
 \begin{proof}
-The upper bound counts at most $k$ independent coefficient
-directions per input wedge. For the lower bound choose $k$
-designated letters so that the simultaneous map
-\[
- p\ \longmapsto\ \big(\mu(p,p_b)\big)_{b\ {\rm designated}}
-\]
-has rank at least $k$. This is possible by adding one
-letter at a time, since the $p_b$ span and the common
-radical is zero. The other letters still span. Among them
-some $j$ therefore give rank at least $k$ in this map.
-By generic permutation symmetry this holds for every choice
-of disjoint sets of the two indicated sizes. Indeed the ranks
-are ranks of arrays of mixed products, and one may impose
-their generic values on a common open set.
+For $1\le l\le\min(q,n-j)$ multiplication against the first $l$ letters
+simultaneously has rank at least $\min(d,s+l-1)$ on $P$.
+Indeed the other letters span $P$, so until full rank
+some further letter detects a vector of the remaining
+kernel. Since the other letters span, some $j$ of them
+detect at least $\min(k,s+l-1)$ independent directions.
+This lower bound holds for every choice of the disjoint sets
+of $l$ and $j$ letters. In fact these are ranks of arrays of
+mixed products. Reordering the general points permutes the
+indices and the finitely many open conditions hold together.
+This also justifies choosing the first $l$ in any order.
 
-Index input wedges by their $j$-element complements $F$.
-Keep those avoiding the designated set and project to outputs
-whose complements contain exactly one designated letter.
-The resulting blocks are disjoint, indexed by $F$, with rows
-of complements $F\cup\{b\}$ for the designated $b$. Each block
-is the simultaneous map on the $j$ letters of $F$, up to
-signs. Summing proves the assertion.
+Order the $j$-element complements $F$ by increasing minimum.
+For coefficients in the kernel of $\Phi_i$, after all earlier
+blocks are set to zero the possible data on $F$ must vanish
+under multiplication against each $b<\min F$. Indeed the
+other terms at the output with complement $F\cup\{b\}$ all
+have smaller minimum. Thus the rank is bounded below by
+the sum of the simultaneous ranks, stopping the tests at
+$q$. The $\binom hj$ sets avoiding $1$ contribute $k$ each
+except for possible losses at $\min F=l+1$, $1\le l<q$.
+There are at most $\binom{h-1}{j-1}$ such sets per $l$,
+each losing at most $q-l$. This proves \eqref{eq:ordered}.
 \end{proof}
 
-It follows uniformly in the two ends that
-$\rk\Phi_i/\binom hi=\min(j,d)+O_j(h^{-1})$.
+Conversely for each input wedge the coefficient directions
+span at most $\min(j,d)$ dimensions in $P$. Thus the upper
+bound is $\min(j,d)\binom nj$. Taking $k=\min(j,d)$ in
+Lemma~\ref{lem:ordered}, with $j=0$ immediate, we get
+$\rk\Phi_i/\binom hi=\min(j,d)+O_j(h^{-1})$ uniformly in both ends.
 Lemma~\ref{lem:compression} gives $d\ge t+d_t^*$.
 To attain equality put two minimal bases at the two ends
 for a minimizing split and fill the middle. Both prefixes
@@ -335,6 +344,47 @@ many prime divisors of the content of its numerator. Larger
 zero minors remain zero. This completes the theorem.
 
 
+
+\subsection{When length and omission count grow together}
+
+The ordering in Lemma~\ref{lem:ordered} distinguishes leading
+coefficients one unit apart even at lengths of order $t^2$.
+
+\begin{theorem}\label{thm:growing}
+Write $\tau=t+d_t^*$ and $Q_0=2+d_t^*-r_t$. Suppose $t$ is
+sufficiently large and
+\[
+ h+2>(t+1)(t+Q_0-1).
+\]
+Simultaneously for $0\le j\le2t$, one has
+\begin{equation}\label{eq:growing}
+ -\frac{d_t^*j}{h+1-j}\le
+ \frac{M_{h-j}}{\binom hj}-(j-\tau)_+
+ \le\frac jh\binom{Q_0}2 .
+\end{equation}
+The left error tends uniformly to zero, and the right error
+is at most $(\sqrt{7/2}-\sqrt2)^2+o(1)<0.21$.
+For $\tau<j\le 2t$ every maximizing list has $d=\tau$.
+In particular rounding the normalized maximum to the nearest
+integer recovers $(j-\tau)_+$ throughout $0\le j\le2t$.
+\end{theorem}
+\begin{proof}
+The length condition guarantees a run of $t+Q_0$ retained
+letters. For $j\ge1$ apply Lemma~\ref{lem:ordered} with
+$k=\min(j,\tau)$, permissible by compression. The case $j=0$
+is immediate. For the lower estimate the block gives zero.
+When $j>\tau$ use the minimizing bases. The residual
+coordinates cost $t\binom hj$ in rank and the other
+coordinates cost at most $d_t^*\binom{h+1}j$, by counting
+coefficient directions. This gives the left side.
+Section~\ref{sec:ends} gives $d_t^*\le\sqrt{7t/2}+O(1)$,
+so the asserted error bounds follow. If $j>\tau$ and
+$d>\tau$, using $k=\tau+1$ lowers the upper estimate for
+that list by a full unit, without increasing the stated
+error. This rules it out.
+\end{proof}
+
+
 \section{More equations from translated intervals}\label{sec:cubics}
 
 Let $r\ge4$, $a\ge r-1$, $m=r(r-1)$, $b=ra$ and
@@ -361,11 +411,11 @@ For $t=q-|A|+\xi$ with $0\le\xi=O(r)$ and $L\ge3t+2$, the lists
 have full pair sums and
 \begin{equation}\label{eq:family}
  \frac{\Delta_1}{t^{3/2}}=
- \frac{(k-\tfrac12)(\alpha-1)-\mathbf1_{k\ge2}/6}
+ \frac{(k-\tfrac12)(\alpha-1)-\mathbf1_{k\ge2}(1-(2-\alpha)_+^3)/6}
       {((k+1)\alpha+k-1)^{3/2}}+o(1)
 \end{equation}
-when $k=1$ or $\alpha\ge2$. The unique maximizing parameters
-in these ranges are $k=3$, $\alpha=21/5$. In particular,
+for all $\alpha\ge1$. The unique maximizing parameters
+are $k=3$, $\alpha=21/5$. In particular,
 uniformly for all lengths and fields,
 \begin{equation}\label{eq:lower}
  \liminf_{t\to\infty}\inf_{L\ge3t+2}\frac{D_1}{t^{3/2}}
@@ -408,7 +458,7 @@ The entire surviving range of $Y+Z$ is
 Below this range a pair can be replaced by a pair in
 $X_0+Z$. Above it the pair is either killed at the cutoff
 when $k=1$, or can be replaced by a pair in $X_1+Y$
-since $a\ge2(r-1)$ when $k\ge2$. Each replacement leaves
+since $b\ge m$ and $\max(Y+Z)<2b+m$. Each replacement leaves
 two letters of type $X$ in the triple. Within (*) the pair
 is unique, and the range is $r-c\le u\le a-c$ for $c>0$, giving $a-r+1$ choices.
 
@@ -428,10 +478,12 @@ Thus $X_0$ contributes $(\alpha-1)r^3/2+O(r^2)$ rigid triples.
 Each other interval contributes $(\alpha-1)r^3+O(r^2)$ before
 the interference at $X_1$, whose cost is
 \[
- \sum_{x,c=1}^{r-2}(c-x-1)_+=r^3/6+O(r^2).
+ \sum_{x,c=1}^{r-2}\min\{(c-x-1)_+,a-r+1\}
+ =\frac{r^3}6\big(1-(2-\alpha)_+^3\big)+O(r^2).
 \]
-Here $a\ge2(r-1)$ ensures the upper cutoff on $u$ does not
-shorten this sum. All counted triples stay rigid after padding.
+Indeed subtract the triangular sum above the cutoff from
+the unrestricted one, or integrate
+$\min\{(v-w)_+,\alpha-1\}$ over the unit square. All counted triples stay rigid after padding.
 
 For the lower bound use the count of components of triples
 under equal-sum pair replacements \cite[Section 7]{om}.
@@ -452,7 +504,11 @@ letters. The replacements just described reduce every other
 noncounted triple to this space, to zero or to the boundary
 exceptions. This proves the required matching upper bound.
 
-Finally $t=((k+1)\alpha+k-1)r^2+O_k(r)$. For $k\ge2$ the
+Finally $t=((k+1)\alpha+k-1)r^2+O_k(r)$. For $k\ge2$ and $1\le\alpha\le2$, omitting the loss
+gives an increasing bound in $\alpha$ with maximum
+$(k-1/2)/(3k+1)^{3/2}<0.082$.
+Indeed as a function of real $k$ it peaks at $13/6$.
+For $k\ge2$ and $\alpha\ge2$ the
 unique critical point in $\alpha$ is
 \[
  \alpha_k=3+\frac1{2k-1}+\frac{2(k-1)}{k+1}.
@@ -655,6 +711,166 @@ the component count of \cite[Section 7]{om}.
 \end{proof}
 
 
+\section{A one-ended criterion for uniqueness}\label{sec:single}
+
+Here is a version of the optimization involving just prefixes
+and ordinary multiplication modulo a monomial subspace.
+For a prefix $A$ as in Section~\ref{sec:tail}, let each pair
+of positive letters multiply to its sum if that sum is a
+hole of the prefix, and to zero otherwise. Write $T_A(p)$
+for its binomial average as above, and $c(A)=T'_A(0)$
+for the cubic dimension $K_1$. The identity follows from
+$K_0=0$. Use zero for an empty prefix. For a budget of at
+most $t$ holes put
+\begin{align*}
+ U_t(p)&=\sup_A T_A(p),& C_t&=\sup_A c(A),\\
+ V_t(p)&=\max_{a+b=t}(U_a(p)+U_b(p)),&
+ B_t&=\max_{a+b=t}(C_a+C_b).
+\end{align*}
+The bounds below show finiteness without imposing a width
+cutoff. Write $U_t^{[w]},C_t^{[w]}$ for the finite versions
+using only prefixes with last position at most $w$.
+
+\begin{theorem}\label{thm:single}
+For any fixed field and $t\ge s$, $0\le p\le1$,
+\begin{equation}\label{eq:step}
+ 0\le U_t(p)-U_s(p)\le t-s,\qquad
+ 0\le V_t(p)-V_s(p)\le t-s .
+\end{equation}
+Uniformly for $x$ in compact intervals, as $t\to\infty$,
+\begin{equation}\label{eq:single}
+ b_{t,L}=B_t/t^{3/2}+o(1),\qquad
+ F_{t,L}(x)=V_t(x/\sqrt t)/t+o(1).
+\end{equation}
+The same approximations hold if both prefixes are capped
+at width $3t$.
+
+The equation constants converge if and only if $C_t/t^{3/2}$
+converges. For a fixed field the full curves converge locally
+uniformly if and only if $U_t(x/\sqrt t)/t$ does. In each
+equivalence the two limits agree. The joint set of subsequential
+limits $(b,F)$ is compact and connected.
+\end{theorem}
+
+\begin{proof}
+Removing the last hole by filling it, then truncating after
+the preceding hole, costs at most one output label.
+Throughout, adding letters with identically zero products
+leaves $T(p)$ and $K_1$ unchanged, as is seen by splitting
+off their exterior factors and summing the binomial weights.
+Thus the table for the shorter prefix, extended by such
+letters, is the old one with the last output removed.
+Projecting away one label drops $k_a$ by at most one.
+This proves \eqref{eq:step}, allowing unused budget.
+
+The two disjoint prefix tables with zero cross products have
+additive $T$ and $c$. Indeed their two coefficient spaces
+map to different output components. For either one the
+exterior directions of the other split off. Embed any two
+prefixes in a list of arbitrarily large length, appending a
+retained position and a hole at the left prefix for each
+unit of unused budget. The two original tables are recovered
+by projection onto their labels. Full coverage follows by
+the long central interval and prefix coverage. For each fixed
+$t$, send $L$ to infinity at $i=\lfloor xh/\sqrt t\rfloor$.
+The lower comparison before sampling in
+\cite[Section 4.1]{ten} gives
+\[
+ E_i/\binom hi\ \ge\ \mathbb E\,k_Y-2t\,i/(h-i+1),
+\]
+where $Y$ counts letters of the two original prefixes in a
+uniform $i$-subset of the $h$ interior letters. Its law tends
+to the binomial law with parameter $x/\sqrt t$ for the fixed
+prefixes. We use this for $t$ large enough that $x/\sqrt t<1$.
+The block term vanishes for sufficiently large $L$. Length
+independence now proves the lower comparison in
+\eqref{eq:single}, since the normalized error is
+$O_X(t^{-1/2})$. One may choose the lengths separately at
+each $x,t$, using uniform length independence.
+Likewise \cite[(2.1)]{ten} gives $E_1\ge c(A_1)+c(A_2)-2t$.
+This also proves $C_t=O(t^{3/2})$ by the equation bound.
+
+For the other direction take $L=10t$ and use
+\eqref{eq:compressed}. Every controlled label has width
+at most $2t+O_{\eta,X}(\sqrt t)+1\le3t$.
+The two full prefixes through the largest controlled widths
+are disjoint. They contain all representations of those
+labels. Projection onto those labels gives the small table
+up to letters with zero products. This proves the upper
+bound even with width cutoff $3t$, by letting $\eta$ go to
+zero. Use the same argument for equations with
+\cite[(2.3)]{ten}, which bounds $E_1$ above by the cubic
+dimension on the small alphabet plus $(\eta+o_\eta(1))t^{3/2}$.
+
+For the equation equivalence, convergence of the one-end
+sequence implies convergence of the two-end sequence by
+$a^{3/2}+b^{3/2}\le t^{3/2}$ for $a+b=t$.
+Conversely suppose $B_t/t^{3/2}$ tends to a positive limit.
+Using $C_s\le B_s$ shows that every maximizing split has
+$\max(a,b)/t\to1$, by strictness away from the endpoints.
+Monotonicity of $C_t$ gives the conclusion.
+
+Write $G_t(x)=U_t(x/\sqrt t)/t$ and
+$H_t(x)=V_t(x/\sqrt t)/t$. We have
+\[
+ H_t(x)=\max_{a+b=t}
+   \left(\frac at G_a(\sqrt{a/t}\,x)
+          +\frac bt G_b(\sqrt{b/t}\,x)\right),
+\]
+with zero-sized terms omitted. The $G_t$ are nondecreasing,
+take values in $[0,1]$, and obey
+$G_t(y)-G_t(x)\le(y-x)/(y(1-x/\sqrt t))$
+for $0<x<y<\sqrt t$, by the exterior monotonicities.
+They are bounded by $H_t$ near zero. Thus they too are
+asymptotically equicontinuous. Convergence of $G_t$ implies
+the same limit for $H_t$ by the maximum formula.
+Conversely suppose $H_t\to F$. At any $x>0$ with
+$F(y)<F(x)$ for all $0\le y<x$, a maximizing split must
+again have $\max(a,b)/t\to1$, using $G_s\le H_s$.
+Hence $G_t(x)\to F(x)$, since $U_t$ increases with the
+budget at fixed $p$. Extend to every positive level by
+using the first point where $F$ attains it, and use
+$0\le G_t\le H_t$ at level zero. Equicontinuity gives local
+uniform convergence.
+
+Finally \eqref{eq:step} at the same $p$ and the modulus in
+$x$ imply that successive $H_t$ differ by $o(1)$ on compact
+intervals. Hence their compact limit set is connected.
+Indeed a separation into two nonempty compact parts would
+require infinitely many terms outside disjoint fixed
+neighborhoods of the parts. Compactness would give another
+limit there. The compact joint limit set projects bijectively
+onto the curve limit set by $b=F'(0+)$. The projection is
+a homeomorphism, proving connectedness.
+\end{proof}
+
+\begin{corollary}\label{cor:upperlim}
+Even without convergence,
+\[
+ \limsup_t b_{t,L}=\limsup_t C_t/t^{3/2},\qquad
+ \limsup_t F_{t,L}(x)=\limsup_t U_t(x/\sqrt t)/t
+ \quad\text{for every fixed }x\ge0 .
+\]
+Along a sequence attaining the first upper limit, any
+asymptotically optimal split of the cubic budget puts
+$t-o(t)$ holes at a single end.
+\end{corollary}
+\begin{proof}
+In the maximum formulas pass to a subsequence on which the
+budget fractions converge. A zero fraction contributes zero.
+For positive fractions use $G_a(\sqrt{a/t}\,x)\le G_a(x)$
+in the curve case and the strict power inequality in the cubic
+case. The one-end choice gives the reverse bounds. Positivity
+in the cubic case follows from Theorem~\ref{thm:packing}.
+\end{proof}
+
+The step bounds give a useful test for any proposed proof
+by a sequence of constructions. It suffices to prove convergence
+of the one-ended curves on omission counts $t_n$ with
+$t_{n+1}/t_n\to1$. Interpolate at the same $p$ in
+\eqref{eq:step} and then use the modulus in $x$.
+
+
 \section{Explicit bounds from almost complete coverage}
 \label{sec:bounds}
 
@@ -670,9 +886,9 @@ consider the prefix through the largest controlled width at
 that end. Write $H_0$ for the holes there, $e=|H_0|$,
 $S\subset H_0$ for the controlled labels in these coordinates,
 and $E=e-|S|$. Along a sequence with $e$ of order $t$,
-if $E\le 5\cdot10^{-7} e$, then for large $t$
+if $E\le 7\cdot10^{-6} e$, then for large $t$
 \[
- |S\cap[1,e]|\ge0.997e.
+ |S\cap[1,e]|\ge0.9929e.
 \]
 If $E=o(e)$, then $|S\cap[1,e]|=e-o(e)$.
 \end{lemma}
@@ -701,13 +917,13 @@ If $z\in H_0$, it is among the first $b$ holes. Consequently
 \]
 whenever the denominator is positive.
 
-For $\theta=0.0025$ and the stated numerical hypothesis,
-$|B|\ge b+1-E$, so $|B-B|\le 2|B|+0.0013e$ for large $t$.
+For $\theta=0.007$ and the stated numerical hypothesis,
+$|B|\ge b+1-E$, so $|B-B|\le 2|B|+0.0062e$ for large $t$.
 Put $N=\max B$. In the cyclic group modulo $N$ the image
 $B'$ has size $|B|-1$. At least $|B|$ repetitions occur
 on reducing $B-B$, since $x$ and $x-N$ occur for all $x\in B$,
 including the three representatives $0,N,-N$ of zero.
-Thus $|B'-B'|\le |B|+0.0013e<3|B'|/2$.
+Thus $|B'-B'|\le |B|+0.0062e<3|B'|/2$.
 For completeness a difference set of size less than
 $3|B'|/2$ is a subgroup. Every difference has more than
 $|B'|/2$ representations, by intersecting two translates of
@@ -716,7 +932,7 @@ therefore be added using a common middle point.
 Here $B$ contains consecutive positions, because $s-1$ for
 $s\in B$ positive belongs to $H_0\cup U$ and at most $E+u$
 of them can be outside $B$. The subgroup is the entire group.
-Thus $N\le |B|+0.0013e<e$, proving the estimate.
+Thus $N\le |B|+0.0062e<e$, proving the estimate.
 When $E=o(e)$ use any fixed $0<\theta<1/2$ in the same
 argument, then let it decrease to zero.
 \end{proof}
@@ -725,7 +941,7 @@ argument, then let it decrease to zero.
 If $O(\sqrt e)$ nonnegative integers cover all but $\delta e$
 positions of $[1,e]$ by pair sums, their number divided by
 $\sqrt e$ has lower limit at least
-$\sqrt{49(2-4\delta)/48}$ for $0\le\delta<1/2$.
+$\sqrt{36(2-4\delta)/35}$ for $0\le\delta<1/2$.
 \end{lemma}
 \begin{proof}
 Discard integers above $e$ and give each remaining position
@@ -736,32 +952,45 @@ $\delta e+O(\sqrt e)$ positions. The extra allowance covers
 sums represented only by doubles. The remaining positive
 measure has mass at most $a^2-2+2\delta+o(1)$.
 Using the zero Fourier coefficients of the full grid at
-frequencies $1,2$ gives
+frequencies $1$ through $4$ gives
 \[
- |\widehat\nu(k)|\le\sqrt{a^2-2+4\delta+o(1)},\qquad k=1,2.
+ |\widehat\nu(k)|\le\sqrt{a^2-2+4\delta+o(1)},\qquad 1\le k\le4.
 \]
 The same bound holds for $\nu((1/2,1])$ by counting pairs
-above $1$. The polynomial $\cos(4\pi x)+2\sin(2\pi x)$ is
-at least $1$ on $[0,1/2]$ and at least $-3$ elsewhere.
-Integrating gives $a\le7\sqrt{a^2-2+4\delta+o(1)}$,
+above $1$. Write $\theta=2\pi x$, $z=\sin\theta$. The identity
+\begin{align*}
+ f(x)&=1+\tfrac{18}7 z(z-\tfrac56)^2(z+\tfrac43)\\
+     &=\tfrac{73}{42}\sin\theta+\tfrac{19}{28}\cos(2\theta)
+          +\tfrac3{14}\sin(3\theta)+\tfrac9{28}\cos(4\theta)
+\end{align*}
+gives $f\ge1$ on $[0,1/2]$ and $f\ge1-64/21$ elsewhere.
+Indeed on the negative half of the sine range the maximum of
+$1-f$ occurs at $-z=(7+\sqrt{209})/24\in(0.893,0.895)$,
+where it is at most
+$\tfrac{18}7(0.895)(0.895+\tfrac56)^2(\tfrac43-0.893)<64/21$.
+The four Fourier coefficients displayed sum to $62/21$.
+Integrating gives $a\le6\sqrt{a^2-2+4\delta+o(1)}$,
 as claimed.
 \end{proof}
 
 \begin{corollary}\label{cor:price}
 One has
 \[
- \liminf_t P_t(1-10^{-9})\ge1.42,\qquad
- A(F)\ge\frac7{\sqrt{24}}.
+ \liminf_t P_t(1-6.5\cdot10^{-6})\ge1.423,\qquad
+ A(F)\ge6\sqrt{2/35}.
 \]
 \end{corollary}
 \begin{proof}
 The two end prefixes are disjoint by the width bound.
-For the first assertion discard any end with $e<0.002t$.
-On the remaining ends $E\le10^{-9}t\le 5\cdot10^{-7}e$.
-Their controlled sums use disjoint sets of letters. Summing
-the bounds of the two lemmas and using $\sqrt a+\sqrt b\ge
-\sqrt{a+b}$ gives a lower limit at least
-$\sqrt{49(2-0.012)(1-0.002-10^{-9})/48}>1.42$.
+Put $\eta=6.5\cdot10^{-6}$. The controlled label counts
+at the two ends sum to at least $(1-\eta)t$ and use disjoint
+sets of letters. If both counts exceed $10^{-4}t$, counting
+unordered pairs alone gives a limiting lower bound of
+$\sqrt{2\cdot10^{-4}}+\sqrt{2(1-\eta-10^{-4})}>1.423$
+by concavity. Otherwise the larger end has
+$e\ge(1-\eta-10^{-4})t$ and $E\le7\cdot10^{-6}e$.
+The two lemmas there give the lower bound
+$\sqrt{36(2-0.0284)(1-\eta-10^{-4})/35}>1.423$.
 For the second assertion take a diagonal sequence of
 minimizers with $\eps\downarrow0$ in
 \eqref{eq:inverselimit}. Pass to limiting proportions of the
@@ -773,7 +1002,7 @@ $\delta$ decrease to zero in Lemma~\ref{lem:fourier}.
 \subsection{A common bound for the curve and the equation count}
 For $D\in[0,1]$ put $g_D(y)=(\sqrt D-y/\sqrt2)_+^2$ and set
 \[
- y_0=5\cdot10^{-10},\quad D_0=1-1.42y_0,\qquad
+ y_0=4.5\cdot10^{-6},\quad D_0=1-1.423y_0,\qquad
  B(y)=
  \begin{cases}
   g_1(y),&0\le y<y_0,\\
@@ -790,7 +1019,7 @@ At every $x>0$, every limiting profile satisfies
 In particular
 \[
  \limsup_{t\to\infty}\sup_{L\ge3t+2} b_{t,L}
-       \le\frac{\sqrt2}3-10^{-12}.
+       \le\frac{\sqrt2}3-2\cdot10^{-8}.
 \]
 \end{theorem}
 \begin{proof}
@@ -807,10 +1036,10 @@ too small. This is also the mass estimate of
 \cite[Corollary 5.3]{ten}.
 
 At $l_0=\lfloor y_0\sqrt t\rfloor$ we have
-$R_{l_0}/t\le D_0+o(1)$. If it is still at least $1-10^{-9}$,
+$R_{l_0}/t\le D_0+o(1)$. If it is still at least $1-6.5\cdot10^{-6}$,
 then \eqref{eq:flagletters} and Corollary~\ref{cor:price}
 force every increment through $l_0$ to be at least
-$(1.42-o(1))\sqrt t$. If it is smaller the bound already holds.
+$(1.423-o(1))\sqrt t$. If it is smaller the bound already holds.
 Apply the tail estimate first at zero and then at $l_0$.
 This bounds $R_l/t$ by the two pieces of $B(l/\sqrt t)$
 up to $o(1)$, taking the cut at $l_0$.
@@ -827,10 +1056,277 @@ zero yields
  b\le\int_0^\infty B(y)\,dy
  =\frac{\sqrt2}3\big(1-g_1(y_0)^{3/2}+D_0^{3/2}\big).
 \]
-Here $g_1(y_0)-D_0>(1.42-1.415)y_0$ and the derivative of
-$z^{3/2}$ exceeds one on this small interval, giving the
+Here $g_1(y_0)-D_0>(1.423-1.415)y_0$ and the derivative of
+$z^{3/2}$ exceeds $1.4$ on this small interval, giving the
 stated gap. Apply compactness to any sequence approaching the
 upper limit.
+\end{proof}
+
+
+\section{Consequences at the two boundaries}\label{sec:ends}
+
+\subsection{The first strict improvement}
+For $t\ge4$ put
+\[
+ J_t(L)=\min\{0\le j<h:M_{h-j}>0\},\qquad
+ r_t=\min\{r:\binom{r+1}2\ge t\}.
+\]
+When discussing large lengths at a fixed $t$, we allow a
+threshold depending on $t$, uniform over fields.
+
+\begin{theorem}\label{thm:crossings}
+For all sufficiently large lengths at fixed $t\ge4$,
+\begin{equation}\label{eq:first}
+ t+r_t+1\le J_t(L)\le t+d_t^*+1 .
+\end{equation}
+Along any sequence of omission counts with limiting profile
+$F$, taking lengths beyond the fixed-count thresholds, one has
+\begin{equation}\label{eq:join}
+ 6\sqrt{2/35}\le A(F)
+ \le \liminf_t\frac{J_t(L)-t-1}{\sqrt t}
+ \le \limsup_t\frac{J_t(L)-t-1}{\sqrt t}
+ \le \limsup_t\frac{d_t^*}{\sqrt t}\le\sqrt{7/2}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+For each end use the notation of Section~\ref{sec:tail}.
+In $R$ put
+\[
+ D=\ell_0 U+vU,\qquad
+ \rho=\dim D-\dim U,\qquad z=v/\ell_0
+\]
+for general $\ell_0,v$ in $U$, and use $\rho=0$ at an empty
+end. Write $r=\rho_1+\rho_2$. By \cite[Lemmas 5.1, 6.2 and
+6.3]{ten}, $r\ge r_t$ and no list improves at $j\le t+r$.
+This and Theorem~\ref{thm:fixed} give \eqref{eq:first}.
+
+We show that $r$ also controls almost all labels when
+$r=O(\sqrt t)$. Let $K=\{b\in U:zb\in U\}$.
+Differentiating $vb=\ell_0(zb)$ in arbitrary directions of
+$v$ gives $KU\subset D$ as in \cite[Lemma 6.3]{ten}.
+Use smallest exponents for leading terms. The pivot positions
+of $D$ include every retained position since $\ell_0$ is a
+unit. Only $\rho$ additional positions can occur.
+If a hole has a representation using a pivot position of
+$K$, multiplication by the other monomial puts this hole
+among the pivots of $D$. Since $K$ has codimension $\rho$
+in $U$ and contains $\ell_0$, all but at most $\rho$ holes
+are controlled by the $\rho$ nonpivot positive positions.
+
+To use $P_t$, copy the two prefixes only through their last
+controlled widths. These widths are at most $2e_\nu+\rho_\nu+1$
+in the respective orientations for $e_\nu$ holes, by counting
+representations. Restore any lost holes by alternating a
+retained position and a hole beyond the left prefix. Fill
+the middle at length $10t$. The prefix and opposite-offset
+checks used earlier give full pair sums. The number of
+controlled labels has not decreased. Therefore
+\[
+ P_t(1-r/t)\le r/\sqrt t .
+\]
+For a winner at $J_t(L)$ we have
+$r\le J_t(L)-t-1\le d_t^*=O(\sqrt t)$. Apply
+Theorem~\ref{thm:inverse} for each fixed tolerance, then
+send the tolerance to zero. This gives the second inequality
+of \eqref{eq:join}. The first is Corollary~\ref{cor:price}.
+We supply the last estimate next.
+\end{proof}
+
+\subsection{A seven-block basis and total Betti number}
+Here is a self-contained two-stamp construction for the upper
+bound. Put $m=r^2$ and use the following seven blocks, with
+integer $r\ge2$.
+\[
+\begin{array}{c|c}
+\text{letters in a block}&\text{translations}\\ \midrule
+ {[0,r]}&0,\ 3m\\
+ r[0,r-1]&0,\ m,\ 2m\\
+ (r+1)[0,r-1]&6m,\ 10m
+\end{array}
+\]
+The middle row means multiples of $r$ and the last multiples
+of $r+1$. Adding the first two rows covers $[0,6m]$.
+For each $v=6m,10m$, the first and last rows cover
+$[v,v+m-1]$ and $[v+3m,v+4m-1]$. For $m\le n<3m$
+write $n=ru+(r+1)b$ with $b\in[0,r-1]$ its residue modulo
+$r$. Then $0\le u<3r$, so the other two rows cover the
+intervening interval. Thus $7r+2$ or fewer letters cover
+$[0,14m-1]$. Taking $r=\lceil\sqrt{t/14}\rceil+1$ and
+truncating or padding to $7r+2$ letters within $[0,t+7r+1]$
+gives $d_t\le\sqrt{7t/2}+O(1)$.
+
+Let $L_*(t)$ be the first $L\ge3t+2$ where the sum of
+Betti numbers can strictly exceed that of the block.
+For a standard normal variable $Z$, let $a$ be the solution of
+$\mathbb E(a+Z/\sqrt2)_+=\sqrt2$. Then
+\begin{equation}\label{eq:weighted}
+ 2a\le\liminf_t\frac{L_*(t)-3t}{\sqrt t}
+ \le\limsup_t\frac{L_*(t)-3t}{\sqrt t}
+ \le 4\sqrt{7/2}.
+\end{equation}
+The first estimate is \cite[Theorem 5.2]{ten}.
+For the last use a prefix realizing $d_t$, followed by all
+remaining letters. The one-end estimate
+\cite[Section 4.2]{nine} gives
+\[
+ \Delta_i\ge\min(t,j-t)\binom hi-d_t\binom{h+1}{i+1}
+        \quad(1\le i\le h).
+\]
+For $J\sim\operatorname{Bin}(h,1/2)$, summation and division
+by $2^h$ give at least
+$\mathbb E\min(t,J-t)-2d_t-t2^{-h}$.
+At $h=2t+(4\sqrt{7/2}+\eps)\sqrt t+O(1)$ the expectation
+is $h/2-t-o(1)$ by a binomial tail bound. Its excess over
+$2d_t$ is positive for large $t$. Summing Betti gains rather
+than rank gains multiplies by two.
+
+
+
+\section{Exact finite thresholds and characteristic}\label{sec:finite}
+
+\subsection{Testing the first strict gain}
+For a single end let $\rho_e^{\min}$ be the minimum of $\rho$
+over prefixes with $e$ holes in the chosen characteristic.
+It is enough for the exact formula $J_t(L)=t+d_t^*+1$
+at all large lengths that
+\[
+ \rho_a^{\min}+\rho_b^{\min}\ge d_t^*\qquad (a+b=t).
+\]
+Indeed use the one-point argument in Theorem~\ref{thm:crossings}
+and then Theorem~\ref{thm:fixed}. There is an obstruction to
+simply replacing $\rho$ by the active count in this argument.
+
+Take the ten holes
+\[
+ 2,5,6,7,8,10,14,15,17,18.
+\]
+The retained letters are $0,1,3,4,9,11,12,13,16$.
+Every positive letter is active. Yet $\rho=7$ in all
+characteristics. In fact $\rho$ is the rank of
+\begin{equation}\label{eq:toeplitz}
+ (z_{a-b})_{a\text{ a hole},\ b\in A\setminus\{0\}},\qquad
+ z_j=[y^j](v/\ell_0)
+\end{equation}
+with negative indices zero, by dividing by $\ell_0$ and
+using $\ell_0 z=v$ to drop column zero.
+In the last four columns only the final four rows appear, giving
+\[
+ \begin{pmatrix}
+ z_3&z_2&z_1&0\\
+ z_4&z_3&z_2&0\\
+ z_6&z_5&z_4&z_1\\
+ z_7&z_6&z_5&z_2
+ \end{pmatrix}.
+\]
+If $\ell_0=1+u y+w y^3+c y^4+\cdots$, row four plus
+$u,w,c$ times rows three, two, one respectively is zero,
+by the missing coefficients $7,6,5,2$ of $v$.
+Taking $\ell_0=1$, $v=y+y^3+y^4$ gives a unit minor on
+rows $2,5,6,10,14,15,17$ with column $16$ omitted.
+Even the minimum over prefixes of their activity plus the
+number of subsequent holes is eight, by direct counting.
+This example separates the two measurements. It does not
+violate $\rho\ge d_{10}=5$.
+
+\begin{theorem}\label{thm:cert}
+For $4\le t\le43$ in all characteristics,
+\[
+ J_t(L)=t+d_t+1
+ \quad\text{if}\quad
+ L+1-t>t(t+1),\qquad h+1>(d_t+1)(t+d_t+1).
+\]
+\end{theorem}
+\begin{proof}
+The required upper bound under these length hypotheses is
+\cite[Theorem 6.1]{ten}. We give the extension of the
+characteristic-free lower certificate. Enumerating two-stamp
+bases gives
+\[
+ \begin{array}{c|rrrrrrrrrrr}
+ d&1&2&3&4&5&6&7&8&9&10&11\\ \midrule
+ \max\{e:d_e\le d\}&1&2&5&8&11&14&19&24&31&36&43 .
+ \end{array}
+\]
+One starts at $0,1$ and the next letter cannot exceed the
+first uncovered number for a maximal range. Indeed a larger
+letter would leave the gap forever, whereas the gap itself
+extends coverage. Subtract $d$ from the range endpoint.
+Truncating and padding gives all smaller budgets in the row.
+The table implies $d_a+d_b\ge d_{a+b}$ through $43$.
+
+It remains to verify $\rho\ge d_e$ at jumps of the table
+since the earlier submatrix of \eqref{eq:toeplitz} persists.
+The first hole gives rank one. At a first failure with $e$
+holes and goal $d=d_e$ the final hole would add no rank,
+since the preceding goal is $d-1$. By
+\cite[Lemma 6.3]{ten}, a dependent last hole $m$ has
+at most $\rho-1$ ordered representations and $m\le 2e+\rho-2$.
+Thus we need only go to $2e+d-3$.
+
+The jumps through $20$ were certified in
+\cite[Section 6.3]{ten}. The source \texttt{endpoints.cpp}
+tests $25,32,37$, growing prefixes within this bound. A new hole must already be covered. Here are
+the rank tests with current lower bound $b$.
+\begin{enumerate}
+\item A hole following a retained position supplies a new
+pivot $z_1$. A hole with at least $b$ ordered representations
+also raises the bound to $b+1$, by the dependent-hole test.
+Once $b=d-1$, all remaining holes must be consecutive and
+already covered.
+\item If the next position is $p$ and there are $e'$ earlier
+holes, the $k$th future hole has at least $p-2e'-k$
+ordered representations. This counts all pairs through its
+own position and deletes at most two per hole. Thus if at
+least $d-b$ holes remain and $p\ge2e'+2d-b-1$, the bound
+increases at every one of the next $d-b$ holes.
+\item A retained shift $a>0$ gives rank at least
+$|(a+A)\cap H|$ on the current prefix, by $v=y^a$ and
+$\ell_0=1$. Integer specializations also certify a target
+if their target minors have greatest common divisor one.
+At least one minor then survives in every characteristic.
+\end{enumerate}
+The search uses fraction-free elimination with size and
+exact-division checks. Seeded choices only propose minors.
+Unsuccessful searches cannot certify a branch. The transcript
+\texttt{endpoints.txt} gives the jump counts. For $e=37$,
+$25\,523\,276$ branches close by prefix minors and the one
+remaining terminal case closes by a shift.
+The rank inequality now follows by induction. The first
+length condition guarantees the retained run needed in
+\cite[Lemma 6.2]{ten}, so summing the two end bounds proves
+the result.
+\end{proof}
+
+\subsection{Which maxima can still be exceptional?}
+\begin{corollary}\label{cor:primes}
+For each fixed $t\ge4$, at sufficiently large length the
+individual rank maxima have finite end-pattern formulas
+outside the strip
+\[
+ t+r_t<j\le t+d_t^* .
+\]
+For Betti maxima use the same strip with $j$ replaced by
+$j+1$. The number of unaccounted positions on either scale
+is at most $(\sqrt{7/2}-\sqrt2+o(1))\sqrt t$ as $t$ grows.
+For $4\le t\le43$ there are no unaccounted positions.
+Outside the indicated exceptions, the maximum values agree
+with characteristic zero except at finitely many primes
+depending only on $t$, uniformly in length and index.
+\end{corollary}
+\begin{proof}
+For $j\ge J_0(t)$ use \cite[Theorem 7.1]{ten}. There remain
+only finitely many fixed distances. The block works through
+$j=t+r_t$, extended through $t+d_t^*$ in the certified
+range. Use Theorem~\ref{thm:fixed} for the positive limiting
+rank gains. For the positive limiting Betti gains the term
+at distance $j+1$ forces $d=t+d_t^*$, and $j\ge d$,
+so \eqref{eq:activejets} applies at both indices.
+The endpoint $\beta_{h+1}$ uses just $c_h$. Finally any
+bounded set of remaining lengths involves only finitely
+many lists and integer matrices, so only finitely many
+additional primes. This argument concerns individual
+maximum values. It does not classify the polynomials that
+are maximal in the simultaneous order.
 \end{proof}
 
 
