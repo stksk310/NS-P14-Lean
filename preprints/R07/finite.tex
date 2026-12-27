@@ -10,8 +10,7 @@ For the original step $b$ write $d=bg$.
 
 \begin{theorem}\label{thm:finite}
 Fix the list $I$ and a field. All attainable pairs of local and cone
-Betti polynomials, including the target parameter for the original
-progression, are obtained with
+Betti polynomials of the source are obtained with
 \begin{equation}\label{eq:cutoff}
  \begin{gathered}
  e\le m<M_I+L,\qquad M_I=\max\{e,(\tau+1)u\},\qquad
@@ -21,6 +20,8 @@ progression, are obtained with
  \end{gathered}
 \end{equation}
 Retain only minimal lists. For literal intervals use just $b=1$.
+To record also the comparison target of the original progression,
+replace the upper bound on $m$ by $m<\max(M_I,L+1)+L$.
 For $m\ge M_I$ both rings have the same polynomial and the following
 formula, periodic in $m$ with period $u$ on the admissible inputs.
 \begin{equation}\label{stablecore}
@@ -96,8 +97,11 @@ $D_m$ on the offsets
 Use the same multiplication rule, discarding products outside the
 list. There is exactly one basis element per residue modulo $u$.
 This proves \eqref{stablecore}. Translation by $u$ preserves the
-multiplication table. Translation by $L$ preserves also coprimality
-with $g$ and the original target, so the range for $m$ follows.
+multiplication table. Translation by $L$ also preserves coprimality
+with $g$. In this range the step can always be taken to be one.
+For the target, once $m\ge L+1$ we have $v=L$, and translation
+by $L$ preserves its residue parameter $D$. Before this point $v$
+can still change when $g>1$. This explains the two upper bounds.
 For earlier periodicity results see \cite{r16,r9}.
 \end{proof}
 
