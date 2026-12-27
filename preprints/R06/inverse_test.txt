@@ -1,4 +1,7 @@
 Residue words, L=4..40, all entries and pair distances: 814
 Exact triangle data, nearest point at +/-1%, threshold at +/-9% (synthetic): 252
 Actual full arithmetic Betti polynomials at L=120: 120
+Pairs of integer arguments up to 12, exact and just below threshold: 3366
+Greatest proper polynomial, L=20,100,1000,10000 and two argument pairs passed.
+Finite threshold certificate at L=10000, t<=4, relative error <=1% passed.
 Endpoint families L=4..8, m=2..2L+2, steps 1,2, Q and F2: {'pairs': 6970, 'different': 506, 'runner': 72, 'stability': 7376}

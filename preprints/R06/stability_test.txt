@@ -1,0 +1,2 @@
+Isolation and next distinct cost from both one-deletion lists, v=7..100 passed.
+Restricted rank inequalities, all subsets Q L=4..7 and F2 L=4..8: 15296

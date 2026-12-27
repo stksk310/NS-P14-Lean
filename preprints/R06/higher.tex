@@ -3,7 +3,10 @@ The segment comparison does not extend to arbitrary lattice
 polytopes. Even a single deleted point on a rational normal
 scroll may increase a Betti number in the common range.
 The relevant dimension in the following result is the codimension
-of the support of the quotient module.
+of the support of the quotient module. For the geometry of
+projections in the case of almost minimal degree see
+Brodmann and Schenzel \cite{bs}. We use only graded modules
+and give direct arguments over arbitrary fields.
 
 \subsection{A comparison and an obstruction}
 Let $B$ be a standard graded Cohen--Macaulay algebra of dimension
@@ -66,28 +69,37 @@ If $r\ge t+2$, $p+r\ge V+1$, so these formulas already give
 $c_{V-2}(A)\ge tV$ and $\beta_{V-1}(A)\ge t(V+1)$.
 Both target entries equal $V-1$.
 
-For upper bounds we use successive sections of \eqref{defseq}.
-Write $D_j$ for the image of $\bar A$ in $B_j$, the quotient
-of $\bar B$ by the first $j$ parameters. For $j<r$,
-$B_j/D_j=k(-1)^t$ since every parameter kills the original
-quotient. The next parameter $l$ is regular on $D_j$ and $B_j$.
-The kernel and cokernel sequence now gives
-\[
- 0\longrightarrow k(-2)^t\longrightarrow D_j/lD_j
- \longrightarrow D_{j+1}\longrightarrow0.
-\]
-Stop at $Q=D_{r-1}/lD_{r-1}$ for the last parameter $l$.
-This Artinian algebra has Hilbert function $(1,p,t)$ by subtracting
-the quotient series and multiplying by $1-x$. In each earlier
-step the middle term has Betti polynomial bounded in the rank
-order by the sum of the other two, by consecutive cancellations.
-We obtain, for $i\ge1$,
-\begin{equation}\label{sectionsum}
- c_i(A)\le c_i(Q)+t\sum_{j=0}^{r-2}\binom{p+j}i,\qquad
- c_i(Q)\le\theta_i(p+1)+\frac{ti}{i+2}\binom{p-1}i .
+Now denote the parameters by $Y$ and
+call the remaining $p$ variables $U$. Over $k[Y]$ the module
+$\bar B$ is free on the unit and $p+t$ degree-one lifts. This
+follows by regularity and the Hilbert series. Choose the first
+$p$ lifts in $\bar A$ and the last $t$ mapping to a basis of
+the quotient. Thus as a $k[Y]$-module $\bar A$ is the direct
+sum of the first $p+1$ free summands and $t$ copies of the ideal
+$(Y)$ shifted by one. Consequently $Q'=\bar A/(Y)\bar A$
+has Hilbert function $(1,p,tr)$, forcing $tr\le\binom{p+1}2$.
+For $l>0$ the homology $H_l(Y;\bar A)$ has dimension
+$t\binom r{l+1}$ and internal degree $l+2$, by the sequence of
+the parameter ideal. In particular $U$ kills it. The iterated
+Koszul calculation gives
+\begin{equation}\label{interQ}
+ c_i(A)\le c_i(Q')+t\sum_{l=1}^{r-1}\binom r{l+1}\binom{p-1}{i-l}.
 \end{equation}
-The second inequality is Lemma~\ref{lem:harmonic} with $b=\ell=0$,
-retaining the exact contribution of degree one.
+
+By Lemma~\ref{lem:harmonic} at $b=\ell=0$, retaining the exact
+contribution of degree one,
+\[
+ c_i(Q')\le\theta_i(p+1)+\frac{tri}{i+2}\binom{p-1}i.
+\]
+In particular for $r\le2$ the excess of $c_1(A)$ over
+$\theta_1(p+1)$ is at most $t(2p+1)/3<tp+\binom{t+1}2$.
+For general $r$, Vandermonde and telescoping give
+\[
+ \sum_{l=1}^{r-1}\binom r{l+1}\binom{p-1}{i-l}
+ =\sum_{j=0}^{r-2}\binom{p+j}i-(r-1)\binom{p-1}i .
+\]
+Thus $c_i(A)-\theta_i(p+1)$ is at most
+$t\sum_{j=0}^{r-2}\binom{p+j}i+\frac{ti}{i+2}\binom{p-1}i$.
 
 Suppose $r\le t+1$ and $r\le i\le V-2$. Put
 \[
@@ -100,22 +112,9 @@ By monotonicity of the binomials and averaging,
  \le (r-1)\sum_{j=0}^{t-1}\binom{p+j}i
  \le \frac{r-1}i H .
 \]
-The last term of \eqref{sectionsum} is at most $H/(i+2)$,
-using $H\ge t(p+1)\binom{p-1}{i-1}$ when $i\le p$.
+The remaining term $\frac{ti}{i+2}\binom{p-1}i$ is at most
+$H/(i+2)$, using $H\ge t(p+1)\binom{p-1}{i-1}$ when $i\le p$.
 The sum of the two fractions is less than one.
-
-It remains to handle $i=1$ for $r=2$. In $p$ variables $Q$ has
-$\binom{p+1}2-t$ independent quadratic relations. Modulo these
-relations the cubic component has dimension at most $\binom{t+1}2$.
-Indeed for any term order all quadratic divisors of a standard
-cubic are among the $t$ standard quadratics. The ordered indices
-$a\le b\le c$ of the cubic are recovered from the unordered pair
-$(ab,bc)$ of quadratic monomials with repetition, by sorting
-them lexicographically. No relations of degree above three are
-needed. Hence
-\[
- c_1(A)\le\theta_1(p+1)-t+\binom{t+1}2+tp=\theta_1(V)-t.
-\]
 For $r\le t+1$ all ranks beyond $V-2$ vanish by \eqref{taillaw}.
 \end{proof}
 
@@ -144,7 +143,7 @@ bound still holds for domains. Define a list of integers by
  l_j=\min\left\{l\ge0:\binom{l+1}2\ge m_{j-1}\right\},\qquad
  m_j=m_{j-1}-l_j\quad (j\ge1).
 \end{equation}
-The class is nonempty exactly when $tr\le\binom{p+1}2$, in
+We will prove that the class is nonempty exactly when $tr\le\binom{p+1}2$, in
 which case $m_p=0$. Set $D_0=tp+\binom{t+1}2$.
 
 \begin{theorem}\label{maximal}
@@ -167,23 +166,8 @@ every pair if the second test is strict.
 \end{theorem}
 
 \begin{proof}
-Use \eqref{defseq}. Take the $r$ parameters $Y$ there first and
-call the remaining $p$ variables $U$. Over $k[Y]$ the module
-$\bar B$ is free on the unit and $p+t$ degree-one lifts. This
-follows by regularity and the Hilbert series. Choose the first
-$p$ lifts in $\bar A$ and the last $t$ mapping to a basis of
-the quotient. Thus as a $k[Y]$-module $\bar A$ is the direct
-sum of the first $p+1$ free summands and $t$ copies of the ideal
-$(Y)$ shifted by one. Consequently $Q'=\bar A/(Y)\bar A$
-has Hilbert function $(1,p,tr)$, proving necessity for feasibility.
-For $l>0$ the homology $H_l(Y;\bar A)$ has dimension
-$t\binom r{l+1}$ and internal degree $l+2$, by the sequence of
-the parameter ideal. In particular $U$ kills it. The iterated
-Koszul calculation bounds $c_i(A)$ by $c_i(Q')$ plus the last
-sum in \eqref{maxrank}.
-
-For $Q'$ write $d_i$ for the rank into coefficient degree two at
-wedge size $i$. As in \eqref{curveK},
+To sharpen \eqref{interQ}, write $d_i$ for the rank into coefficient degree two of
+$Q'$ at wedge size $i$. As in \eqref{curveK},
 \[
  c_i(Q')=\theta_i(p+1)+m_0\binom{p-1}i-d_i .
 \]
@@ -257,8 +241,7 @@ use Theorem~\ref{defect}.
 The second test has content already at $(p,t,r)=(3,2,3)$.
 Here $m_0,m_1,m_2=6,3,1$ and the left side is $10>9$.
 The extremal algebra has $16$ defining relations against $15$
-for $B$. Its positive ranks from the third onwards satisfy the
-strict comparison. This example has nilpotents. Failure of a
+for $B$. Its ranks $c_3,c_4$ satisfy the strict comparison. This example has nilpotents. Failure of a
 universal test does not decide the comparison for an individual
 semigroup ring, except when \eqref{taillaw} itself obstructs it.
 
@@ -337,7 +320,9 @@ the reversal in Theorem~\ref{defect} follows for every choice of
 the other lengths.
 
 \subsection{Sharp comparisons in every dimension}
-We finish with a family in which the three questions of comparison,
+Gluing semigroups gives a product formula for Betti polynomials
+by a mapping cone \cite{gs}. We include the short argument for
+a family in which the three questions of comparison,
 extremizers and recovery have simultaneous answers. Fix $v\ge4$.
 Take $a$ segments $A_j$ as in Theorem~\ref{curve}. In the direct sum
 of their exponent lattices use the same vector $\gamma=(v+1,v)$
@@ -379,7 +364,7 @@ the common monomial. The kernel on the tensor product is generated
 by that one difference. Indeed equality of images means that the
 two pairs of exponents differ by an integer multiple of
 $(\gamma_{\rm old},-\gamma_{\rm new})$. After interchanging them
-if necessary, factor out the smaller monomial in each component.
+if necessary, factor out the common factor formed by the smaller exponent in each component.
 The remaining binomial is $U^n-W^n$, where $U,W$ are the
 two designated monomials and $n$ is the positive multiple. Binomials of equal image span the kernel by grouping
 monomials. The tensor product is the domain of the direct sum
