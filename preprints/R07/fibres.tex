@@ -40,9 +40,8 @@ the linear forms $(\alpha x+\beta y)f$ on the chosen basis are
 independent, also after extending the field. The incidence variety of
 points annihilated by all these forms has dimension
 $\dim W-f_0+1$. It maps onto the rank-at-most-one locus and is
-one-to-one at rank one. Such points exist since the two multiples
-of even one nonzero $f$ are independent. Equivalently the rank-zero
-locus has strictly smaller inverse image, since $xF'$ and $yF'$
+one-to-one at rank one. The rank-zero locus has strictly smaller
+inverse image, since $xF'$ and $yF'$
 cannot coincide for the chosen nonzero finite-dimensional space $F'$.
 For the latter assertion take the least order of divisibility by $x$
 in $F'$.
@@ -87,15 +86,7 @@ surface. For $(3,2,3)$ the first inequality of \eqref{forcedbounds}
 would give $0\ge1$, excluding the exception.
 
 For $(5,3,4)$ it gives $3\ge3$, so the linear strand is that of
-the three minors. For every pair in Section~\ref{sec:higher},
-\eqref{defseq} shows that only strands of internal degrees $i+1,i+2$
-can occur for $i\ge1$. Indeed $\bar B$ over the smaller presentation
-has regularity at most one by parameter reduction. The Hilbert numerator
-over the minimal presentation of $A$ is
-\begin{equation}\label{numA}
- (1+(V-1)x)(1-x)^p-tx(1-x)^{p+r}.
-\end{equation}
-The alternating sum in each internal degree now gives
+the three minors. Substituting it into \eqref{strands} gives
 \eqref{fortythree}. Existence follows from the next construction.
 \end{proof}
 
@@ -109,7 +100,7 @@ its monomials as one generator.
  \{11,9\},\ \{4\},\ \{3\},\ \{6\},\ \{10,8,7\},\
  \{0\},\ \{5,9,7\},\ \{1,8\},\ \{2,7\}.
 \]
-The first indices certify independence. These linear forms span
+The first index in each set appears only there, proving independence. These linear forms span
 a space $W$ with $W^2=B_2$. Here is a small field-independent
 certificate. For two separate triples, form all $81$ ordered
 products. A term with indices $i,j$ has label
@@ -165,7 +156,8 @@ prescribed margins. Thus $A$ has
 $\binom{4a+1}2-9\binom{a+1}2$ quadratic equations and
 $(16-13)\binom{a+2}3$ additional cubic equations. There are
 no generators in higher degrees by \eqref{defseq}. Subtraction
-gives the displayed difference for all $a$.
+gives the displayed difference for all $a$. Thus even for monomial
+projections the ratio $\beta_1(A)/\beta_1(B)$ is unbounded.
 
 For $a\le5$ it suffices by Theorem~\ref{defect} to check ranks
 $i\le a$. The margins $\theta_i(4a)-M_i$ from \eqref{maxrank}
@@ -181,12 +173,7 @@ a\backslash i&1&2&3&4&5\\\hline
 \end{array}
 \]
 The first entry is settled by the count of equations. To handle
-the remaining three entries put $N(x)$ equal to \eqref{numA}.
-Since there are only two strands, alternating through degree $i+2$
-gives
-\[
- c_i(A)=\beta_{i+1,i+2}(A)+(-1)^i[x^{i+2}]\frac{N(x)}{1-x}.
-\]
+the remaining three entries use \eqref{strands}.
 The linear strand agrees with that of the Segre product. It is
 bounded by that of the monomial quotient killing incomparable pairs.
 Indeed a weight equal to the negative square of the sum of the three

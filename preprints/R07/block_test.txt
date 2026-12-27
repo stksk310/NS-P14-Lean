@@ -1,0 +1,1 @@
+Block formula and reflection from numerical matrices, Q to h=8, F2 and F3 to h=9, t=1..4, pairs 112

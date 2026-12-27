@@ -51,8 +51,7 @@ zero on Tor since $F=C/(x)$ has regularity at most two.
 Indeed the full projective ring modulo $C$ is $k(-1)^t$ by the
 pair-sum condition, and the full ring has regularity one also on
 the retained variables by endpoint reduction. For the last identity
-apply the two-strand formula used in Theorem~\ref{sixrows} to the
-numerator $(1+(L-1)x)(1-x)^h-tx(1-x)^{h+2}$ of $C$. Subtract
+apply \eqref{strands} with $p=h$, $r=2$ to the numerator $(1+(L-1)x)(1-x)^h-tx(1-x)^{h+2}$ of $C$. Subtract
 $\theta_i(h+1)$ and add $t\binom{h-1}{i-1}$, giving
 \eqref{linearcomparison} by Pascal's identity.
 \end{proof}
@@ -61,6 +60,69 @@ in the stable range $m\ge M_I$ for any list containing $1,L-1$.
 In fact $H=\N$ and $\lambda(B)$ is eventually $\lceil B/L\rceil$
 by using copies of $L-1$ to lower the offset from a multiple of $L$.
 By \eqref{layershift} this is already true at $B\ge tL$.
+
+\subsection{An exact polynomial for a block of any size}
+The comparison with a projective ring gives a closed expression
+when a block of $t$ omissions starts at $t+1$. In this family the
+correction to the square-zero polynomial occupies exactly the last
+$2t$ positive rank positions.
+
+\begin{theorem}\label{block}
+Let $t\ge1$, $L\ge3t+1$, $h=L-t-1$, and take
+$I=[0,t]\cup[2t+1,L]$ in integer indices. The greatest polynomial
+for this list, for either numerical ring over any field, is
+\begin{equation}\label{blockvalue}
+ \widehat B_I=T_{h+2}+(1+z)
+      \sum_{j=0}^{2t-1}(2t-j)\binom hj z^{h-j}.
+\end{equation}
+The same holds for the reflected list.
+\end{theorem}
+\begin{proof}
+Put $b=L-2t-1\ge t$, so $h=t+b$. The three intervals of pair
+sums cover $[0,2L]$. We calculate the linear strand in
+\eqref{linearcomparison}. Keep the two blocks separate at first,
+forming the scroll ring $D$ with row lengths $t,b$ as in
+Corollary~\ref{scroll}. The map $D\to C_I$ shifts the second row
+by $2t+1$ and forgets row labels. Write $J$ for its kernel and
+$W=D_1$. Since $J$ starts in degree at least two and $D$ has
+regularity one, the Tor sequence gives
+\[
+ \beta_{i+1,i+2}(C_I)=(i+1)\binom h{i+2}
+        +\dim\ker\left(\ex^i W\otimes J_2\longrightarrow
+                               \ex^{i-1} W\otimes J_3\right).
+\]
+
+Write $H_d=k[x,y]_d$ with $H_d=0$ for $d<0$.
+In degree two the offsets for the three row counts are
+\[
+ [0,2t],\quad[2t+1,3t+1+b],\quad[4t+2,4t+2+2b].
+\]
+Thus $J_2$ is $H_{b-t-1}$, identifying the difference of the two
+monomials at offset $4t+2+j$ with the monomial of $y$-exponent $j$.
+Multiplying by the first or second row adds its within-row offset
+to $j$. The resulting differences in degree three are independent
+for distinct offsets within each type and between the two types.
+Indeed in a fixed offset they join consecutive second-row counts
+$1,2$ and $2,3$. Consequently the differential above uses ordinary
+binary multiplication by $H_t$ and $H_b$ in separate summands.
+
+On $\PP^1$ the evaluation map
+$W\otimes\OO\to\OO(t)\oplus\OO(b)$ has kernel
+$K=\OO(-1)^h$, by the adjacent relations $y e_j-xe_{j+1}$
+in each row, independent at every point. The kernel of the
+induced exterior differential is $\ex^i K$, as is seen by
+splitting locally and contracting with the two coordinate forms.
+Twisting by $b-t-1$ and taking sections therefore gives the
+kernel dimension $(b-t-i)_+\binom hi$. Substitution into
+\eqref{linearcomparison} yields
+\[
+ [z^i]\frac{\widehat B_I-T_{h+2}}{1+z}
+ =\left(2t-h+i+(h-2t-i)_+\right)\binom hi .
+\]
+Reversing the
+indices preserves the projective algebra and the pair-sum
+condition, proving both assertions.
+\end{proof}
 
 \subsection{Three omissions force incomparable optima}
 \begin{theorem}\label{three}
@@ -88,7 +150,7 @@ Thus these shortest words have length at most two, as only one
 residue is unrepresented by the list. Raising any offset by $jm$
 requires at least one letter, so returning to the least offset and
 padding by $jb$ always works. The first variable is again regular.
-The case $m=L$ is impossible.
+The case $m=L$ is impossible by minimality.
 
 For $m>L$ the gcd of the indices is one by cardinality. To have
 $c_{e-1}=\beta_e>0$ the socle must be nonzero. By \eqref{eq:resources}
@@ -109,8 +171,9 @@ replaced at $B-m$ in length $n+b$ except possibly for
  B=m+4,\qquad n=2,\qquad b=1.
 \]
 This exception occurs exactly for $k\le L-4$. Its class is killed
-by all variables and is the full socle, since multiplication by
-$x$ is injective on all lower offsets $B<m$. Without it the
+by all variables, since every product at a higher length and
+offset at least $m$ vanishes. This is the full socle, since
+multiplication by $x$ is injective on all lower offsets $B<m$. Without it the
 socle vanishes.
 
 To count the relations, let $y$ have index one and $z_j$ index
@@ -141,7 +204,7 @@ exceptional class by $x$. Indeed reduce a relation modulo $x$,
 subtract lifted equations and divide the remainder by $x$.
 The result lies in the ideal up to a multiple of the exceptional
 class, so induction on degree applies. That extra relation already
-follows from quadrics:
+follows from quadrics. Indeed
 \[
  xz_Lz_{k+4}=y z_{L-1}z_{k+4}=0
 \]
@@ -149,13 +212,10 @@ since the last pair has offset $m+3$. Here the quadratic
 count is unchanged by lifting since the kernel of $x$ begins in
 degree two. This proves \eqref{torsionprice}.
 
-In contrast take the same list at $m=5L+1$, $b=1$.
-The stable formula gives $\beta_1(G_S)=\beta_1(C_I)+L$.
-In $C_I$ there are $\binom{e+1}2-(2L-1)$ independent quadrics,
-since the missing pair sums are $3,4$. There is also the minimal
-relation $y^5-x^4 z_5$, since no smaller power of $y$ has another
-representation at its length. Hence $\beta_1(G_S)\ge\binom e2$,
-strictly larger than \eqref{torsionprice}. No one polynomial
+For comparison, take the block in Theorem~\ref{block} with $t=3$,
+$m=2L+1$ and $b=1$. This is possible since $L\ge10$.
+By \eqref{blockvalue} its first Betti number is at least
+$\binom e2$, strictly larger than \eqref{torsionprice}. No one polynomial
 maximizes both entries. For $6\le L\le9$ the exact calculation below
 completes the proof.
 \end{proof}
@@ -189,13 +249,11 @@ rows form the maximal list for the cone. The witnesses have step one.
 This finishes the small lengths in Theorem~\ref{three}.
 For two omissions the same calculation gives a greatest polynomial
 for either ring at $5\le L\le10$. At $5,6$ the rank vectors are
-$(9,7,0)$ and $(13,20,8,0)$. For $7\le L\le10$ the result, writing
-$h=L-3$, is
-\begin{equation}\label{twopol}
- T_{L-1}+(1+z)\sum_{j=0}^3(4-j)\binom hj z^{h-j}.
-\end{equation}
+$(9,7,0)$ and $(13,20,8,0)$. For $7\le L\le10$ the greatest
+polynomial is exactly \eqref{blockvalue} with $t=2$.
 These finite assertions hold for arbitrary steps and for intervals.
-We do not extrapolate \eqref{twopol} to all lengths.
+For larger $L$ Theorem~\ref{block} proves attainment of this
+polynomial. Its optimality across all lists is open here.
 
 \smallskip\noindent\emph{Verification of the tables.}
 Here are the full loop bounds and an integer certificate procedure.

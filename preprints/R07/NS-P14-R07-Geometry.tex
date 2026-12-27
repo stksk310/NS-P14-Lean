@@ -1,0 +1,774 @@
+\documentclass[11pt,reqno]{amsart}
+\pdfcompresslevel=9
+\pdfobjcompresslevel=3
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\usepackage[a4paper,textwidth=158mm,textheight=238mm,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{tikz}
+\usepackage[colorlinks,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\hypersetup{pdftitle={Syzygy ranks under projections of algebras of minimal degree},pdfauthor={Keisuke Sato}}
+\newcommand{\N}{\mathbb N}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\emergencystretch=1.5em
+\raggedbottom
+\newcommand{\C}[2]{\binom{#1}{#2}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\B}{\mathcal B}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\ex}{\bigwedge}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\gap}{\boldsymbol{\delta}}
+\begin{document}
+\title[Syzygy ranks under projection]{Syzygy ranks under projections of algebras of minimal degree}
+\author{Keisuke Sato}
+\address{Independent researcher, Japan}
+\email{stksk310@gmail.com}
+\urladdr{https://orcid.org/0009-0005-4230-0268}
+\subjclass[2020]{Primary 13D02, Secondary 13A02, 14M20, 14M25}
+\keywords{Syzygies, minimal degree, linear projection, rational normal scroll, Koszul homology}
+\begin{abstract}
+Let $A\subset B$ be a finite graded extension obtained by projecting
+an algebra of minimal degree. Suppose $B$ and $B/A$ are Cohen--Macaulay
+and $B/A$ has Hilbert series $tx/(1-x)^{\dim(B/A)}$.
+For fixed numerical parameters we compute the simultaneous maximum of
+the syzygy ranks of $A$, allowing nonreduced algebras, and give two
+numerical tests for universal comparison with $B$. When $B$ is
+geometrically integral and the support of $B/A$ has codimension
+at most three, only the test at the last rank is needed. In
+codimension four the comparison can fail at the first rank.
+We classify single omissions on scrolls and exhibit monomial
+projections with unbounded ratios of first Betti numbers.
+\end{abstract}
+\maketitle
+\section{Introduction}
+Can a linear projection increase the number of defining equations
+even if it decreases the last Betti number? For a rational normal
+scroll with $a$ rows of length four, omit the midpoint of each
+row. With $a=6$ the last Betti number falls from $23$ to $6$,
+while the number of equations rises from $276$ to $279$. The same
+construction gives an unbounded ratio as the number of rows grows.
+With at most five rows every syzygy rank decreases weakly.
+
+We study this question via the module of missing sections $B/A$.
+Its support controls the tail of the resolution
+(Theorem~\ref{defect}). Allowing nilpotents, two tests
+characterize universal comparison, one on the support and one on
+the equations (Theorem~\ref{maximal}). The restrictions on
+geometrically integral rings appear in Theorem~\ref{domain}.
+Corollary~\ref{scroll} and Theorem~\ref{sixrows} classify the
+specified scroll families over arbitrary fields.
+
+For a standard graded algebra $X$ over $k$ write $\beta_{i,j}$
+for its Betti numbers over the polynomial ring on a basis of $X_1$.
+Use total Betti numbers $\beta_i=\sum_j\beta_{i,j}$ and set
+\[
+ \B(X)=\sum_i\beta_i z^i,\quad c_i(X)=[z^i]\frac{\B(X)}{1+z},\qquad
+ f\preceq_*g\ \Longleftrightarrow\ g-f\in(1+z)\N[z].
+\]
+Here $\N$ includes zero. For positive codimension the $c_i$ are the
+ranks of the differentials from position $i+1$ in a minimal resolution,
+by the Euler identity over the fraction field. Comparing them also
+compares total Betti numbers. In an iterated Koszul calculation each
+later differential cancels equal dimensions in adjacent degrees,
+so the iterated homology gives an upper bound in this order.
+
+Put $T_n=1+\sum_{i\ge1}i\binom n{i+1}z^i$ and
+$\theta_i(n)=[z^i](T_n/(1+z))$.
+We set binomials outside the usual range to zero. The square-zero
+algebra of length $n$ on $n-1$ variables has polynomial $T_n$,
+since only the differentials on constant coefficients contribute,
+each injective in positive wedge size. As $T_{n+1}-T_n=nz(1+z)^{n-1}$,
+\begin{equation}\label{eq:scalar}
+ \theta_i(V)-\theta_i(e)=\sum_{n=e}^{V-1}n\binom{n-2}{i-1}
+ \qquad(2\le e\le V,\ i\ge1).
+\end{equation}
+
+\section{Koszul ranks and linear sections}
+\subsection{A rank estimate for truncations}
+For any module we use $c_i^P=[z^i](\mathcal B_P/(1+z))$, taking the
+quotient as a formal power series if necessary.
+
+\begin{lemma}\label{lem:harmonic}
+Let $Z$ be a finite-length graded module over a polynomial ring $P$ in
+$r\ge1$ variables, generated in degrees at most $b$. Put $h_n=\dim_k Z_n$.
+For $\ell\ge b$, $c_0^P(Z_{\ge\ell})=h_\ell$ and
+\[
+ c_j^P(Z_{\ge\ell})\le\binom{r-1}j
+ \left(h_\ell+\sum_{n>\ell}\frac{j}{n-b+j}h_n\right)
+ \qquad(1\le j\le r).
+\]
+In the Koszul complex of $Z$, the rank of the differential into
+$Z_n\otimes\bigwedge^j k^r$ is at least
+$\binom{r-1}j h_n(n-b)/(n-b+j)$ for $n>b$.
+\end{lemma}
+\begin{proof}
+Take a homogeneous free cover with generator degrees $d\le b$ and fix a
+monomial order. The standard monomials for the kernel give a basis of $Z$
+closed under division in each component. Label a Koszul vector $\eta e_F$
+by the free-module monomial $\eta\prod_{v\in F}Y_v$, with $Y_v$ the
+variables. Reduction to standard terms can only decrease this label.
+In each internal degree the matrix is block triangular. Its diagonal
+blocks are the matrices for the quotient by the initial module, since
+only standard products keep their label. Maximal nonsingular minors in
+the separate blocks combine into a block triangular minor with nonzero
+determinant. It therefore suffices to give lower bounds in those blocks.
+
+Fix a component of degree $d$ and a label with exponent vector $\alpha$
+of size $n-d+j$. For $v$ in its support, every row $(\eta,F)$ with
+$v\notin F$ pairs with the column $(\eta/Y_v,F\cup\{v\})$.
+This is a diagonal minor with unit entries up to sign, since every other
+term of these columns has wedge containing $v$. Average these lower bounds
+with weights $\alpha_v/(n-d+j)$. The contribution of a row is
+$\sum_{v\notin F}\deg_v(\eta)/(n-d+j)$. Summed over all wedges for a
+fixed $\eta$, it is
+\[
+ \binom{r-1}j\frac{n-d}{n-d+j}\ \ge\
+ \binom{r-1}j\frac{n-b}{n-b+j}.
+\]
+This numerical averaging proves the rank assertion over any field.
+
+The truncation is generated in degree $\ell$. Its differentials into
+coefficient degrees $n>\ell$ are unchanged. Alternating the chain
+dimensions less the adjacent differential ranks gives
+$c_j^P(Z_{\ge\ell})=\binom{r-1}j\dim Z_{\ge\ell}
+-\operatorname{rank}\partial_{j+1}$, which proves the bound.
+\end{proof}
+
+We include a short proof of the quadratic case of Green's restriction bound
+\cite{r8,r3} used below.
+
+\begin{lemma}\label{lem:cut}
+Let $B'$ be a standard graded algebra over an infinite field with
+$\dim_k B'_1<\infty$. If $\binom{p+1}2\le a=\dim_k B'_2<\binom{p+2}2$,
+then $p$ independent linear forms suffice to kill degree two in the quotient.
+\end{lemma}
+\begin{proof}
+Assume $a>0$. Let $V'=B'_1$, $W'=B'_2$ and $\mu_y\colon V'\to W'$ be
+multiplication by $y\in V'$. For general $x'\in V'$ the rank $l$ of $\mu_{x'}$
+is maximal, and $(x')^2\ne0$ if any square is nonzero.
+For every $y$, $\mu_y(\ker\mu_{x'})\subseteq\operatorname{im}\mu_{x'}$.
+Indeed, in bases putting $\mu_{x'}$ in identity-block form, the coefficients
+of $t$ in the minors of size $l+1$ of $\mu_{x'}+t\mu_y$ bordering that block
+are exactly the entries from the kernel to the cokernel. All these minors
+vanish identically by maximality and infinitude of the field.
+
+Thus products in $W'/x'V'$ factor through the $l$-dimensional space
+$V'/\ker\mu_{x'}$. If $(x')^2\ne0$, the nonzero class of $x'$ can be omitted
+from a basis when forming such products. Otherwise all squares vanish.
+In either case at most $\binom l2$ products span the quotient.
+Hence $a\le\binom{l+1}2$. Writing $a=\binom{p+1}2+b$, $0\le b\le p$,
+gives $l\ge p$ and even $l>p$ if $b>0$. Thus $a-l<\binom{p+1}2$.
+Induct from $a=0$, extending the forms if needed since $\dim V'\ge p$.
+\end{proof}
+
+\subsection{Successive linear sections}
+The same differential admits a bound in terms of the Hilbert
+functions after successive cuts. It is sharp on the extremal
+algebras of Theorem~\ref{maximal}.
+
+\begin{lemma}\label{flag}
+Let $Q$ be a standard graded Artinian algebra minimally generated by
+a basis $y_1,\ldots,y_h$ of linear forms, $h\ge1$. Let $N_j$ be the
+total dimension in degrees at least two of $Q/(y_1,\ldots,y_j)$.
+If $d_i$ is the Koszul rank into wedge size $i$ and coefficient
+degrees at least two, then for $i\ge1$
+\begin{equation}\label{flagbound}
+ c_i(Q)-\theta_i(h+1)=N_0\binom{h-1}i-d_i
+ \le\sum_{j=1}^{h-1}N_j\binom{h-1-j}{i-1}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Subtract the square-zero case in the identity at the end of
+Lemma~\ref{lem:harmonic}. The degree-one part of the differential
+is unchanged. To bound $d_i$, in each coefficient degree
+$d\ge2$ choose successively products
+$y_j f$, $f\in Q_{d-1}$, extending a basis of
+$\sum_{l<j}y_l Q_{d-1}$ to one for $\sum_{l\le j}y_l Q_{d-1}$.
+For each new product use columns with coefficient $f$ and wedge
+$\{j\}\cup I$, where $|I|=i$ and all elements of $I$ exceed $j$.
+Besides the designated entry, all terms have wedge lexicographically
+smaller than $I$. For a fixed $I$ the designated products are independent.
+Thus these columns contribute at least
+$\sum_{j=1}^h (N_{j-1}-N_j)\C{h-j}i$ to the rank into wedge size $i$.
+Telescoping gives \eqref{flagbound}.
+\end{proof}
+\section{Higher dimension and the support of the missing terms}\label{sec:higher}
+A single deleted point on a rational normal scroll may already
+increase a Betti number in the common range.
+The relevant dimension in the following result is the codimension
+of the support of the quotient module. For the geometry of
+projections in the case of almost minimal degree see
+Brodmann and Schenzel \cite{bs}. We use only graded modules
+and give direct arguments over arbitrary fields.
+
+\subsection{A comparison and an obstruction}
+Let $B$ be a standard graded Cohen--Macaulay algebra of dimension
+$d$ with Hilbert series
+\[
+ \frac{1+(V-1)x}{(1-x)^d}.
+\]
+Let $A\subset B$ be generated by a subspace of $B_1$ of codimension
+$t\ge1$, with $B$ finite over $A$. Suppose the graded $A$-module
+$M=B/A$ is Cohen--Macaulay of dimension $s<d$ with Hilbert series
+$tx/(1-x)^s$. Put
+\[
+ p=V-1-t\ge1,\qquad r=d-s .
+\]
+Thus $p$ is the codimension of $A$ in its own presentation.
+As always, $\B(A)$ and $\B(B)$ use their respective minimal sets of
+variables. Reduction by linear parameters gives $\B(B)=T_V$.
+
+\begin{theorem}\label{defect}
+The final entries of $A$ satisfy
+\begin{equation}\label{taillaw}
+ \beta_i(A)=t\binom{p+r}{i+1}\quad(i>p),\qquad
+ c_i(A)=t\binom{p+r-1}{i+1}\quad(i\ge p).
+\end{equation}
+If $r\le2$, then $\B(A)\preceq_* T_V$ with strict inequality
+for every $c_i$, $1\le i\le V-2$.
+More generally, if $r\le t+1$ the strict comparison holds for
+$r\le i\le V-2$.
+If $r\ge t+2$, then
+\[
+ c_{V-2}(A)>c_{V-2}(B),\qquad \beta_{V-1}(A)>\beta_{V-1}(B).
+\]
+In particular for one deletion the comparison holds exactly when
+$r\le2$.
+\end{theorem}
+
+\begin{proof}
+We may extend the field. Take $s$ general linear forms of $A_1$,
+regular successively on $B$ and $M$ by finiteness and the
+Cohen--Macaulay hypotheses. They are also regular on $A$ and
+the exact sequence survives each reduction. This follows by
+induction from the kernel and cokernel sequence of multiplication.
+Regular linear reduction preserves Betti numbers by taking
+Koszul homology on the linear form first. With bars denoting
+the reductions, we obtain over $P=k[X_1,\ldots,X_{p+r}]$
+\begin{equation}\label{defseq}
+ 0\longrightarrow\bar A\longrightarrow\bar B
+ \longrightarrow k(-1)^t\longrightarrow0.
+\end{equation}
+Choose $r$ linear parameters of $\bar B$ from $\bar A_1$.
+After killing them, $\bar B$ is square-zero in positive degrees,
+with $p$ independent surviving presentation variables and $t$
+extra degree-one elements annihilated by them. Thus
+\[
+ \B_P(\bar B)=T_{p+1}+t(1+z)^p.
+\]
+It has degree $p$ and regularity at most one. Thus \eqref{defseq}
+gives $\operatorname{reg} A\le2$. In particular all ranks can be read
+from the linear strand and the Hilbert numerator
+\begin{equation}\label{numA}
+ N(x)=(1+(V-1)x)(1-x)^p-tx(1-x)^{p+r}.
+\end{equation}
+Indeed, summing the alternating contributions of the resolution
+through internal degree $i+2$ gives
+\begin{equation}\label{strands}
+ c_i(A)=\beta_{i+1,i+2}(A)+(-1)^i[x^{i+2}]\frac{N(x)}{1-x}
+ \qquad(i\ge1).
+\end{equation}
+The Tor sequence also gives the first part of
+\eqref{taillaw}, then summing backwards gives the second.
+If $r\ge t+2$, $p+r\ge V+1$, so these formulas already give
+$c_{V-2}(A)\ge tV$ and $\beta_{V-1}(A)\ge t(V+1)$.
+Both target entries equal $V-1$.
+
+Now denote the parameters by $Y$ and
+call the remaining $p$ variables $U$. Over $k[Y]$ the module
+$\bar B$ is free on the unit and $p+t$ degree-one lifts. This
+follows by regularity and the Hilbert series. Choose the first
+$p$ lifts in $\bar A$ and the last $t$ mapping to a basis of
+the quotient. Thus as a $k[Y]$-module $\bar A$ is the direct
+sum of the first $p+1$ free summands and $t$ copies of the ideal
+$(Y)$ shifted by one. Consequently $Q'=\bar A/(Y)\bar A$
+has Hilbert function $(1,p,tr)$, forcing $tr\le\binom{p+1}2$.
+For $l>0$ the homology $H_l(Y;\bar A)$ has dimension
+$t\binom r{l+1}$ and internal degree $l+2$, by the sequence of
+the parameter ideal. In particular $U$ kills it. The iterated
+Koszul calculation gives
+\begin{equation}\label{interQ}
+ c_i(A)\le c_i(Q')+t\sum_{l=1}^{r-1}\binom r{l+1}\binom{p-1}{i-l}.
+\end{equation}
+
+By Lemma~\ref{lem:harmonic} at $b=\ell=0$, retaining the exact
+contribution of degree one,
+\[
+ c_i(Q')\le\theta_i(p+1)+\frac{tri}{i+2}\binom{p-1}i.
+\]
+In particular for $r\le2$ the excess of $c_1(A)$ over
+$\theta_1(p+1)$ is at most $t(2p+1)/3<tp+\binom{t+1}2$.
+For general $r$, Vandermonde and telescoping give
+\[
+ \sum_{l=1}^{r-1}\binom r{l+1}\binom{p-1}{i-l}
+ =\sum_{j=0}^{r-2}\binom{p+j}i-(r-1)\binom{p-1}i .
+\]
+Thus $c_i(A)-\theta_i(p+1)$ is at most
+$t\sum_{j=0}^{r-2}\binom{p+j}i+\frac{ti}{i+2}\binom{p-1}i$.
+
+Suppose $r\le t+1$ and $r\le i\le V-2$. Put
+\[
+ H=\theta_i(V)-\theta_i(p+1)
+   =\sum_{a=1}^t(p+a)\binom{p+a-2}{i-1}>0.
+\]
+By monotonicity of the binomials and averaging,
+\[
+ t\sum_{j=0}^{r-2}\binom{p+j}i
+ \le (r-1)\sum_{j=0}^{t-1}\binom{p+j}i
+ \le \frac{r-1}i H .
+\]
+The remaining term $\frac{ti}{i+2}\binom{p-1}i$ is at most
+$H/(i+2)$, using $H\ge t(p+1)\binom{p-1}{i-1}$ when $i\le p$.
+The sum of the two fractions is less than one.
+For $r\le t+1$ all ranks beyond $V-2$ vanish by \eqref{taillaw}.
+\end{proof}
+
+Even in the range of reversal there is a two-sided estimate at every
+positive argument. With $u=1+z$,
+\begin{equation}\label{hscore}
+ \left|\B(A;z)-T_{p+1}(z)-tu^p\right|
+ \le \max(1,z^{-1})\,tu^{p+r}.
+\end{equation}
+Indeed \eqref{defseq} bounds the excess on the $\bar B$ side
+by $tu^{p+r}$ and that on the $\bar A$ side by $tu^{p+r}/z$
+via the Tor sequence. In particular at fixed $r,z$ and
+$t=o(V)$,
+\[
+ u^t\B(A;z)/T_V(z)=1+O_{r,z}(t/V).
+\]
+Thus for one deletion and fixed $r\ge3$, even the reversal in
+\eqref{taillaw} coexists with a limiting ratio of $1/2$ for the
+sum of all Betti numbers.
+
+\subsection{A simultaneous maximum}
+There is an exact answer for the entire algebra class above. We
+allow nilpotents in this extremal problem. The resulting upper
+bound still holds for domains. Define a list of integers by
+\begin{equation}\label{list}
+ m_0=tr,\quad
+ l_j=\min\left\{l\ge0:\binom{l+1}2\ge m_{j-1}\right\},\qquad
+ m_j=m_{j-1}-l_j\quad (j\ge1).
+\end{equation}
+We will prove that the class is nonempty exactly when $tr\le\binom{p+1}2$, in
+which case $m_p=0$. Set $D_0=tp+\binom{t+1}2$.
+
+\begin{theorem}\label{maximal}
+For fixed feasible $p,t,r,s$ the greatest ranks are, simultaneously
+over every field,
+\begin{align}
+ M_i={}&\theta_i(p+1)+\sum_{j=1}^{p-1}m_j\binom{p-1-j}{i-1}
+       +t\sum_{l=1}^{r-1}\binom r{l+1}\binom{p-1}{i-l}
+       \qquad(i\ge1). \label{maxrank}
+\end{align}
+The comparison $\B(A)\preceq_* T_V$ holds for every pair in this
+class if and only if
+\begin{equation}\label{twotests}
+ r\le t+1,\qquad
+ t\binom r2+\sum_{j=1}^{p-1}m_j\le D_0 .
+\end{equation}
+When both tests hold, the comparison is strict at every rank
+$2\le i\le V-2$. It is strict throughout $1\le i\le V-2$ for
+every pair if the second test is strict.
+\end{theorem}
+
+\begin{proof}
+To sharpen \eqref{interQ}, choose successive general linear
+forms in $U$. After $j$ cuts the quadratic dimension of $Q'$ is
+at most $m_j$ by Lemma~\ref{lem:cut}, since the operation
+$m\mapsto m-l$ in \eqref{list} is nondecreasing. In particular
+$m_j\le\binom{p+1-j}2$ for $j\le p$. Now \eqref{flagbound}
+gives the desired upper bound.
+
+For sharpness choose the first $tr$ pairs $(a,b)$ with
+$1\le a\le b\le p$ ordered by $b$, breaking ties by $a$.
+The number left after discarding pairs with $a\le j$ is $m_j$.
+In fact the first row has $l_1$ entries, and the remaining pairs
+have the same description on the smaller alphabet. Make $\bar B$
+free over $k[Y]$ on the unit, $U_1,\ldots,U_p$ and
+$W_1,\ldots,W_t$ in degree one apart from the unit. Match the
+chosen products $U_aU_b$ bijectively with the $tr$ products
+$Y_fW_g$. Set every other product of two of the $U,W$ equal to
+zero. This is associative since all triple products of those
+letters vanish. The algebra generated by $Y,U$ has precisely the
+required quotient $k(-1)^t$. Adjoining $s$ polynomial variables to
+both algebras restores the original dimensions.
+
+In $Q'$ the chosen pairs are precisely the surviving quadratics.
+The pivot minor now has full rank in the differential with linear
+coefficients. Indeed its columns are $U_b e_J$ with
+$a=\min J\le b$ and $(a,b)$ chosen. Their number is
+$\sum_{a=1}^p(m_{a-1}-m_a)\binom{p-a}i$ and they are independent
+by the same triangular argument. If $a\le b$ but the pair was
+discarded, the entire column is zero. When $b<a$, use the square
+of the differential on $e_{\{b\}\cup J}$ to express this column
+by columns with first wedge letter $b$. This proves equality
+in the pivot estimate.
+
+Finally give $Y,U,W$ auxiliary weights $0,1,2$, including the
+corresponding weights on wedges. In positive $Y$-homology the
+weight at $U$-wedge size $j$ is $j+2$. On the bottom row it is
+at least $j+1$ for $j>0$, since constants give no cycles there.
+Every later differential lowers $j$ by at least two and raises
+the row, so it cannot preserve weight. This proves simultaneous
+attainment in \eqref{maxrank}.
+
+It remains to compare the maximum with $T_V$. Necessity follows
+from \eqref{taillaw} and $i=1$ in \eqref{maxrank}. For sufficiency
+expand by Vandermonde in \eqref{eq:scalar} to obtain
+\[
+ \theta_i(V)-\theta_i(p+1)=
+ \sum_{j=0}^{t-1}D_j\binom{p-1}{i-1-j},\qquad
+ D_j=\sum_{a=1}^t(p+a)\binom{a-1}j .
+\]
+The term $j=0$ pays for the entire first sum in \eqref{maxrank}
+and the $l=1$ term by the second test. For $1\le j\le t-1$,
+averaging the two increasing factors gives
+\[
+ D_j\ge\frac{D_0}{j+1}\binom{t-1}j>t\binom r{j+2}.
+\]
+For the strict inequality use $D_0\ge t\binom r2$,
+$r-2\le t-1$ and the factor $2/(j+2)<1$ after extracting
+$\binom r2$. If $r=1$ the right side is zero. This covers the
+remaining terms, with strictness for $2\le i\le V-2$ when $t>1$,
+since then some such binomial multiplier is positive. For $t=1$
+use Theorem~\ref{defect}.
+\end{proof}
+
+The second test has content already at $(p,t,r)=(3,2,3)$.
+Here $m_0,m_1,m_2=6,3,1$ and the left side is $10>9$.
+The extremal algebra has $16$ defining relations against $15$
+for $B$. Its ranks $c_3,c_4$ satisfy the strict comparison. This example has nilpotents. Failure of a
+universal test does not decide the comparison for an individual
+semigroup ring, except when \eqref{taillaw} itself obstructs it.
+
+\subsection{A classification on rational normal scrolls}
+Let $k$ still denote the field. Take $a\ge2$ rows of lengths
+$n_1,\ldots,n_a\ge1$ and put
+\[
+ B=k[u_{j,b}=s_j T^b:1\le j\le a,\ 0\le b\le n_j],\qquad
+ V=\sum_j n_j .
+\]
+Each variable has degree one. Delete a single $u_{1,b}$ with
+$0<b<n_1$, obtaining $A$. The convex hull and the generated
+lattice are unchanged.
+
+\begin{corollary}\label{scroll}
+The comparison $\B(A)\preceq_* \B(B)$ holds precisely in the
+following ranges.
+\[
+\begin{array}{lcc}
+\text{deleted position}& s=\dim(B/A)&\text{allowed number of rows}\\ \hline
+ 2\le b\le n_1-2&0&\text{none}\\
+ b=1,n_1-1,\quad n_1\ge3&1&a\le2\\
+ b=1,\quad n_1=2&2&a\le3
+\end{array}
+\]
+Here the first line excludes every scroll with at least two rows.
+For all excluded cases the comparison fails already at
+$\beta_{V-1}$.
+\end{corollary}
+\begin{proof}
+In multidegree $\alpha$ the full offsets fill the interval from
+zero to $\sum_j\alpha_j n_j$. Summation gives the Hilbert series
+$(1+(V-1)x)/(1-x)^{a+1}$. For a direct regularity check take
+\[
+ u_{1,0},\qquad u_{j,n_j}-u_{j+1,0}\ (1\le j<a),\qquad u_{a,n_a}.
+\]
+Modulo these forms every quadratic vanishes. For two factors with
+row indices $i\le j$, shift offset from the first to the second
+until the first is zero or the second is at its right endpoint.
+Then either the product vanishes or the relations decrease $i$
+or increase $j$. This terminates. The forms are therefore parameters,
+and the free module over their polynomial ring on a unit and $V-1$
+linear lifts surjects onto $B$. Equality of Hilbert series proves
+freeness. Finiteness over $A$ follows by taking a power of the
+missing letter using the two endpoints.
+
+All mixed multidegrees remain full. One copy of another row fills
+the gap in the first row because its length is positive. Adding
+further rows or copies preserves fullness by overlapping translates.
+On the first row alone an interior omission leaves every two-term
+sum available, since a missing summand at distance at least two
+from either endpoint can be shifted by one or two. An edge
+omission with $n_1\ge3$ leaves only offset one missing in every
+positive degree, after reflection if needed. Both claims follow
+from the two-term sums by translating by the endpoints. For
+$n_1=2$ all odd offsets are missing. Accordingly $B/A$ is free on the missing
+letter over the polynomial ring on zero, one or both first-row
+endpoints, respectively. All remaining variables annihilate it.
+Now use Theorem~\ref{defect} with $r=a+1-s$ and $t=1$.
+\end{proof}
+
+For example, take lengths $(4,1)$ and delete offset two in the
+first row. Then $V=5$, $p=r=3$ and
+\[
+ (\beta_4(A),\beta_5(A))=(6,1),\qquad
+ (\beta_4(B),\beta_5(B))=(4,0).
+\]
+In contrast, lengths $(2,1,1)$ and deletion of the first midpoint
+give a strict comparison in dimension four.
+
+There are also examples with arbitrarily many omissions. In a row
+of length $2t+2$ retain both endpoints and just the odd internal
+indices. Two copies fill all offsets, since sums of two odds
+supply the even interior offsets and translating odd indices by
+either endpoint supplies all odds. One other row of positive length
+also fills all gaps. Hence $B/A=k(-1)^t$. When $a\ge t+1$
+the reversal in Theorem~\ref{defect} follows for every choice of
+the other lengths.
+
+\section{Which obstructions survive for domains?}\label{sec:scrollprojection}
+
+In the setting of Section~\ref{sec:higher}, $B/A$ can cause two
+different failures of comparison. The tail depends only on its
+codimension $r$ and the number $t$ of missing linear forms.
+The first rank can depend on the multiplication law. We now locate
+the first possible failure of the latter kind for geometrically
+integral $B$ and give a classification in an infinite monomial family.
+
+\subsection{A constraint on the quadrics}
+For a scroll write its degree-one space as
+$\bigoplus_j k[x,y]_{n_j}$, allowing $n_j=0$ for cone vertices.
+The summands are distinguished by separate row labels, as in
+Corollary~\ref{scroll}. Let $W=A_1\subset B_1$ and write $I$ for
+the kernel of $\operatorname{Sym}(W)\to A$. Put
+\[
+ F=\{f\in\textstyle\bigoplus_j k[x,y]_{n_j-1}:xf,yf\in W\},
+ \qquad f_0=\max(0,p+1-t).
+\]
+We use zero for a summand of negative degree.
+
+\begin{lemma}\label{forced}
+One has $\dim F\ge f_0$ and
+\begin{equation}\label{forcedbounds}
+ \binom{p+1}2-tr=\dim I_2\ge\binom{f_0}2,\qquad
+ \beta_{2,3}(A)\ge 2\binom{f_0}3 .
+\end{equation}
+The first index on a graded Betti number is homological.
+If equality holds in the quadratic bound and $f_0\ge2$, the
+linear strand is $\beta_{i,i+1}(A)=i\binom{f_0}{i+1}$ for all $i\ge1$.
+\end{lemma}
+\begin{proof}
+Both conditions on $f$ together impose at most $2t$ equations on
+a space of dimension $V$. The dimension of $I_2$ follows by subtracting
+the Hilbert series in Section~\ref{sec:higher}. Choose $f_0$ independent
+elements of $F$. The two rows of their $x$- and $y$-multiples give
+a matrix whose maximal minors belong to $I_2$. For $f_0\ge2$ these
+minors have the expected height $f_0-1$. Indeed for each $[\alpha:\beta]$
+the linear forms $(\alpha x+\beta y)f$ on the chosen basis are
+independent, also after extending the field. The incidence variety of
+points annihilated by all these forms has dimension
+$\dim W-f_0+1$. It maps onto the rank-at-most-one locus and is
+one-to-one at rank one. The rank-zero locus has strictly smaller
+inverse image, since $xF'$ and $yF'$
+cannot coincide for the chosen nonzero finite-dimensional space $F'$.
+For the latter assertion take the least order of divisibility by $x$
+in $F'$.
+
+By the Eagon--Northcott complex \cite{en}, the minors are independent
+and the quotient by them has linear strand $i\binom{f_0}{i+1}$.
+These linear syzygies persist on adding quadrics or higher equations.
+Indeed on the degree $i+1$ piece of the Koszul complex only the
+outgoing map from linear coefficients changes, by projection of
+its target. Equality of the quadratic spaces therefore gives equality
+of the strands. For $f_0<2$ the inequalities are immediate.
+\end{proof}
+
+\begin{theorem}\label{domain}
+Suppose $B$ is geometrically integral under the hypotheses of
+Section~\ref{sec:higher}. For $r\le3$ the comparison
+$\B(A)\preceq_*T_V$ holds if and only if $r\le t+1$.
+
+For $r=4$ there are scroll projections over every field with
+$r=t+1$ and $\beta_1(A)>\beta_1(B)$. In fact for
+$(p,t,r)=(5,3,4)$ every such geometrically integral pair has
+\begin{equation}\label{fortythree}
+ (\beta_i(A))_{i=0}^8=(1,43,179,339,370,252,108,27,3),
+ \qquad \beta_1(B)=36 .
+\end{equation}
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{defect} the positive assertion needs only $r=3$
+and $t\ge2$. For $t\ge3$ the second test in \eqref{twotests} follows
+already from the harmonic bound on $Q'$ in the proof of
+Theorem~\ref{defect}. At $i=1$ the excess over $\theta_1(p+1)$
+is at most $t(p-1)+3t\le tp+\binom{t+1}2$, also for the maximizing
+algebra. For $t=2$ feasibility requires $p\ge3$. The list
+\eqref{list} is $6,3,1,0$ so only $p=3$ fails the test.
+
+In this exception $V=6$. In \eqref{fortythree} we have $V=9$.
+Over an algebraic closure the projective variety of $B$ has degree
+$V$ and codimension $V-1$. By the classification of varieties of
+minimal degree \cite{eh}, in both cases it is a scroll, possibly a
+cone. Neither degree permits a quadric or a cone over the Veronese
+surface. For $(3,2,3)$ the first inequality of \eqref{forcedbounds}
+would give $0\ge1$, excluding the exception.
+
+For $(5,3,4)$ it gives $3\ge3$, so the linear strand is that of
+the three minors. Substituting it into \eqref{strands} gives
+\eqref{fortythree}. Existence follows from the next construction.
+\end{proof}
+
+\subsection{An infinite family of linear projections}
+For each positive multiple $t$ of three, take $t$ rows of length
+three and group them into triples. Within a triple number the
+monomials by $4j+b$ for $0\le j<3$, $0\le b\le3$, with $b$ the
+exponent of $y$. For each of the following sets take the sum of
+its monomials as one generator.
+\[
+ \{11,9\},\ \{4\},\ \{3\},\ \{6\},\ \{10,8,7\},\
+ \{0\},\ \{5,9,7\},\ \{1,8\},\ \{2,7\}.
+\]
+The first index in each set appears only there, proving independence. These linear forms span
+a space $W$ with $W^2=B_2$. Here is a small field-independent
+certificate. For two separate triples, form all $81$ ordered
+products. A term with indices $i,j$ has label
+\[
+ \big(\lfloor i/4\rfloor,\lfloor j/4\rfloor,
+                    (i\bmod4)+(j\bmod4)\big).
+\]
+Start with no known labels. In one round strike all occurrences of
+known labels from every product and add the labels of the remaining
+singletons, counting terms with multiplicity. The successive counts are
+\[
+ 0,14,18,20,22,24,27,28,29,31,33,37,43,50,59,63 .
+\]
+Each singleton is obtained with coefficient one. This proves the
+claim between triples, and identifying the second triple with the
+first proves it within one triple as well. Since $B_2=W^2$,
+$B_n=W^n$ for $n\ge2$ by induction. Thus $B/A=k(-1)^t$ and
+$B$ is finite over $A$.
+
+Here $p=2t-1$, $r=t+1$, $V=3t$ and $\dim I_2=t(t-2)$.
+Counting cubics and using \eqref{forcedbounds} gives
+\begin{align*}
+ \beta_1(A)&=\dim I_3-(3t-1)\dim I_2+\beta_{2,3}(A)\\
+ &\ge\binom{3t+2}3-10\binom{t+2}3-(3t-1)t(t-2)+2\binom t3\\
+ &=\binom{3t}2+\frac{t(t^2+6t-13)}6>\beta_1(B).
+\end{align*}
+In particular the ratio of the first Betti numbers is unbounded
+even on the boundary $r=t+1$ where the last rank passes the test.
+
+\subsection{A monomial threshold}
+For $a\ge1$ take $a$ rows of length four. In each row delete the
+midpoint. Thus the retained exponents in each row are $0,1,3,4$.
+The four choices give every offset from zero to eight in two
+summands. Hence $B/A=k(-1)^a$, $V=4a$, $p=3a-1$ and $r=a+1$.
+Both rings are semigroup domains.
+
+\begin{theorem}\label{sixrows}
+For these rings $\B(A)\preceq_*\B(B)$ holds exactly for $a\le5$.
+For $a\ge6$ the first Betti numbers satisfy
+\[
+ \beta_1(A)-\beta_1(B)=\frac{a(a^2-6a+1)}2 .
+\]
+For every $a$, $\beta_{4a-1}(A)=a\le 4a-1=\beta_{4a-1}(B)$.
+\end{theorem}
+\begin{proof}
+The last entry follows from \eqref{taillaw}. Write the offsets
+as $i+3j$, $i,j\in\{0,1\}$. In degree two there are no carries,
+so the quadratic equations are those of the Segre product on
+$a,2,2$ variables. Its relations are generated by quadrics. Indeed
+sorting each coordinate separately replaces incomparable pairs by
+their meet and join and gives the unique sorted word with any
+prescribed margins. Thus $A$ has
+$\binom{4a+1}2-9\binom{a+1}2$ quadratic equations and
+$(16-13)\binom{a+2}3$ additional cubic equations. There are
+no generators in higher degrees by \eqref{defseq}. Subtraction
+gives the displayed difference for all $a$. Thus even for monomial
+projections the ratio $\beta_1(A)/\beta_1(B)$ is unbounded.
+
+For $a\le5$ it suffices by Theorem~\ref{defect} to check ranks
+$i\le a$. The margins $\theta_i(4a)-M_i$ from \eqref{maxrank}
+in these ranges are
+\[
+\begin{array}{c|rrrrr}
+a\backslash i&1&2&3&4&5\\\hline
+1&2\\
+2&3&22\\
+3&1&43&259\\
+4&-16&-59&238&2256\\
+5&-47&-404&-1118&1372&20515
+\end{array}
+\]
+The first entry is settled by the count of equations. To handle
+the remaining three entries use \eqref{strands}.
+The linear strand agrees with that of the Segre product. It is
+bounded by that of the monomial quotient killing incomparable pairs.
+Indeed a weight equal to the negative square of the sum of the three
+coordinates strictly decreases at each sorting move, and sorted
+monomials are independent. In each degree use the triangular minors
+of Lemma~\ref{lem:harmonic} for the corresponding initial quotient.
+
+For completeness the upper bound on $\beta_{i+1,i+2}$ is the sum
+of the numbers of connected components less one on all $(i+2)$-subsets
+of the comparability graph of $[a]\times[2]\times[2]$.
+In a squarefree multidegree the linear-coefficient Koszul vectors
+are indexed by the vertices. The pair equations require equal
+values along edges after adjusting signs, and constants give the
+single boundary. In a nonsquarefree multidegree there is at most
+one such vector and its square term prevents a cycle.
+Here are the counts and resulting upper bounds on the excess.
+\[
+\begin{array}{cc|rr}
+ a&i&\text{component sum}&c_i(A)-\theta_i(4a)\\\hline
+ 4&2&595&\le-176\\
+ 5&2&1785&\le-180\\
+ 5&3&3738&\le-1624
+\end{array}
+\]
+One direct recurrence to reproduce the third column starts each
+subset with no blocks. Insert its vertices in lexicographic order.
+For a new vertex merge it with all blocks containing a coordinatewise
+smaller vertex, creating a singleton if there are none. Add the final
+number of blocks less one. This finishes the comparison.
+\end{proof}
+
+\section*{Reproducibility and declarations}
+This reading edition uses the same proofs as the corresponding
+sections of the author's longer manuscript \emph{Extremal syzygies
+of numerical semigroups}. In its source bundle the programs
+\texttt{checks/extremal\_test.py} and \texttt{checks/scroll\_test.py}
+include the extremal constructions, the integer product calculation
+and the component counts. The results here have no Lean verification.
+
+\smallskip\noindent\emph{AI Declaration.}
+OpenAI Codex (GPT-6) developed the arguments, examples, computations
+and exposition for this extension under the author's direction.
+The author selected the questions and supervised the exploration,
+revision and simplification of the proofs. The author has not
+independently verified every technical step without AI assistance
+and remains responsible for the work. The longer manuscript records
+the AI contributions to the preceding numerical semigroup project.
+
+\smallskip\noindent\emph{Funding.} This research received no external funding.\\
+\emph{Conflicts of interest.} The author declares no conflicts of interest.
+\begin{thebibliography}{99}
+\bibitem{bs} M. Brodmann and P. Schenzel,
+\emph{Arithmetic properties of projective varieties of almost minimal degree},
+J. Algebraic Geom. \textbf{16} (2007), 347--400.
+\bibitem{r3} G. Caviglia, \emph{A hyperplane restriction theorem and applications
+to reductions of ideals}, Proc. Amer. Math. Soc. Ser. B \textbf{9} (2022), 325--335.
+\bibitem{en} J. A. Eagon and D. G. Northcott, \emph{Ideals defined by matrices and a certain complex associated with them}, Proc. Roy. Soc. London Ser. A \textbf{269} (1962), 188--204.
+\bibitem{eh} D. Eisenbud and J. Harris, \emph{On varieties of minimal degree (a centennial account)}, in \emph{Algebraic Geometry, Bowdoin, 1985}, Proc. Sympos. Pure Math. \textbf{46}, Part 1, Amer. Math. Soc., 1987, 3--13.
+\bibitem{r8} M. Green, \emph{Restrictions of linear series to hyperplanes, and some
+results of Macaulay and Gotzmann}, in \emph{Algebraic Curves and Projective Geometry},
+Lecture Notes in Math. \textbf{1389}, Springer, Berlin, 1989, 76--86.
+\end{thebibliography}
+\end{document}
