@@ -1,0 +1,4 @@
+p=3, t=2, r=3 in char 0 direct Betti [1, 16, 35, 30, 12, 2, 0]
+p=3, t=2, r=3 in char 2 direct Betti [1, 16, 35, 30, 12, 2, 0]
+Formula grid p=1..25, t,r=1..20 and direct Koszul tests: {'feasible': 5065, 'universal': 1587, 'first_only_obstruction': 1274, 'maximum': 108, 'other': 108}
+Two glued segment Hilbert function checks by lattice enumeration: 960
