@@ -1,0 +1,12 @@
+Cubic scroll products, integer singleton rounds: [0, 14, 18, 20, 22, 24, 27, 28, 29, 31, 33, 37, 43, 50, 59, 63]
+Rows 1 test margins [2]
+Rows 2 test margins [3, 22]
+Rows 3 test margins [1, 43, 259]
+Rows 4 test margins [-16, -59, 238, 2256]
+   i 2 graph count 595 excess at most -176
+Rows 5 test margins [-47, -404, -1118, 1372, 20515]
+   i 2 graph count 1785 excess at most -180
+   i 3 graph count 3738 excess at most -1624
+The first Betti numbers at six rows are 279 and 276
+Cubic scroll projection in characteristic 2 [1, 43, 179, 339, 370, 252, 108, 27, 3, 0]
+Cubic scroll projection in characteristic 0 [1, 43, 179, 339, 370, 252, 108, 27, 3, 0]

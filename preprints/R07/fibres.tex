@@ -1,0 +1,219 @@
+\section{Which obstructions survive for domains?}\label{sec:scrollprojection}
+
+In the setting of Section~\ref{sec:higher}, $B/A$ can cause two
+different failures of comparison. The tail depends only on its
+codimension $r$ and the number $t$ of missing linear forms.
+The first rank can depend on the multiplication law. We now locate
+the first possible failure of the latter kind for geometrically
+integral $B$ and give a classification in an infinite monomial family.
+
+\subsection{A constraint on the quadrics}
+For a scroll write its degree-one space as
+$\bigoplus_j k[x,y]_{n_j}$, allowing $n_j=0$ for cone vertices.
+The summands are distinguished by separate row labels, as in
+Corollary~\ref{scroll}. Let $W=A_1\subset B_1$ and write $I$ for
+the kernel of $\operatorname{Sym}(W)\to A$. Put
+\[
+ F=\{f\in\textstyle\bigoplus_j k[x,y]_{n_j-1}:xf,yf\in W\},
+ \qquad f_0=\max(0,p+1-t).
+\]
+We use zero for a summand of negative degree.
+
+\begin{lemma}\label{forced}
+One has $\dim F\ge f_0$ and
+\begin{equation}\label{forcedbounds}
+ \binom{p+1}2-tr=\dim I_2\ge\binom{f_0}2,\qquad
+ \beta_{2,3}(A)\ge 2\binom{f_0}3 .
+\end{equation}
+The first index on a graded Betti number is homological.
+If equality holds in the quadratic bound and $f_0\ge2$, the
+linear strand is $\beta_{i,i+1}(A)=i\binom{f_0}{i+1}$ for all $i\ge1$.
+\end{lemma}
+\begin{proof}
+Both conditions on $f$ together impose at most $2t$ equations on
+a space of dimension $V$. The dimension of $I_2$ follows by subtracting
+the Hilbert series in Section~\ref{sec:higher}. Choose $f_0$ independent
+elements of $F$. The two rows of their $x$- and $y$-multiples give
+a matrix whose maximal minors belong to $I_2$. For $f_0\ge2$ these
+minors have the expected height $f_0-1$. Indeed for each $[\alpha:\beta]$
+the linear forms $(\alpha x+\beta y)f$ on the chosen basis are
+independent, also after extending the field. The incidence variety of
+points annihilated by all these forms has dimension
+$\dim W-f_0+1$. It maps onto the rank-at-most-one locus and is
+one-to-one at rank one. Such points exist since the two multiples
+of even one nonzero $f$ are independent. Equivalently the rank-zero
+locus has strictly smaller inverse image, since $xF'$ and $yF'$
+cannot coincide for the chosen nonzero finite-dimensional space $F'$.
+For the latter assertion take the least order of divisibility by $x$
+in $F'$.
+
+By the Eagon--Northcott complex \cite{en}, the minors are independent
+and the quotient by them has linear strand $i\binom{f_0}{i+1}$.
+These linear syzygies persist on adding quadrics or higher equations.
+Indeed on the degree $i+1$ piece of the Koszul complex only the
+outgoing map from linear coefficients changes, by projection of
+its target. Equality of the quadratic spaces therefore gives equality
+of the strands. For $f_0<2$ the inequalities are immediate.
+\end{proof}
+
+\begin{theorem}\label{domain}
+Suppose $B$ is geometrically integral under the hypotheses of
+Section~\ref{sec:higher}. For $r\le3$ the comparison
+$\B(A)\preceq_*T_V$ holds if and only if $r\le t+1$.
+
+For $r=4$ there are scroll projections over every field with
+$r=t+1$ and $\beta_1(A)>\beta_1(B)$. In fact for
+$(p,t,r)=(5,3,4)$ every such geometrically integral pair has
+\begin{equation}\label{fortythree}
+ (\beta_i(A))_{i=0}^8=(1,43,179,339,370,252,108,27,3),
+ \qquad \beta_1(B)=36 .
+\end{equation}
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{defect} the positive assertion needs only $r=3$
+and $t\ge2$. For $t\ge3$ the second test in \eqref{twotests} follows
+already from the harmonic bound on $Q'$ in the proof of
+Theorem~\ref{defect}. At $i=1$ the excess over $\theta_1(p+1)$
+is at most $t(p-1)+3t\le tp+\binom{t+1}2$, also for the maximizing
+algebra. For $t=2$ feasibility requires $p\ge3$. The list
+\eqref{list} is $6,3,1,0$ so only $p=3$ fails the test.
+
+In this exception $V=6$. In \eqref{fortythree} we have $V=9$.
+Over an algebraic closure the projective variety of $B$ has degree
+$V$ and codimension $V-1$. By the classification of varieties of
+minimal degree \cite{eh}, in both cases it is a scroll, possibly a
+cone. Neither degree permits a quadric or a cone over the Veronese
+surface. For $(3,2,3)$ the first inequality of \eqref{forcedbounds}
+would give $0\ge1$, excluding the exception.
+
+For $(5,3,4)$ it gives $3\ge3$, so the linear strand is that of
+the three minors. For every pair in Section~\ref{sec:higher},
+\eqref{defseq} shows that only strands of internal degrees $i+1,i+2$
+can occur for $i\ge1$. Indeed $\bar B$ over the smaller presentation
+has regularity at most one by parameter reduction. The Hilbert numerator
+over the minimal presentation of $A$ is
+\begin{equation}\label{numA}
+ (1+(V-1)x)(1-x)^p-tx(1-x)^{p+r}.
+\end{equation}
+The alternating sum in each internal degree now gives
+\eqref{fortythree}. Existence follows from the next construction.
+\end{proof}
+
+\subsection{An infinite family of linear projections}
+For each positive multiple $t$ of three, take $t$ rows of length
+three and group them into triples. Within a triple number the
+monomials by $4j+b$ for $0\le j<3$, $0\le b\le3$, with $b$ the
+exponent of $y$. For each of the following sets take the sum of
+its monomials as one generator.
+\[
+ \{11,9\},\ \{4\},\ \{3\},\ \{6\},\ \{10,8,7\},\
+ \{0\},\ \{5,9,7\},\ \{1,8\},\ \{2,7\}.
+\]
+The first indices certify independence. These linear forms span
+a space $W$ with $W^2=B_2$. Here is a small field-independent
+certificate. For two separate triples, form all $81$ ordered
+products. A term with indices $i,j$ has label
+\[
+ \big(\lfloor i/4\rfloor,\lfloor j/4\rfloor,
+                    (i\bmod4)+(j\bmod4)\big).
+\]
+Start with no known labels. In one round strike all occurrences of
+known labels from every product and add the labels of the remaining
+singletons, counting terms with multiplicity. The successive counts are
+\[
+ 0,14,18,20,22,24,27,28,29,31,33,37,43,50,59,63 .
+\]
+Each singleton is obtained with coefficient one. This proves the
+claim between triples, and identifying the second triple with the
+first proves it within one triple as well. Since $B_2=W^2$,
+$B_n=W^n$ for $n\ge2$ by induction. Thus $B/A=k(-1)^t$ and
+$B$ is finite over $A$.
+
+Here $p=2t-1$, $r=t+1$, $V=3t$ and $\dim I_2=t(t-2)$.
+Counting cubics and using \eqref{forcedbounds} gives
+\begin{align*}
+ \beta_1(A)&=\dim I_3-(3t-1)\dim I_2+\beta_{2,3}(A)\\
+ &\ge\binom{3t+2}3-10\binom{t+2}3-(3t-1)t(t-2)+2\binom t3\\
+ &=\binom{3t}2+\frac{t(t^2+6t-13)}6>\beta_1(B).
+\end{align*}
+In particular the ratio of the first Betti numbers is unbounded
+even on the boundary $r=t+1$ where the last rank passes the test.
+
+\subsection{A monomial threshold}
+For $a\ge1$ take $a$ rows of length four. In each row delete the
+midpoint. Thus the retained exponents in each row are $0,1,3,4$.
+The four choices give every offset from zero to eight in two
+summands. Hence $B/A=k(-1)^a$, $V=4a$, $p=3a-1$ and $r=a+1$.
+Both rings are semigroup domains.
+
+\begin{theorem}\label{sixrows}
+For these rings $\B(A)\preceq_*\B(B)$ holds exactly for $a\le5$.
+For $a\ge6$ the first Betti numbers satisfy
+\[
+ \beta_1(A)-\beta_1(B)=\frac{a(a^2-6a+1)}2 .
+\]
+For every $a$, $\beta_{4a-1}(A)=a\le 4a-1=\beta_{4a-1}(B)$.
+\end{theorem}
+\begin{proof}
+The last entry follows from \eqref{taillaw}. Write the offsets
+as $i+3j$, $i,j\in\{0,1\}$. In degree two there are no carries,
+so the quadratic equations are those of the Segre product on
+$a,2,2$ variables. Its relations are generated by quadrics. Indeed
+sorting each coordinate separately replaces incomparable pairs by
+their meet and join and gives the unique sorted word with any
+prescribed margins. Thus $A$ has
+$\binom{4a+1}2-9\binom{a+1}2$ quadratic equations and
+$(16-13)\binom{a+2}3$ additional cubic equations. There are
+no generators in higher degrees by \eqref{defseq}. Subtraction
+gives the displayed difference for all $a$.
+
+For $a\le5$ it suffices by Theorem~\ref{defect} to check ranks
+$i\le a$. The margins $\theta_i(4a)-M_i$ from \eqref{maxrank}
+in these ranges are
+\[
+\begin{array}{c|rrrrr}
+a\backslash i&1&2&3&4&5\\\hline
+1&2\\
+2&3&22\\
+3&1&43&259\\
+4&-16&-59&238&2256\\
+5&-47&-404&-1118&1372&20515
+\end{array}
+\]
+The first entry is settled by the count of equations. To handle
+the remaining three entries put $N(x)$ equal to \eqref{numA}.
+Since there are only two strands, alternating through degree $i+2$
+gives
+\[
+ c_i(A)=\beta_{i+1,i+2}(A)+(-1)^i[x^{i+2}]\frac{N(x)}{1-x}.
+\]
+The linear strand agrees with that of the Segre product. It is
+bounded by that of the monomial quotient killing incomparable pairs.
+Indeed a weight equal to the negative square of the sum of the three
+coordinates strictly decreases at each sorting move, and sorted
+monomials are independent. In each degree use the triangular minors
+of Lemma~\ref{lem:harmonic} for the corresponding initial quotient.
+
+For completeness the upper bound on $\beta_{i+1,i+2}$ is the sum
+of the numbers of connected components less one on all $(i+2)$-subsets
+of the comparability graph of $[a]\times[2]\times[2]$.
+In a squarefree multidegree the linear-coefficient Koszul vectors
+are indexed by the vertices. The pair equations require equal
+values along edges after adjusting signs, and constants give the
+single boundary. In a nonsquarefree multidegree there is at most
+one such vector and its square term prevents a cycle.
+Here are the counts and resulting upper bounds on the excess.
+\[
+\begin{array}{cc|rr}
+ a&i&\text{component sum}&c_i(A)-\theta_i(4a)\\\hline
+ 4&2&595&\le-176\\
+ 5&2&1785&\le-180\\
+ 5&3&3738&\le-1624
+\end{array}
+\]
+One direct recurrence to reproduce the third column starts each
+subset with no blocks. Insert its vertices in lexicographic order.
+For a new vertex merge it with all blocks containing a coordinatewise
+smaller vertex, creating a singleton if there are none. Add the final
+number of blocks less one. This finishes the comparison.
+\end{proof}
