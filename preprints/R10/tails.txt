@@ -1,0 +1,17 @@
+d 1 through 1 basis 0 1
+d 2 through 2 basis 0 1 2
+jump 2 candidates 0 antidiagonal 0 shifts 0 gcd 0 trials 0 prefix shift 0 prefix gcd 0 forced 0
+d 3 through 5 basis 0 1 3 4
+jump 3 candidates 2 antidiagonal 0 shifts 1 gcd 1 trials 3 prefix shift 0 prefix gcd 0 forced 1
+d 4 through 8 basis 0 1 3 5 6
+jump 6 candidates 0 antidiagonal 0 shifts 0 gcd 0 trials 0 prefix shift 4 prefix gcd 11 forced 54
+d 5 through 11 basis 0 1 3 5 7 8
+jump 9 candidates 0 antidiagonal 0 shifts 0 gcd 0 trials 0 prefix shift 13 prefix gcd 95 forced 850
+d 6 through 14 basis 0 1 2 5 8 9 10
+jump 12 candidates 0 antidiagonal 0 shifts 0 gcd 0 trials 0 prefix shift 98 prefix gcd 748 forced 10457
+d 7 through 19 basis 0 1 2 5 8 11 12 13
+jump 15 candidates 0 antidiagonal 0 shifts 0 gcd 0 trials 0 prefix shift 355 prefix gcd 6052 forced 128282
+d 8 through 24 basis 0 1 2 5 8 11 14 15 16
+jump 20 candidates 0 antidiagonal 0 shifts 0 gcd 0 trials 0 prefix shift 2275 prefix gcd 78519 forced 2565704
+d 9 through 31 basis 0 1 3 4 9 11 16 17 19 20
+jump 25 candidates 0 antidiagonal 0 shifts 0 gcd 0 trials 0 prefix shift 9975 prefix gcd 953114 forced 48280193
