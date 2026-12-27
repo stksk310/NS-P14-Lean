@@ -1,0 +1,187 @@
+\section{Exact and uniform recovery at finite length}\label{sec:finiteaccuracy}
+We distinguish deciding whether any term is missing from finding
+the number of omissions. In both problems a reading at $z>0$ is a
+positive real number within relative error $\epsilon$ of $\B(X;z)$.
+Errors at different arguments need not be related. We keep the
+endpoint convention, take $L\ge5$ and assume $\epsilon<1$.
+
+\subsection{Two arguments suffice for the full-versus-incomplete test}
+For a full progression of residue $D$ write
+$R_z(D)=P_D(z)/V_L(z)$, where $V_L$ is the greatest proper polynomial
+of Theorem~\ref{inverse}. Let $\mathcal Z$ be a nonempty finite set
+of positive arguments, or the entire range $0<z\le Z$. In the
+latter case include $z=0$ by continuity, with $R_0=1$.
+
+\begin{theorem}\label{tworead}
+The exact threshold for distinguishing a full progression from every
+incomplete one at length $L$ is
+\[
+ \epsilon<\frac{\kappa-1}{\kappa+1},\qquad
+ \kappa=\min_{1\le D\le L}\ \max_{z\in\mathcal Z} R_z(D).
+\]
+Some subset of at most two positive arguments has the same threshold,
+even for the whole range. The result holds separately for either
+ring and already for literal intervals.
+\end{theorem}
+\begin{proof}
+If a reading exceeds $(1+\epsilon)V_L(z)$ at some argument,
+declare the progression full. This succeeds below the stated
+threshold, since $P_D>V_L$ at every positive argument. At the
+threshold a minimizing full progression and an actual maximizer
+$V_L$ have overlapping error intervals at every argument.
+These witnesses also work at step one.
+
+Here is the reason only two arguments are needed. By \eqref{hinge},
+$R_z$ is convex in $D$. For each $z$ the residues with
+$R_z(D)<\kappa$ form an integer interval, possibly empty.
+All these intervals have empty intersection by attainment of
+the maxima. Either one is empty or the largest left endpoint
+exceeds the smallest right endpoint. Take the one or two arguments
+witnessing this fact. Zero cannot be needed since $\kappa>1$.
+\end{proof}
+
+For a finite set the calculation needs $L$ updates per argument.
+The consecutive differences of the right side of \eqref{hinge}
+are $u_z\Pr(J\le D)-1$. Over a whole bounded range it suffices
+to maximize each rational function at endpoints and stationary
+points. At a single argument $1$ the threshold simplifies to
+\begin{equation}\label{onefinite}
+ \frac{\mu(L)-2L}{2T_L(1)+\mu(L)+2L}
+ \ \sim\ \frac1{\sqrt{2\pi L}}
+\end{equation}
+by \eqref{eq:sumgap}, \eqref{runner} and Stirling's formula.
+The following exact comparisons are displayed to five decimal places.
+\[
+\begin{array}{c|ccc|c}
+ L &\{1\}&\{1,2\}&\{1,2,3\}&
+ \text{sufficient subset of the last set}\\\hline
+ 20&.08916&.15967&.21036&\{3\}\\
+ 50&.05525&.11314&.15805&\{1,3\}\\
+ 100&.03902&.09874&.14783&\{1,3\}\\
+ 500&.01759&.09124&.14417&\{1,3\}
+\end{array}
+\]
+
+\subsection{The finite correction for two arguments}
+Fix $0<a<b$ and let $b_*=1/u_a+a/u_b$ as in Theorem~\ref{noise}.
+Write
+\[
+ c(z)=\frac{1-u_z^{1-L}}{z},\qquad
+ H(z)=V_L(z)/u_z^L,\qquad
+ k_0=\frac{L-c(a)-a c(b)}{H(a)+aH(b)},\qquad
+ x_0=c(b)+k_0 H(b).
+\]
+\begin{proposition}\label{rounding}
+For all sufficiently large $L$ a closest full progression for
+$\{a,b\}$ has $L-D$ equal to $\lfloor x_0\rfloor$ or
+$\lceil x_0\rceil$. For some $\sigma>0$ depending on the arguments,
+\[
+ \kappa=k_0+\min\left\{
+ \frac{a(x_0-\lfloor x_0\rfloor)}{H(a)},
+ \frac{\lceil x_0\rceil-x_0}{H(b)}
+ \right\}+O_{a,b}(e^{-\sigma L}).
+\]
+In particular the finite threshold approaches $\epsilon_*$ from
+above with difference of order $1/L$.
+\end{proposition}
+\begin{proof}
+Put $x=L-D$ in \eqref{supportline}. The two lines
+$(L-ax-c(a))/H(a)$ and $(x-c(b))/H(b)$ intersect at $(x_0,k_0)$.
+Since $H(z)=L/u_z-c(z)+O_z(L(z/u_z)^L)$,
+$x_0/L\to1/(u_b b_*)$, strictly between $1/u_b$ and $1/u_a$.
+At either nearest integer the indicated lines therefore use the
+larger branch in each coordinate. The omitted term in \eqref{hinge}
+comes from a binomial tail at distance at least a fixed multiple
+of $L$ from its mean. Its expectation is exponentially small.
+Indeed $\Pr(J\ge L(p+\delta))\le
+[(1-p+pe^s)e^{-s(p+\delta)}]^L$ for $p=z/u_z$ and $s>0$,
+with base below one for small $s$ by differentiation. Reflect $J$
+for the other tail. The summands are $O_z(L)$.
+
+Moving farther on either side costs at least one slope in the
+corresponding lower bound, of order $1/L$. This proves the rounding
+formula. Finally
+\[
+ k_0=\frac1{b_*}+\frac{(1-b_*)(1/a+a/b)}{L b_*^2}
+                 +O_{a,b}(L^{-2}),
+\]
+so the first correction is strictly positive.
+\end{proof}
+
+\subsection{Counting a positive fraction of omissions}
+Let $1\le K\le L/6$ be a known upper bound on $t$. At trial
+count $j$ use the scaled reading
+\[
+ S_z(j)=u_z^{j-L}\,\widetilde B(z),\qquad
+ |\widetilde B(z)-\B(X;z)|\le\epsilon\B(X;z).
+\]
+For a given set of arguments and count bound $K$, write $\eta_{L,K}$
+for the supremal relative tolerance of any rule recovering $t$.
+\begin{theorem}\label{countfinite}
+For the pair $a,b$ put
+\begin{align*}
+ A&=L-c(a)-a c(b)-(C_a+a C_b)(K-1),\\
+ B&=\frac{L-c(a)+C_a K}{u_a}
+       +a\frac{L-c(b)+C_b K}{u_b}.
+\end{align*}
+If $A>B$ and $\epsilon<(A-B)/(A+B)$, the first $0\le j<K$
+with $S_a(j)+aS_b(j)>2AB/(A+B)$ gives $t$. Return $K$
+if there is no such $j$. In particular at $1,3$ this works for
+$K\le L/250$ and $\epsilon\le1/35$.
+For fixed arguments and $K=o(L)$,
+\[
+ \eta_{L,K}(\{a,b\})=\epsilon_*+O_{a,b}(K/L).
+\]
+For the single argument one, if $K=o(\sqrt L)$,
+\[
+ \eta_{L,K}(\{1\})\sim 1/\sqrt{2\pi L}.
+\]
+\end{theorem}
+\begin{proof}
+Combine \eqref{scale2} with the lower lines $L-ax-c(a)$ and $x-c(b)$
+from \eqref{supportline}. At $j=t<K$ the exact sum is at least
+$A$. For $j<t$ the upper bounds lose at least one factor $u_z$
+and give at most $B$. The threshold strictly separates the perturbed
+bounds. For $a=1,b=3$ one has $C_a=10,C_b=28$, so
+$A>L-38K$, $B<3L/4+12K$. This proves the explicit guarantee.
+The ratio bound gives the claimed asymptotic lower estimate.
+Taking only a full progression and the one-omission maximizer
+gives the matching upper estimate by Proposition~\ref{rounding}.
+
+For the single reading use the same rule with $S_1(j)$ alone and
+\[
+ A=\frac{T_L(1)+\mu(L)}{2^L}-10(K-1),\qquad
+ B=\frac{L-c(1)+10K}2 .
+\]
+These are valid by \eqref{scale2} and the binomial median.
+Since $\mu(L)/2^L\sim\sqrt{L/(2\pi)}$, we have
+$A-B\sim\sqrt{L/(2\pi)}$ and $A+B\sim L$.
+The upper bound is \eqref{onefinite}.
+\end{proof}
+
+\subsection{When even exact data fail}
+For a finite collection of positive arguments, the exact tolerance
+for arbitrary layers can be computed from Theorem~\ref{thm:finite}.
+Over all pairs of source polynomials $P,Q$ from different allowed
+counts minimize
+\[
+ \max_{z\in\mathcal Z}\frac{|P(z)-Q(z)|}{P(z)+Q(z)} .
+\]
+This is the first error for which two coordinate boxes meet.
+All polynomials must be retained for this calculation. Maximal
+vectors alone suffice in Theorem~\ref{tworead} because the full
+class lies strictly above all incomplete ones.
+
+For the local ring $\deg\B=e-1$, so the exact polynomial determines
+$t$. For the cone its degree is $e-1$ or $e$ by dimension one and
+the depth formula. The resulting ambiguity of one is sharp even
+at width seven. Over every field the cones of
+\[
+ \langle10,12,14,16,17\rangle,\qquad \langle8,9,13,15\rangle
+\]
+both have polynomial $1+6z+10z^2+6z^3+z^4$, with three and four
+omissions. The residue matrices of Section~\ref{sec:fixed} give
+$(5,5,1,0)$ and $(5,5,1)$ respectively after the constant rank.
+The integer check of Section~\ref{sec:unit} has only unit pivots
+on these two inputs. No choice of positive evaluation points
+can distinguish them.

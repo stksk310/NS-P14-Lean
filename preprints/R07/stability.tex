@@ -1,0 +1,356 @@
+\section{Stability under several omissions}\label{sec:stability}
+Keep the endpoint convention of Section~\ref{sec:inverse}.
+The first question concerns configurations close to the optimal
+total gap at fixed $v$. The second asks how many terms can be absent
+if the source still retains a substantial fraction of the Betti
+numbers. It requires estimates in both directions.
+
+\subsection{Isolation of the optimal total gap}
+For $v\ge7$ put $q=v-2$, $d=\lfloor(v-1)/2\rfloor$ and use the
+edge cost $C$ from the proof of Theorem~\ref{thm}. Write
+$U=v2^q+2\mu(q)-2v$ for the least interior cost.
+\begin{corollary}\label{isolation}
+At fixed $v\ge7$ with $e\le v$, the next distinct value of
+$\Delta(1)$ after $M_v$ is exactly
+\[
+ \min\{C(d-1),C(d+1),U\}.
+\]
+More generally for a budget $M_v\le B<U$, the entire sublevel set
+consists of single edge deletions with $D$ in the integer interval
+$\{2\le D\le v:C(D)\le B\}$. Take $m>v+1$ and $L=v$ as usual.
+\end{corollary}
+\begin{proof}
+Every case except the edges has gap at least $U$ by the proof of
+Theorem~\ref{thm:list} and Theorem~\ref{thm:short}, including the
+multiplicity boundary. At $D=1$ the edge cost also exceeds the
+interior cost. By \eqref{diff}, $C$ decreases strictly up to $d$
+and increases strictly thereafter. All three candidates occur.
+\end{proof}
+For instance, at $v=7$ the minimum $252$ is isolated up to $270$,
+where both a different edge residue and an interior deletion occur.
+
+\subsection{A uniform estimate}
+For real $z>0$ write $\B(X;z)$ for evaluation at $z$. Put $u=1+z$, $X=R_S$ or $G_S$, and define
+\[
+ F_z(X)=\B(X;z)/u^e,\qquad F_z(T)=\B(G_T;z)/u^{v+1}.
+\]
+The powers divide out the contribution of the exterior spaces in
+the Koszul complex. Put
+\[
+ A_z=2+\max(1,z^{-1})\frac{1+4z+4z^2+z^3}{u^2}.
+\]
+\begin{theorem}\label{stability}
+With $t=L+1-e$ and $L\ge6t$,
+\begin{equation}\label{uniform}
+ |F_z(X)-F_z(T)|\le A_z t.
+\end{equation}
+For $m>L$ the same bound holds already for $2t<L$.
+In particular if $s=v+1-e$ and $v>2$, in either range
+\[
+ \left|2^s\frac{\B(X;1)}{\B(G_T;1)}-1\right|
+ \le \frac{18t}{v-2}.
+\]
+\end{theorem}
+The last assertion uses $A_1=9/2$ and
+$\B(G_T;1)\ge T_v(1)=(v-2)2^{v-1}+2$.
+The estimate is independent of the step and the field.
+
+\begin{proof}
+Assume $t>0$. We use one observation about a map of Koszul complexes
+from a source to a target. If the dimensions of the homology of
+its mapping cone are bounded by the coefficients of $P(z)$,
+then the absolute difference of the two homology polynomials at
+$z$ is at most $\max(1,z^{-1})P(z)$. Indeed the excess on the target
+side is at most $P(z)$, and on the source side at most $P(z)/z$,
+by the long exact sequence. If the map is first considered on a
+subset of the variables, adjoining $h$ further common Koszul
+directions multiplies the bound $P$ by $u^h$. Filter by the
+exterior degree of those directions and take homology first in the
+original cone.
+
+\smallskip\noindent\emph{Comparing the two rings on the retained variables.}
+Suppose $m>L$ and $2t<L$. The retained indices, including $L$,
+have gcd one since a proper divisor of $L$ would force at most
+$\lfloor L/2\rfloor+1$ indices.
+Take the map $R_S\to R_T$ or its associated graded map,
+using the $e$ source variables on both sides. Begin with the two
+endpoints $x,w$. Put $h=e-2=L-1-t$. In the target their homology
+dimensions are $(L,L,0)$. In fact $x$ is regular and the reduction
+in Section~\ref{sec:reduction} has basis $E_B$ for $0\le B<m$.
+The cokernel of $w$ has basis $0\le B<L$, and its kernel has basis
+$m-L\le B<m$.
+
+On the source these dimensions are $(P',P'+R',R')$ with
+$P'\le L+t$ and $R'\le t$ when $2t<L$.
+Indeed $|\{0\}\cup Y|=L-t>L/2$ for the internal indices $Y$,
+so $W=L+t$ by \eqref{eq:layers}. Use \eqref{eq:resources}
+for the cone. For the local ring $x$ is regular, and the quotient
+by the endpoints is spanned by the same core representatives,
+since an endpoint factor at the same length and offset still
+kills a word. The middle dimension follows by Euler characteristic,
+or by taking $x$-homology first.
+
+The map in degree zero has rank at least $L-t$, using the unit
+and the retained internal letters. In degree one its rank is at
+least $L-2t$. To see this, take each $B$ in the last $L$ positions
+such that $B\bmod L$ and $B+L-m$ are retained, allowing zero.
+At most $2t$ positions are excluded. The word for $B$ using the
+last letter and at most one internal letter has length
+$n=\lceil B/L\rceil$. Multiplication by $w$ gives a word with the
+same exponent as one of length $n+1+b$ at offset $B+L-m$.
+Thus the product vanishes in the cone and is divisible by the
+first variable in the local ring. This gives an endpoint cycle
+with the chosen word as $w$-component, correcting the $x$-component
+in the local case. Its image modulo $x$ is $E_B$, so the resulting
+classes are independent.
+
+Taking the kernels and cokernels in consecutive degrees bounds
+the endpoint mapping cone by $t(1+4z+4z^2+z^3)$. Thus if $B'$ is
+the target Betti polynomial on the retained variables, then
+\begin{equation}\label{conedist}
+ \left|F_z(X)-B'(z)/u^e\right|
+ \le (A_z-2)t.
+\end{equation}
+
+\smallskip\noindent\emph{Restoring the missing variables.}
+Use the arithmetic calculation of Section~\ref{sec:reduction} on
+the $h$ retained internal letters. After reduction by the last
+variable the untruncated algebra is the square-zero algebra on
+$h$ letters plus $t$ trivial modules in degree one. The ideal of
+the cutoff still starts in degree at least two, so the same maps
+on Tor vanish. If $b_i$ denotes the restricted arithmetic
+differential rank and $g_i$ the full one, this gives
+\[
+ B'(z)=T_{h+1}(z)+t u^h+Lzu^h-u\sum_{i\ge1} b_i z^i .
+\]
+The full polynomial has the same expression with $h=L-1,t=0$
+and ranks $g_i$. We claim
+\begin{equation}\label{rankloss}
+ 0\le g_i-\sum_{j=0}^t\binom tj b_{i-j}\le t\binom Li ,
+\end{equation}
+where ranks outside the range are zero. The sum is the rank
+with the missing letters acting by zero. The full map has maximal
+rank, giving the left inequality. For the right inequality we
+compare the smaller dimension before and after restriction.
+
+For wedge size $k$ the restricted map is injective if $k\ge D$,
+by restriction of the full one. If $1\le k<D$, change the cutoff
+from $D$ to $k$. The resulting map is injective on its $k$
+coefficient indices. Restoring the cutoff loses at most
+$(D-k)\binom h{k-1}$ rows, so
+\[
+ b_k\ge k\binom hk-(D-k)\binom h{k-1}.
+\]
+This also holds trivially at $k=h+1$ if $k<D$.
+For $i\ge D$ compare source dimensions in each summand of
+\eqref{rankloss}. At $k=i-j<D$ the loss is at most
+$(D-k)\binom{h+1}k\le t\binom{h+1}k$, including $k=0$.
+For $i<D$ compare target dimensions. At $k=i-j\le i$ the loss is
+at most $t\binom h{k-1}$ by $k\binom hk=(h+1-k)\binom h{k-1}$,
+with no target at $k=0$. Convolution proves the claim.
+
+The square-zero terms differ by
+\[
+ u^t(T_{h+1}+tu^h)-T_L=u(u^t-1)/z\le t u^t .
+\]
+Thus $0\le u^t B'(z)-\B(G_T;z)\le t u^t+t u^{L+1}$.
+Together with \eqref{conedist} this proves \eqref{uniform}
+for $m>L$ and $2t<L$.
+
+\smallskip\noindent\emph{The multiplicity boundary and longer progressions.}
+Let $m\le L$ and $L\ge6t$. Then $m\ge e\ge5t+1$ and $\delta=m-e\le t$.
+In $[0,m-1]$ at most $t$ indices are missing. The sum of two
+retained indices therefore represents every integer in
+$[2t,2m-2-2t]$, by counting ordered pairs. In particular every
+$r\in[2t,m-1]$ and every $r+m$ for $0\le r<2t$ has such an expression.
+
+We claim $\dim G_S/xG_S\le m+t$. A basis word modulo $x$ must
+have shortest length at its offset, since otherwise it could be
+padded with zero indices. For $r\ge2t$ a word at offset $r+jm$,
+$j\ge1$, has a longer representative with offset $r$ by
+\eqref{eq:longer}, using the same criterion with step $b$.
+This also holds for any retained $r$. For $r<2t$ and $j\ge2$
+use $r+m$ instead. Thus only a missing $r$ can contribute a second
+basis word. As in Section~\ref{sec:ordinary} this gives
+$\dim(0:_{G_S}x)\le t$. In the local ring the corresponding
+dimensions are $m,0$.
+
+Project the Koszul complex onto that of the square-zero quotient
+on the other $e-1$ letters, killing $x$ and its wedge. In the
+$x$-direction the mapping cone is bounded by $2tz+tz^2$, since the
+quotient has length $e$. Thus $|F_z(X)-T_e(z)/u^e|$ is at most
+$t\max(1,z^{-1})(2z+z^2)/u$. The target is $T_m$, and
+\[
+ \frac{T_n(z)}{u^n}=\frac{n-1-1/z}{u}+\frac{u^{1-n}}z
+\]
+shows that each increase of $n$ costs at most $1/u$.
+This proves the remaining estimate.
+\end{proof}
+
+\subsection{Counting omissions from two evaluations}
+Put
+\[
+ W_z=\frac{\B(X;z)}{T_{L+1}(z)},\qquad
+ y=\begin{cases}D/L&m>L,\\1&m\le L,\end{cases}
+ \qquad g_z(a)=1-\min\{a,z(1-a)\}.
+\]
+Thus $1/u\le g_z\le1$. The endpoints $0,1$ have identical
+measurements and will be identified when measuring distances.
+
+Let $P_D=P_{L,D}$ be the full polynomial of residue $D$. Write
+$u_z=1+z$ and $J\sim\operatorname{Bin}(L,z/u_z)$. By \eqref{eq:F},
+\begin{equation}\label{hinge}
+ \frac{P_D(z)-T_L(z)}{u_z^L}
+   =\mathbb E\big[z(D-J)_++(J-D)_+\big].
+\end{equation}
+Write $c(z)=(1-u_z^{1-L})/z$, so $T_L(z)/u_z^L=L/u_z-c(z)$.
+With $x=L-D$ this gives
+\begin{equation}\label{supportline}
+ \max\{L-zx,x\}-c(z)\le P_D(z)/u_z^L\le L-c(z).
+\end{equation}
+Indeed the upper bound comes from $T_{L+1}$ and the lower
+bound is Jensen's inequality. The excess over the lower bound is
+exactly $u_z\min\{\mathbb E(D-J)_+,\mathbb E(J-D)_+\}$. It is
+largest at $D=\mathbb EJ$ if real $D$ are allowed, and hence at most
+$u_z\sqrt{\operatorname{Var}J}/2=\sqrt{Lz}/2$.
+
+Put $C_z=1+u_z A_z$ and use $D=L$ for $m\le L$.
+For $L\ge6t$ we have
+\begin{equation}\label{scale2}
+ \big|u_z^{t-L}\B(X;z)-P_D(z)/u_z^L\big|\le C_z t.
+\end{equation} This is \eqref{uniform} multiplied
+by $u_z$. When $m\le L$, replacing the normalized $T_m$ by
+the normalized $T_{L+1}$ costs at most $L+1-m\le t$ after
+multiplication. We will use the same bounds at finite length in Section~\ref{sec:finiteaccuracy}.
+
+\begin{theorem}\label{scores}
+For fixed $z>0$ and $L\ge6t$, uniformly in the semigroup and field,
+\begin{equation}\label{shape}
+ u^t W_z=g_z(y)+O_z(t/L+L^{-1/2}).
+\end{equation}
+For each fixed integer $j\ge0$,
+\[
+ \lim_{L\to\infty}\ \max_{t\ge j} W_z=u^{-j}.
+\]
+A sequence with $t\ge j$ has this limit exactly when $t=j$
+eventually and $\min(y,1-y)\to0$.
+
+If $t=o(L)$, two evaluations at distinct fixed positive arguments
+determine $t$ exactly for all sufficiently large $L$, even with
+relative errors $o(1)$. They also recover $y$ up to $o(1)$ on
+$\mathbb R/\mathbb Z$.
+\end{theorem}
+\begin{proof}
+The lower bound in \eqref{supportline} is $L g_z(y)-c(z)$.
+By the excess estimate and \eqref{scale2}, the numerator of
+$u^t W_z$ after scaling differs from this by at most
+$C_z t+\sqrt{Lz}/2$. The denominator is $L-c(z)$, giving \eqref{shape}.
+
+For all densities we also have $F_z(X)=O_z(L^2)$.
+It suffices to bound the cone by Lemma~\ref{lem:local}.
+For $m\le L$, each terminal contributes at least once to
+$S_H$ of \eqref{eq:ordH}, so the two dimensions after taking
+$x$-homology are $O(m^2)$, also when $e=m$ by regularity.
+For $m>L$, first divide the offsets by their gcd and multiply
+the step by it. In Section~\ref{sec:endpoint} each $\ell_r$ is at
+most the normalized length, by a shortest path in the cyclic group.
+Thus all endpoint homology dimensions are $O(L^2)$ by
+\eqref{eq:resources} and Euler characteristic. In both cases
+each remaining variable costs at most $u$ on taking Koszul homology.
+Two generators give a hypersurface directly.
+
+Consequently $W_z=O_z(Lu^{-t})$, which tends to zero for $t>L/6$.
+For $t\le L/6$ use \eqref{shape} to conclude that $W_z\to0$ whenever
+$t\to\infty$. On bounded subsequences of $t$ the formula gives the
+asserted extremal value and necessity by passing to constant
+subsequences. For attainment in the limit take $m=2L+1$, $b=1$
+and omit $j$ internal indices other than $1$.
+
+Finally take $0<z_1<z_2$, $u_i=1+z_i$, and form the polygonal curve
+\[
+ \mathcal C=\{(g_{z_1}(a),g_{z_2}(a)):0\le a\le1\}.
+\]
+Given readings $w_i$, choose $0\le j\le L$ minimizing the distance
+of $(u_1^jw_1,u_2^jw_2)$ to $\mathcal C$. At $j=t$ this distance
+tends to zero. Shifting $j$ by one in either direction gives a
+uniformly separated curve. Indeed the coordinate intervals before
+and after scaling touch only at their endpoints, and the two minima
+occur at different arguments $z_i/u_i$. Larger shifts are separated
+even in one coordinate, also with vanishing relative errors.
+Thus eventually every minimizer has $j=t$. For $a<a'$ equal values
+in both coordinates require $a=z_i(1-a')$ for both $i$, hence
+$a=0$, $a'=1$. The inverse is continuous on the compact curve
+with these endpoints identified. A nearest point gives the claimed
+residue estimate.
+\end{proof}
+
+A single argument cannot give the same guarantee with unspecified
+vanishing relative error. For fixed $j$, compare $j$ omissions at
+$D/L\to z/u$ with $j+1$ at $D=L$. Their ratios $W_z$ have the
+same positive limit. Both sequences exist with $b=1$, $m>2L$
+and index $1$ retained. For $z_1=1,z_2=2$ the entire curve is the
+triangle with vertices $(1,1),(1/2,1/2),(2/3,1/3)$. The two readings
+are simply the total Betti number and the Betti polynomial at two.
+
+\subsection{The sharp relative error threshold}
+For the integer $t$ the errors need not vanish. In fact, given an
+upper limit on the arguments, two suitably chosen readings are as
+robust in the worst case as any fixed finite list.
+
+\begin{theorem}\label{noise}
+Fix $0<z_1<z_2$, $u_i=1+z_i$ and put
+\[
+ b_*=\frac1{u_1}+\frac{z_1}{u_2}<1,\qquad
+ \epsilon_*=\frac{1-b_*}{1+b_*}.
+\]
+Suppose $t=o(L)$ and $|w_i/W_{z_i}-1|\le\epsilon$ with fixed
+$\epsilon<\epsilon_*$. For all sufficiently large $L$,
+\begin{equation}\label{threshold}
+ t=\min\left\{j\ge0:u_1^jw_1+z_1u_2^jw_2>
+                         \frac{2b_*}{1+b_*}\right\}.
+\end{equation}
+For every $\epsilon>\epsilon_*$ the two readings can be ambiguous
+at arbitrarily large lengths, even between zero and one omission.
+For a fixed largest argument $Z$, the best supremal tolerance among
+all fixed finite sets of positive arguments is attained by
+$\{\sqrt{1+Z}-1,Z\}$.
+\end{theorem}
+\begin{proof}
+We have $g_{z_1}(y)+z_1g_{z_2}(y)\ge1$ by taking
+$1-z_1(1-y)$ in the first maximum and $1-y$ in the second.
+At $j=t$ the test statistic is at least $1-\epsilon-o(1)$.
+At $j=t-1$ it is at most $(1+\epsilon)b_*+o(1)$. The threshold
+lies strictly between these bounds for large $L$.
+
+For sharpness take a full progression with $1-y$ tending to
+$1/(u_2 b_*)$, between $1/u_2$ and $1/u_1$. Its limiting readings
+are $1/(u_i b_*)$. A single omission with $D=L$ has limiting
+readings $1/u_i$. These choices are possible with $b=1$ and
+$m>2L$ by rounding the first residue. The two error intervals
+overlap in both coordinates for large $L$ if
+$(1-\epsilon)/b_*<1+\epsilon$.
+
+Finally let $U=1+Z$ and minimize $1/(1+z)+z/U$ for $0<z\le Z$.
+The minimum $b_0=(2\sqrt U-1)/U$ is attained at $\sqrt U-1$.
+For the same two examples with $1-y\to x=1/(U b_0)$ in the
+full case, the ratio of limiting readings at every $0<z\le Z$
+lies in $[1,1/b_0]$. Indeed $(1+z)x\le1/b_0$, and
+$(1+z)(1-zx)\le1/b_0$ is the minimizing inequality just proved.
+Thus no fixed finite list improves the threshold of this pair.
+\end{proof}
+
+\input{triangle}%
+At $1$ and $2$ the supremal tolerance is $1/11$, and the test is
+$2^jw_1+3^jw_2>10/11$. The limiting ambiguous pairs are
+$(3/5,2/5)$ and $(1/2,1/3)$ (Figure~\ref{fig:noise}). Allowing arguments up to three, the optimal pair $1,3$
+raises the tolerance to $1/7$.
+
+For a finite certificate of \eqref{threshold} suppose $t\le K\le L/6$.
+By \eqref{supportline} and \eqref{scale2},
+\[
+ (1-\rho_z)g_z(y)\le u_z^tW_z\le1+\rho_z,\qquad
+ \rho_z=\frac{z c(z)+u_z C_z K}{L-c(z)}.
+\]
+Here $(1-g_z)/g_z\le z$. Thus the same proof works if
+$\epsilon+(1+\epsilon)\rho_z<\epsilon_*$ for both arguments.
+For instance $L=10^4$, $K=4$ and $\epsilon=1/100$ suffice at $1,2$.
