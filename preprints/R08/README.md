@@ -1,7 +1,9 @@
-# NS-P14 · R08 work in progress
+# Omitted terms and extremal syzygies · R08
 
-[Two omissions and extremal syzygies](NS-P14-two-omissions.pdf) · [TeX](NS-P14-two-omissions.tex) · [Source and tests](NS-P14-two-omissions.zip)
+Keisuke Sato · Research draft
 
-This is the starting proof note for the follow-up to R07, including the small-length certificates and the ternary family. The scope and status of the argument are given in the note. No new Lean verification has been performed.
+[Omissions edition, 18 pages](NS-P14-R08-Omissions.pdf) · [Standalone TeX](NS-P14-R08-Omissions.tex) · [Certificates and test transcripts](NS-P14-R08-certificates.zip)
 
-[Finite certificates and test transcripts](NS-P14-R08-certificates.zip) for the next step. At length 15 with full pair sums, the two omission sets {2,5,6,7} and {3,4,6,7} give (66,441) in the first two positive Betti entries at multiplicity 31. The best contiguous block gives (66,440). The computation uses integral pivots.
+Two omissions admit a greatest syzygy-rank vector at every length. With all pair sums present, the first loss by the best contiguous block occurs at four omissions for ranks, and at five for equations. At four omissions the second rank changes winner at length 15 and the sum of Betti numbers at length 24. See the paper for exact hypotheses, finite proofs, and generalizations.
+
+The earlier [two-omission note](NS-P14-two-omissions.pdf) is retained for provenance. Its question about three and four omissions is answered in this draft. These results have no Lean verification or independent human review.

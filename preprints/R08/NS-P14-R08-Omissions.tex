@@ -1,0 +1,1523 @@
+\documentclass[11pt,reqno]{amsart}
+\pdfcompresslevel=9
+\pdfobjcompresslevel=3
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\usepackage[a4paper,textwidth=158mm,textheight=238mm,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{tikz}
+\usepackage[colorlinks,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\hypersetup{pdftitle={Omitted terms and extremal syzygies of monomial curves},pdfauthor={Keisuke Sato}}
+\newcommand{\N}{\mathbb N}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\emergencystretch=1.5em
+\raggedbottom
+\newcommand{\C}[2]{\binom{#1}{#2}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\B}{\mathcal B}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\ex}{\bigwedge}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\gap}{\boldsymbol{\delta}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\ext}{\bigwedge}
+\newcommand{\W}{\widehat{\B}}
+\newcommand{\pre}{\preceq_*}
+\newcommand{\CC}[2]{\binom{#1}{#2}}
+\DeclareMathOperator{\Sym}{Sym}
+\begin{document}
+\title[Omitted terms and extremal syzygies]{Omitted terms and extremal syzygies of monomial curves}
+\author{Keisuke Sato}
+\address{Independent researcher, Japan}
+\email{stksk310@gmail.com}
+\urladdr{https://orcid.org/0009-0005-4230-0268}
+\subjclass[2020]{Primary 13D02, Secondary 13A30, 14M25, 20M14}
+\keywords{Monomial curve, syzygy rank, projection, numerical semigroup, tangent cone}
+\begin{abstract}
+Which terms should be omitted from a finite arithmetic progression
+to maximize the syzygy ranks of a numerical semigroup ring or its
+tangent cone? We answer this question over every field for two
+omissions and, when all pair sums occur, for three and four.
+Under the pair-sum condition a contiguous block first loses in
+the second rank at four omissions and in the number of equations
+at five. With four omissions no list maximizes all ranks from
+length fifteen on. The block still maximizes the sum of the Betti
+numbers through length twenty-three. We determine the maximum
+of each rank and each Betti entry. The proof uses interpolation on a
+hyperplane section with multiplication modulo the eighth power of
+a local parameter. Two constructions extend the phenomena to every
+projective dimension.
+\end{abstract}
+\maketitle
+\section{Blocks and the first failures of simultaneous maximality}\label{sec:omissions}
+How does the placement of a fixed number of omissions affect the
+resolution? For comparison, the complete arithmetic list has
+explicit Betti numbers \cite{r7,r9}. The width bound in \cite{r4}
+and the interval comparison in \cite{r14} concern lists of
+varying sizes. Keeping the size fixed separates the number of
+equations from the higher syzygies. With all pair sums present,
+the first distinction occurs at four omissions.
+
+\subsection{Rank order and the block polynomial}
+Fix a field $k$. Let $I\subset[0,L]\cap\mathbb Z$ contain $0,L$
+and omit $t$ indices. Put $e=|I|=L+1-t$ and $h=e-2$.
+Consider the numerical semigroups
+\[
+ S=\langle m+ba:a\in I\rangle,\qquad m,b\ge1,
+\]
+requiring the list to be minimal. In particular $\gcd(m,b\,\gcd(I))=1$.
+Use the local ring $R=k[[s^S]]$ or its tangent cone $G$,
+with the minimal power series or polynomial presentation, respectively.
+Write $\B(X)=\sum_i\beta_i(X)z^i$ for total Betti numbers and
+$c_i(X)=[z^i](\B(X)/(1+z))$. These are the ranks of the differentials
+out of degree $i+1$, by the Euler identity over the fraction field.
+Write $P\pre Q$ if $(Q-P)/(1+z)$ has nonnegative integer coefficients.
+Set
+\[
+ T_n=1+\sum_{i\ge1}i\CC n{i+1}z^i,\qquad
+ P_{h,r}=T_{h+2}+(1+z)\sum_{i=1}^h(r-h+i)_+\CC hi z^i ,
+\]
+where $x_+=\max(x,0)$. Binomials outside their range are zero.
+The polynomial $T_n$ is that of the square-zero algebra on $n-1$
+letters, since only the Koszul differentials on constants are nonzero.
+
+\begin{theorem}\label{two}
+For $t=2$ and $L\ge7$ the greatest polynomial of either ring, over
+all admissible $I,m,b$, is
+\begin{equation}\label{answer}
+ P_{L-3,4}=T_{L-1}+(1+z)\sum_{j=0}^3(4-j)\CC{L-3}j z^{L-3-j}.
+\end{equation}
+Equality holds precisely when $m=k_0L+1$ with $k_0\ge2$ and the
+omissions are $\{3,4\}$ or $\{L-4,L-3\}$, with one further pair
+$\{2,5\}$ at $L=7$. Every step coprime to $m$ works.
+For $L=3,4,5,6$ the greatest polynomials, in order, have coefficient
+vectors
+\[
+ (1,1),\quad (1,3,2),\quad (1,10,16,7),\quad (1,14,33,28,8).
+\]
+All the maxima already occur at step one.
+\end{theorem}
+
+\begin{theorem}\label{block}
+Fix $t\ge1$ and $L\ge 3t+1$. Among the lists
+\[
+ I=[0,A]\cup[A+t+1,L],\qquad A\ge t,\quad B=L-A-t-1\ge t,
+\]
+the greatest polynomial of either ring is $P_{h,2t}$.
+Equality holds precisely for $\min(A,B)=t$ and $m=k_0L+1$,
+$k_0\ge2$, with every step coprime to $m$.
+\end{theorem}
+Intervals in lists are taken in the integers. Theorem~\ref{block}
+does not assert a maximum over arbitrary $t$-element omission sets.
+For $t=2$, Theorem~\ref{two} supplies that stronger conclusion.
+The condition on both retained intervals in Theorem~\ref{block}
+is equivalent to $2I=[0,2L]$ for a contiguous omission block,
+by comparing the three pair-sum intervals.
+
+\begin{theorem}\label{thresholdfour}
+Suppose $2I=[0,2L]$, $t=3,4$ and $L\ge3t+1$.
+For either ring and every field, put $p_i=[z^i](P_{h,2t}/(1+z))$.
+Then
+\begin{equation}\label{envelopefour}
+ \max c_i(X)=p_i+
+ \begin{cases}
+  \CC{h-2}{i-2}& t=4,\quad 2\le i\le h-8,\\
+  0&\text{otherwise}.
+ \end{cases}
+\end{equation}
+If $t=3$ or $L\le14$, the greatest polynomial is $P_{h,2t}$.
+Its omission sets are $[t+1,2t]$, its reflection, and at $L=3t+1$
+also $\{2,5,\ldots,3t-1\}$. The multiplicities and steps are
+as in Theorem~\ref{block}.
+
+For $t=4$ and $L\ge15$ there is no greatest polynomial. The only
+omission sets that can exceed the block in any rank are
+\begin{equation}\label{rare}
+ \{2,5,6,7\},\qquad \{3,4,6,7\}
+\end{equation}
+and their reflections. All four attain the extra term throughout
+its range at $m=k_0 L+1$, $k_0\ge2$, for every step prime to $m$.
+Thus the block and two further lists suffice to maximize any
+coordinatewise nondecreasing function of the ranks.
+\end{theorem}
+
+For example, at $L=15$, $m=31$ the first two positive Betti
+numbers are $(66,440)$ for the block and $(66,441)$ for
+each list in \eqref{rare}. The latter lose nine in $c_8$.
+At $L=16$ the gains in $c_2,c_3$ are $1,9$. The upper envelope
+in \eqref{envelopefour} is a list of individual maxima.
+Summing its coordinates need not give the maximum of their sum.
+
+\begin{theorem}\label{thresholdfive}
+Among lists with full pair sums in the range $L\ge3t+1$,
+four is the first positive number of omissions for which a rank
+can exceed $P_{h,2t}$. Five is the first for which $\beta_1$
+can do so. In fact for every $t\ge5$ and $L\ge3t+2$ there are
+lists with full pair sums giving
+\[
+ \beta_1(X)-[z]P_{h,2t}\ge 2\left\lfloor\frac{t-1}{4}\right\rfloor
+\]
+for both rings at $m=2L+1$ and step one.
+\end{theorem}
+
+The four-omission case has a second distinction. At $15\le L\le23$
+the best block still wins in the sum of the Betti numbers.
+At $L=24$ both exceptional patterns overtake it
+(Theorem~\ref{crossing}). Corollary~\ref{eachbetti} determines the
+maximum of each Betti entry, including the one straddling the
+change of sign of the rank differences.
+
+The proof separates the two thresholds. A hyperplane section
+bounds all ranks from above. Eight coefficients at one endpoint
+give a matching lower bound in the exceptional range.
+For equations alone, connected components of cubic words give
+a construction for every number of omissions from five on.
+
+\section{A hyperplane section and independent products}\label{sec:products}
+Let $H_d$ be the binary forms of degree $d$, written on an affine
+chart as polynomials of degree at most $d$ in $y$. Use homogeneous
+divisibility throughout. Let $W=\langle y^a:a\in I\rangle\subset H_L$,
+$C=k[W]$ with generators in degree one, and
+\[
+ n=h+1,\qquad r=|2I|-2e+1,\qquad
+ 2I=\{a+a':a,a'\in I\}.
+\]
+All graded Betti numbers of $C$ are over $\Sym W$.
+We can extend $k$ to an algebraic closure throughout by flatness.
+
+Choose $n$ general distinct points of $\PP^1$. They impose
+independent conditions on $W$, since evaluation functionals span
+$W^*$. Let $\ell$ span the forms in $W$ vanishing on them.
+In $D=C/\ell C$ let $u_0,\ldots,u_h$ be the interpolation basis
+of $D_1$, obtained by normalizing evaluations in the affine chart.
+The $u_i^2$ map to a basis under evaluation in degree two. The
+mixed products belong to its kernel $Q$, of dimension
+$\dim C_2-e-n=r$. Say the products at $0$ are in general position
+if any $\min(r,h)$ of $u_0u_j$, $1\le j\le h$, are independent.
+
+Let $\Phi_i$ be the restriction of the Koszul differential to the
+columns $u_a e_J$ with $a\notin J$, $|J|=i+1$, taking values
+in $Q\otimes\ext^i D_1$. Here $e_J$ denotes the corresponding
+ordered wedge of basis vectors.
+\begin{lemma}\label{star}
+If any $s$ products at $0$ are independent, $1\le s\le\min(r,h)$,
+then for $1\le i\le h$,
+\[
+ \beta_{i+1,i+2}(C)=(i+1)\CC{h+1}{i+2}-\rk\Phi_i,\qquad
+ \rk\Phi_i\ge\min(s,h-i)\CC hi .
+\]
+In particular general position gives
+\begin{equation}\label{bound}
+ \beta_{i+1,i+2}(C)
+ \le (i+1)\CC{h+1}{i+2}-\min(r,h-i)\CC hi .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Reduction by the regular form $\ell$ preserves Betti numbers.
+In the Koszul differential
+$D_1\otimes\ext^{i+1}D_1\to D_2\otimes\ext^i D_1$,
+the columns $u_a e_J$ with $a\in J$ have distinct square entries.
+The remaining $n\binom h{i+1}$ columns land in the $Q$ part.
+For each $i$-subset $F\subset[1,h]$, use the columns
+$u_a e_{\{0\}\cup F}$ for $a\notin F$, $a>0$.
+Project away the output wedges containing $0$. What remains is
+$u_0u_a e_F$ up to sign. This gives at least $\min(s,h-i)$
+independent columns for each $F$. Subtract also the
+$\binom n{i+2}$ boundaries on constant coefficients to get
+\eqref{bound}.
+\end{proof}
+
+Here is a test involving only two residual forms.
+Let $\pi:H_L\to k^t$ extract the coefficients at the omissions
+and put $K_g=\ker(H_{t+1}\xrightarrow{\pi(g\,\cdot)} k^t)$
+for $g\in H_h$. In the next lemma $r>0$.
+\begin{lemma}\label{test}
+Fix $1\le s\le\min(r,h)$. Assume that for general $g$, $K_g$ has dimension
+two with no common zero on $\PP^1$. For general $D_0\in H_{h-s}$
+and $q\in H_s$, put $g=D_0q$. If
+\begin{equation}\label{testmap}
+ H_s\longrightarrow \operatorname{Hom}(K_g,k^t),\qquad
+ v\longmapsto \big(f\mapsto\pi(D_0vf)\big)
+\end{equation}
+has rank $s$, then any $s$ products at $0$ are independent.
+\end{lemma}
+\begin{proof}
+Take $g$ vanishing on the $h$ points other than point $0$,
+and $q$ vanishing on any chosen $s$ of these points. For general
+points these factors are general, since binary forms split.
+Write $\ell=gf$ and lift $u_0$ to $gf'$ with $f,f'$ a basis of
+$K_g$. Moving point $0$ varies the member $f$ of the base point
+free pencil, so $f$ avoids all the roots of $g$.
+
+A dependence gives $gf'U=gfV$ for $V\in W$ and a lift $U$ of a
+linear combination of the chosen $u_j$. Coprimality gives
+$U=fR$, $V=f'R$. Since $U$ vanishes on the other $h-s$ points,
+$R=D_0v$ for $v\in H_s$. Both products lie in $W$, so $v$ is in
+the kernel of \eqref{testmap}, which is the line $kq$.
+Thus $U$ is a multiple of $\ell$. There are only finitely many
+choices of the subset, so the open conditions hold simultaneously.
+\end{proof}
+We may check the two open conditions at separate specializations.
+For the rank test one must keep $\dim K_g=2$. On this open set
+the kernels form a vector bundle, so a nonzero minor at one point
+suffices. The element $q$ is always in the kernel of
+\eqref{testmap}, so the rank cannot exceed $s$. Below we take $s=r$ unless specified.
+
+\subsection{The block test}
+Under the hypotheses of Theorem~\ref{block}, the three intervals of
+pair sums cover $[0,2L]$, so $r=2t$. Take $D_0=y^{A-t}$ and $q=y^t$.
+Then $K_g=\langle1,y^{t+1}\rangle$ in $H_{t+1}$. The two outputs
+of \eqref{testmap} read the coefficients of $v$ at positions
+$t+1,\ldots,2t$ and $0,\ldots,t-1$. This proves both conditions.
+
+\subsection{All pairs of omissions}
+Let $t=2$, $L\ge7$ and denote the omissions by $a<c$, with
+$\delta=c-a$. Up to reflection the following are all the cases.
+The symbol $dI$ denotes sums of exactly $d$ indices, allowing zero.
+\begin{center}
+\begin{tabular}{c|c|c|c}
+omissions & missing from $2I$ & missing from $dI$, $d\ge3$ & $r$\\ \hline
+$1,2$ or $1,3$ & $1,2$ or $1,3$ & same &2\\
+$1,L-1$ & $1,2L-1$ & $1,dL-1$ &2\\
+$1,c$ $(4\le c\le L-2)$ & $1$ & $1$ &3\\
+$2,3$ & $3$ & none &3\\
+remaining pairs & none & none &4
+\end{tabular}
+\end{center}
+Indeed every offset between $4$ and $2L-4$ has at least three
+disjoint unordered decompositions before deletion. Inspect the ends
+and translate by $0,L$ for induction, adding $1+1+1$ in the
+fourth row and reflecting when needed.
+
+For the pencil condition take $g=y^{a-1}$ if $\delta=1$ and
+$g=y^{a-1}+y^{c-2}$ if $\delta\ge3$. In both cases the two rows on
+$H_3$ read positions $1,2$. If $\delta=2$ reflect to have $c\le h$
+and take $g=y^{a-1}(1+y+y^3)$. The rows are $(1,1,0,0)$ and
+$(1,0,1,1)$. Their span contains no projective evaluation vector
+$(1,s,s^2,s^3)$ or $(0,0,0,1)$, also in characteristic two.
+
+For the rank condition use the following table. The symbol
+$P_j$ means $1$ for $j=0$ and $1+y^j$ for $j>0$.
+\begin{equation}\label{choices}
+\begin{array}{c|l|ccc}
+ r&\text{case}&D_0&q&\text{basis of }K_g\\\hline
+ 2&(1,2)&1&1&1,y^3\\
+ 2&(1,3)&1&y&y,y^3\\
+ 2,3&(1,c),\ c\ge4&P_{c-4}&y&y,y^2\\
+ 3&(2,3)&1&y&1,y^3\\
+ 4&\delta=1&y^{a-3}&y^2&1,y^3\\
+ 4&\delta=2&y^{a-2}&1+y&1,y-y^2\\
+ 4&\delta\ge3&y^{a-2}P_{\delta-3}&y^2&y,y^2
+\end{array}
+\end{equation}
+For $r=4$, $\delta=2$ reflect to arrange $c\le L-3$.
+In the third row the two omissions recover $v_0,v_2$ and also
+$v_3$ when $r=3$, where $v_j=[y^j]v$. In the sixth they recover
+$v_2,v_4,v_1-v_0,v_3-v_2$. In the last row they recover
+$v_0,v_1,v_3,v_4$, with a possible triangular addition at
+$\delta=4$. The other rows read $r$ distinct coefficients directly.
+In every case the remaining kernel is $kq$.
+
+\section{From the linear strand to numerical ranks}\label{sec:lift}
+Define
+\[
+ \W_I=\B(C)+Lz(1+z)^h,\qquad \theta_i(e)=[z^i]\frac{T_e}{1+z}.
+\]
+We first compare this auxiliary polynomial with $P_{h,r}$,
+then explain when it bounds the numerical rings.
+
+\begin{lemma}\label{identity}
+For the two-omission lists in Section~\ref{sec:products} and all lists with full
+pair sums, the following identity holds for $1\le i\le h$.
+\begin{equation}\label{linear}
+ [z^i]\frac{\W_I-T_e}{1+z}
+ =r\CC hi-(i+1)\CC{h+1}{i+2}+\beta_{i+1,i+2}(C).
+\end{equation}
+Consequently $\W_I\pre P_{h,r}$ whenever Lemma~\ref{star} applies.
+\end{lemma}
+\begin{proof}
+Let $\overline C$ be the full degree-$L$ Veronese ring of $k[x,y]$,
+and $M=\overline C/C$. Over $\Sym W$ the full ring has regularity
+one. Indeed the two endpoint forms are regular in succession and
+their quotient has only degrees zero and one, by reducing the
+two exponents modulo $L$. Regularity here bounds the difference
+between internal and homological degrees in Tor.
+
+Let $\gamma$ count the persistent missing offsets in each large
+degree, and put $\varepsilon=1$ for $\{2,3\}$ or its reflection
+when $t=2$, zero otherwise. For full pair sums both numbers vanish, since adding either
+endpoint shows inductively that $dI=[0,dL]$ for every $d\ge2$.
+The sumsets give
+\[
+ H_M(x)=tx+\frac{\gamma x^2}{1-x}+\varepsilon x^2,\qquad
+ r=2t-\gamma-\varepsilon .
+\]
+For $\varepsilon=0$, $M$ has regularity at most one.
+In fact its missing monomials persisting from degree one form free
+strings over the sum of the two endpoints. This sum carries each
+persistent basis vector to its counterpart in the next degree.
+The remaining degree-one vectors are killed by all letters.
+Equivalently, quotient out these latter vectors and reduce by
+the regular endpoint sum. The quotient after reduction is
+concentrated in degree one.
+
+For $\varepsilon=1$ the only degree-two output of $M$ is reached
+by multiplying offsets $3,2$ by $0,1$, respectively, after reflection
+if needed. Thus $C$ has regularity at most three by the Tor
+sequence, and
+\[
+ \beta_{i,i+3}(C)=\beta_{i+1,i+3}(M)=\CC h{i-1}.
+\]
+Indeed the surviving wedges of size $i+1$ on the degree-two
+output must contain both active letters. For $\varepsilon=0$
+the same Tor sequence gives regularity at most two for $C$.
+
+Put $N(x)=(1+(L-1)x)(1-x)^h-(1-x)^{h+2}H_M(x)$.
+This is the Hilbert numerator of $C$ over $\Sym W$.
+Summing the alternating contributions through internal degree
+$i+2$ gives
+\[
+ c_i(C)=(-1)^i[x^{i+2}]\frac{N(x)}{1-x}
+       +\beta_{i+1,i+2}(C)+\varepsilon\CC h{i-1}.
+\]
+Add $L\binom{h-1}{i-1}$ and subtract $\theta_i(e)$.
+The terms with $\gamma,\varepsilon$ contribute
+$-\gamma\binom hi-\varepsilon\binom{h+1}i+
+\varepsilon\binom h{i-1}$. The other terms apart from the linear
+strand give $2t\binom hi-(i+1)\binom{h+1}{i+2}$ by Pascal's identity,
+using $L=h+1+t$ and $T_e-T_{e-1}=(e-1)z(1+z)^{e-2}$.
+This proves \eqref{linear}. Lemma~\ref{star} gives the bound
+when the products are in general position.
+There are no higher ranks since $C$ has a regular linear form.
+\end{proof}
+
+Thus the difference from the square-zero ranks has a particularly
+simple form, which we use in both directions.
+\begin{equation}\label{difference}
+ E_i(I):=[z^i]\frac{\W_I-T_e}{1+z}
+      =r\CC hi-\rk\Phi_i .
+\end{equation}
+
+\subsection{The cutoff}
+\begin{proposition}\label{pairmax}
+For $t\ge1$ and $2I=[0,2L]$ the greatest polynomial at fixed $I$
+for either numerical ring is $\W_I$. It occurs precisely for
+$m=k_0 L+1$, $k_0\ge2$, and every step prime to $m$.
+Every other residue loses strictly in the first Betti number.
+\end{proposition}
+\begin{proof}
+We recall the reduction in a form that also covers the small lengths.
+Always $\B(R)\pre\B(G)$. Indeed the maximal-ideal filtration of
+the local Koszul complex, with wedge degree included, gives the graded
+Koszul complex on the associated graded page. The filtration is
+complete and separated, the complex bounded and the first page
+of homology finite dimensional. Every subsequent differential removes
+equal dimensions in two adjacent total degrees.
+
+Minimality forces $e\le m$ by distinct residues modulo $m$.
+If $m=e$, the nonzero Ap\'ery representatives are precisely the
+other generators. Every expression for one of these generators has
+length one. At a translate by $jm$, the maximum length is $j+1$,
+since replacing two other letters by the generator in their residue
+and copies of $m$ never decreases length. Here the residue-zero
+replacement uses just copies of $m$. Hence the first letter is regular
+on $G$, and both reductions give $T_e$. The case $m=L$ is impossible.
+For full pair sums also $m<L$ is impossible, since offset $L-m$
+can be represented in length $1+b$ by padding a pair, contradicting
+minimality of the last letter. These observations leave $m>L$ in both theorems.
+
+For the moment assume $\gcd I=1$. Put $H=\langle I\rangle$ and
+write $\lambda(B)$ for the shortest length at offset $B\in H$.
+In all two-omission cases
+\begin{equation}\label{lamb}
+ \lceil B/L\rceil\le\lambda(B)\le\lceil B/L\rceil+2 .
+\end{equation}
+To see this, choose a shortest expression using as many copies of
+$L$ as possible. In its internal part no two prefix residues
+modulo $L$ coincide, since the difference could be replaced by
+fewer endpoint letters. A prefix of length at least two with
+retained residue could likewise be expressed with at most one
+internal letter and copies of $L$, contradicting the choice.
+Hence the internal part has length at most three.
+For full pair sums the excess over the ceiling is at most one,
+occurring just at omitted indices. Indeed the sumsets $dI$ are
+full for $d\ge2$. In this case $1\in I$, so the gcd hypothesis
+is automatic.
+
+For $B,B+jm\in H$, $j\ge1$, we have
+$\lambda(B+jm)+jb\ge\lambda(B)$ by \eqref{lamb}.
+Thus in each offset residue modulo $m$ its least member $B\in H$
+gives the Ap\'ery exponent $\lambda(B)m+bB$. At any translate of
+this exponent by a nonnegative multiple of $m$, padding at offset
+$B$ realizes maximal length, since increasing the offset decreases
+the length at fixed exponent. The first letter acts regularly
+on $G$. Write $F=C/(u)$ with $u$ the first endpoint and let $w$
+be the last endpoint. The basis of $F$ consists of $E_B$, $B\in H$,
+with products given by offset addition if lengths add and zero
+otherwise. The cone reduced at the first letter is $F/N$, where
+$N$ is spanned by offsets other than the least ones. Indeed these
+offsets admit a longer word at the same numerical exponent.
+When the length inequality is strict the local reduction has the
+same table, since no other offset realizes the Ap\'ery exponent.
+
+If $w$ acts regularly on $N$, then $\dim_k N/wN=L$.
+Indeed $F$ is finite over $k[w]$ and has rank $L$, one eventual
+string per residue modulo $L$, and $F/N$ has finite length.
+Consequently the Tor sequence and then the Koszul chain dimensions
+over the $h$ internal variables give
+\begin{equation}\label{bridge}
+ \B(G)\pre\B(C)+z\B(N/wN)\pre\W_I.
+\end{equation}
+The first difference is a sum of adjacent cancellations from
+the maps on Tor, and the second is a sum of adjacent differential
+ranks. All uses of regular reduction remove the corresponding
+presentation variable.
+
+If $2I=[0,2L]$, then $H=\N$, $N$ consists of offsets at least
+$m$, and $w$ acts regularly there. Its quotient on $N$ has
+offsets $m,\ldots,m+L-1$. If $m\not\equiv1\bmod L$,
+one of $m,\ldots,m+L-2$ is a multiple of $L$. The letter of
+index one acts nontrivially there, making the bound on the first Betti number
+in \eqref{bridge} strict. At $m=k_0L+1$, $k_0\ge2$, all these
+offsets have the same length $k_0+1$. The internal letters act by zero
+on this quotient and all maps on Tor from $N$ to $F$ vanish
+by degree, since $F$ has regularity at most two. The length
+inequality above is strict, so both rings attain $\W_I$.
+At $m=L+1$ the top Betti number is the socle dimension of the
+reduction, at most $m-1=h+1+t$, strictly below the top entry
+$h+1+2t$ of $\W_I$, by \eqref{difference} at $i=h$.
+\end{proof}
+
+\subsection{An exceptional cutoff}\label{sec:exc}
+For $t=2$, $L\ge7$, the indices have gcd one by cardinality.
+The sumset table shows that for $B>L$ in $H$,
+$\lambda(B+L)=\lambda(B)+1$ except possibly at $B=2L-3$
+for omissions $\{L-3,L-2\}$. Indeed a persistent right-hand
+hole adds one to the ceiling at every translate. A left-hand
+persistent hole is below $L$. The only transient hole in a
+two-term sum above $L$ is the one just specified.
+Since $N$ is supported at offsets at least $m$, \eqref{bridge}
+applies except possibly for this reflected pair with $L<m\le2L-3$.
+
+In that range $H=\N$ and $F/N$ has only degrees zero, one and
+two. The degree-one indices are $1,\ldots,L-4,L-1,L$, and the
+degree-two indices are
+\[
+ L-3,\quad L-2,\quad L+1,\ldots,m-1.
+\]
+Multiplication by a general linear form surjects from degree one
+to degree two. It suffices to take $m=2L-3$, since all other
+matrices discard rows. Use $w+\sum_{j=1}^{L-4}v_j E_j$ and put
+$P_s=[y^s](\sum v_jy^j)^2$. In the rows $L+1,\ldots,2L-4$
+the first $L-4$ columns form the identity plus terms linear in $v$.
+The two remaining columns in these rows have entries $v_{j+1},v_j$
+in row $L+j$, taking absent coefficients as zero. Their entries in
+the two low rows are zero. Eliminating the first block leaves,
+up to sign, the degree-four determinant term
+\[
+ P_{L-2}^2-P_{L-3}P_{L-1}.
+\]
+For even $L$ the monomial $v_{(L-2)/2}^4$ has coefficient one.
+For odd $L=2s+1$, the monomials $v_{s-2}v_s^3$ and
+$v_{s-1}^2v_s^2$ have coefficients $-2$ and $3$. This proves
+nonvanishing in every characteristic.
+
+Write $q=\dim (F/N)_2$. In the Koszul complex take input wedges
+containing the chosen linear form and project to output wedges
+avoiding it. The rank into coefficient degree two at wedge size
+$i$ is at least $q\binom hi$. The extra chain dimensions over the
+square-zero case contribute just $q\binom hi$ to $c_i$ before
+subtracting this rank. Hence $\B(G)\pre T_e$ in this exceptional
+range.
+
+\section{Attainment and rigidity}
+\subsection{Two rows}
+Consider the block in Theorem~\ref{block}. Separate the two
+intervals into rows of lengths $A,B$ with independent row labels,
+forming the scroll ring $D$ (see \cite{eh}) generated by
+$s_1y^j$ for $0\le j\le A$ and $s_2y^j$ for $0\le j\le B$.
+The map $D\to C$ identifies the rows after shifting the second
+by $A+t+1$. Write $J$ for its kernel.
+
+The scroll has polynomial $T_h$ and regularity one.
+Indeed counting monomials at each row count gives Hilbert series
+$(1+(h-1)x)/(1-x)^3$. Use the three parameters given by the
+first endpoint of row one, the last endpoint of row two and the
+difference between the last of row one and the first of row two.
+Modulo them every product of two letters vanishes. For a mixed
+pair transfer offset from the first to the second until an outer
+endpoint is reached. For a pure pair reach an outer endpoint or
+replace an inner endpoint by the other row's inner endpoint.
+The induced free module over the parameters on a unit and $h-1$
+linear lifts surjects, and equality of Hilbert series proves
+freeness. Regular reduction proves the assertion.
+
+For $A=t$, the degree-two intervals of offsets by second-row count
+are $[0,2t]$, $[2t+1,3t+1+B]$ and $[4t+2,4t+2+2B]$.
+Thus $J_2=H_{B-t-1}$, identifying differences at the overlap with
+consecutive monomials, with $H_d=0$ for $d<0$. Multiplication
+into $J_3$ is ordinary binary multiplication in two separate
+summands. Indeed the differences at each total offset join
+second-row counts $1,2$ or $2,3$, and these two differences are
+independent. Since $J$ starts in degree two, the Tor sequence gives
+\[
+ \beta_{i+1,i+2}(C)=(i+1)\CC h{i+2}
+       +\dim\ker(\ext^iW\otimes J_2\to\ext^{i-1}W\otimes J_3).
+\]
+The evaluation map $W\otimes\OO\to\OO(t)\oplus\OO(B)$ on $\PP^1$
+has kernel $\OO(-1)^h$, by the adjacent linear relations in each
+row. The kernel of the induced exterior differential is the
+$i$th exterior power of this kernel, as seen by splitting locally.
+Twist by $B-t-1$ and take global sections. The kernel dimension
+above is $(h-2t-i)_+\binom hi$. Substitution into \eqref{linear}
+gives $\W_I=P_{h,2t}$. Reflection preserves $C$ up to isomorphism.
+
+Suppose now that $A,B\ge t+1$. In any degree the fibers over
+an offset are consecutive row counts, since both ends of their offset intervals
+increase with the count. Differences of adjacent counts span the
+kernel in that fiber. In degree two the two overlaps give
+$H_{A-t-1},H_{B-t-1}$. In degree three the three overlaps give
+$H_{2A-t-1},H_{A+B-t-1},H_{2B-t-1}$, by subtracting consecutive interval
+endpoints. All three are generated by the degree-two differences
+times the two rows, by surjectivity of binary multiplication.
+Thus $C$ has no minimal cubics and regularity at most two.
+Its $\binom{h+1}2-2t$ quadratic equations give
+$[z]\W_I=\binom e2-t<\binom e2=[z]P_{h,2t}$. Together with
+\eqref{bridge} and its equality conditions this proves
+Theorem~\ref{block}.
+
+\subsection{Three points detect separated omissions}
+For two omissions with $r<4$, the $h$th rank in Lemma~\ref{identity}
+is strictly below that in \eqref{answer}. The exceptional cutoff
+also gives strictness. It remains to treat $r=4$ and $\delta\ge2$.
+
+\begin{lemma}\label{rigid}
+Except for $(L,a,c)=(7,2,5)$, every such separated pair satisfies
+$\beta_{h-1,h}(C)=0$.
+\end{lemma}
+\begin{proof}
+First we show that for each triple of interpolation points the
+three mixed products on it are independent in $D=C/\ell C$,
+using again the notation of Section~\ref{sec:products}. Let $g'$ vanish on the other
+$h-2$ points, and put
+\[
+ U=\ker(H_5\xrightarrow{\pi(g'\,\cdot)} k^2).
+\]
+The three interpolation forms and $\ell$ are $g'$ times a basis
+of $U$ by independence of evaluations. Moreover $\ell/g'$ is
+coprime to $g'$ by the pencil argument in Lemma~\ref{test}.
+If a combination of the three products equals $\ell V$ with
+$V\in W$, divisibility forces $V=g'v$ with $v\in U$.
+After dividing by $(g')^2$ it suffices that
+$\Sym^2 U\to H_{10}$ be injective.
+
+Take $g'=y^{a-2}P$. When $\delta=3$ reflect to have $c\le L-3$.
+This is possible outside the excluded triple. Here are
+specializations for the four cases. The last column specifies
+one row to omit in the coefficient matrix of the ten products,
+numbered by the $y$-exponent.
+\begin{equation}\label{ten}
+\begin{array}{c|c|l|c}
+ \delta&P&\text{basis of }U&\text{omit}\\\hline
+ 2&1+y&1,\ y^2-y,\ y^4-y^3,\ y^5&1\\
+ 3&y+y^3&1,\ y^3,\ y^4-y^2,\ y^5&1\\
+ 4&1+y+y^3&1,\ y^2-y,\ y^4,\ y^5-y^3&3\\
+ \ge5&1+y+y^{\delta-2}&1,\ y^2-y,\ y^3,\ y^5&9
+\end{array}
+\end{equation}
+The determinants for lexicographically ordered pairs of basis
+indices are $-1,1,-1,1$ in order, by expansion (also checked in
+\texttt{checks.py}). Thus the open condition holds in all
+characteristics. The exponent in $g'$ never exceeds $h-2$.
+
+Take $i=h-2$ in the Koszul calculation. Columns with square entries
+cannot contribute to a cycle. In any given output wedge the
+complement has size three. Its three mixed products are independent,
+so the coefficient of each pair must vanish separately.
+For a fixed set of $h$ indices the remaining input coefficients
+are indexed by the choice of which one is the coefficient letter.
+The pair equations make them all equal after the usual alternating
+signs. This is exactly the single boundary on that set, proving
+the vanishing.
+\end{proof}
+
+At $i=h-2$ the bound in \eqref{bound} is $h-1>0$ for $r=4$.
+Lemma~\ref{rigid} therefore gives strictness. The exceptional
+list $\{0,1,3,4,6,7\}$ attains the bound by
+Proposition~\ref{periodthree} below and the equality conditions
+in \eqref{bridge}.
+Together with the two-row computation and the cutoff conditions
+this proves Theorem~\ref{two} for $L\ge7$.
+
+\subsection{The four short lengths}
+We give the finite argument for $3\le L\le6$.
+Here $m=e$ gives $T_e$ and $m=L$ is impossible. For $m>L$ set
+$g=\gcd I$, $v=L/g$ and divide all indices by $g$, replacing the
+step by $bg$. The normalized list has at most two omissions.
+Use the offset calculation with $v$ in place of $L$. The cone
+reduction is independent of $b$ by \eqref{lamb}. Admissible
+multiplicities require $\gcd(m,g)=1$ and all such lists are
+minimal at step one since every nonzero index is below $m$.
+
+Every offset $B\ge2v$ occurs and satisfies
+$\lambda(B+v)=\lambda(B)+1$. Indeed in each nonzero residue a
+shortest path to it in the cyclic group has at most three internal
+letters by the prefix argument. Its offset is less than $3v$
+and hence no greater than $B$ in that residue. Pad with copies of
+$v$. A shortest expression of $B+v$ maximizing the number of last
+letters must include that letter by the same length bound on the
+internal part. Residue zero and $v=1$ are immediate.
+
+For $m\ge3L$, $m\in H$ in the normalized notation, and the
+nonleast offsets are $m+H$. The inclusion $N\to F$ factors through
+multiplication by $w$. Indeed divide $E_B$ by shifting to $E_{B-v}$.
+The rule just proved preserves every length comparison in this
+map, so it is module-linear up to shift. Thus the inclusion
+induces zero on Tor, and $\B(G)=\B(C)+z\B(N/wN)$.
+The quotient table uses offsets $m+(H\setminus(v+H))$ and is
+unchanged by $m\mapsto m+L$ by the same shift rule.
+In this range the length inequality is strict and the local ring
+also attains the cone table.
+
+It remains to enumerate $L<m<4L$ with $\gcd(m,g)=1$.
+For each list compute shortest lengths below $m+2v$ by the
+recursion $\lambda(B)=1+\min_{a>0}\lambda(B-a)$ on retained
+normalized indices, with starting value zero at zero and
+infinity at unavailable offsets. Keep the first attainable
+offset in each residue modulo $m$. Multiplication by a letter
+adds its index precisely if the result is retained and lengths
+add. Use these tables in the alternating Koszul differentials.
+Integer column operations with Euclidean division give only unit
+pivots in these cases, certifying the ranks in every field.
+The entire calculation is in \texttt{small.py}. It gives the
+following simultaneous maxima, dropping $c_0$ and the last zero.
+\[
+\begin{array}{c|r|r|c|c}
+ L&\text{tables}&\text{matrices}&(c_1,\ldots,c_h)&
+                  (\text{omissions},m)\\\hline
+ 3&6&12&()&(\{1,2\},10)\\
+ 4&28&84&(2)&(\{1,2\},13)\\
+ 5&84&336&(9,7)&(\{2,3\},16)\\
+ 6&170&850&(13,20,8)&(\{2,4\},19)
+\end{array}
+\]
+They dominate the corresponding ranks of $T_e$.
+The final column gives stable witnesses at
+step one, completing the proof.
+
+\section{Three and four omissions with full pair sums}\label{sec:windows}
+The row calculation explains the exceptional configuration
+at length seven, and gives the second extremizer at the shortest
+length admitting a block.
+
+\begin{proposition}\label{periodthree}
+For $L=3t+1$ retain the indices $3j,3j+1$ with $0\le j\le t$.
+The greatest polynomial at this list is $P_{2t,2t}$ for both rings.
+\end{proposition}
+\begin{proof}
+Every pair sum is $3j+d$ with $0\le j\le2t$, $0\le d\le2$,
+and all occur. Its residue modulo three specifies the row count.
+Thus the quadrics agree with those of the scroll of lengths $t,t$.
+The linear strand, computed from the multiplication table through
+degree two, is $(i+1)\binom{2t}{i+2}$ at position $i+1$.
+Substitute $h=2t$ into \eqref{linear} and apply
+the equality case of \eqref{bridge}.
+\end{proof}
+
+
+\subsection{A finite test independent of length and characteristic}
+We use a finite calculation in the following lemma. We give
+the reduction, matrix sizes and certificate procedure explicitly
+so that the calculation can be repeated with integer arithmetic.
+
+\begin{lemma}\label{window}
+Assume the hypotheses of Theorem~\ref{thresholdfour}. Exclude
+contiguous blocks and the configuration of Proposition~\ref{periodthree}.
+The pencil and rank tests of Lemma~\ref{test} hold with $s=2t$,
+except that we take $s=7$ for \eqref{rare} and its reflections.
+For every list still under consideration,
+$\beta_{h-1,h}(C)=0$.
+\end{lemma}
+\begin{proof}
+Write $H=(a_1,\ldots,a_t)$ for the increasing list of holes.
+For $D$ a binary form of degree $L-d$, set
+\[
+ M_d(D)=\big([y^{a_i-j}]D\big)_{1\le i\le t,\,0\le j\le d}.
+\]
+All tests require full row rank on the indicated matrix $M$.
+The respective generic forms in different tests are independent.
+\begin{enumerate}
+\item Take $M_{t+1}(g)$ with kernel basis $f_1,f_2$.
+Require the $2t+2$ products $y^j f_b$, $0\le j\le t$, to be
+independent. This is precisely coprimality, by homogeneous
+divisibility.
+\item Use $g=D_0q$ with the degrees in Lemma~\ref{test}. Stack
+$M_s(D_0 f_1)$ and $M_s(D_0 f_2)$ for the basis from $M_{t+1}(g)$.
+Require rank $s$. For $s=7$ delete any column at a nonzero
+coefficient of $q$ before testing rank.
+\item For $M_{t+3}(g')$ require the ten unordered products of a
+kernel basis to be independent. This implies the asserted vanishing
+by the proof of Lemma~\ref{rigid}, with $H_5,H_{10}$ replaced by
+$H_{t+3},H_{2t+6}$. The argument there uses exactly three points
+and four residual forms, independently of $t$.
+\end{enumerate}
+The largest product matrix has ten rows and fifteen columns.
+
+Here is the reduction to bounded lists. Only coefficients
+in $[a_i-d,a_i]$ of the freely chosen form $D$ enter a row,
+taking coefficients outside $[0,L-d]$ to be zero. In the second
+test use $D=D_0$, $d=t+1+s$, since the factors $q$ and $f_b$
+access just this same window. Thus $d\le3t+1$ in all tests.
+Cap each distance between consecutive members of
+$(0,a_1,\ldots,a_t,L)$ at $3t+2$. Larger gaps separate disjoint
+sets of coefficients, and changing them simply renames variables.
+The cap preserves the length condition, all exceptions and the
+pair-sum condition. Indeed every offset from $2t$ through $L$
+has $t+1$ disjoint unordered decompositions before deletion.
+At either end it suffices to inspect the missing offsets below
+$2t$ in that orientation.
+
+Reflect to make the inner gaps lexicographically no greater
+than their reverse. For each fixed tuple of inner gaps run the
+two end gaps from $2$ to $3t+2$ in lexicographic order.
+For a given test skip pairs dominating an already certified pair
+of end gaps, with the same test size. Increasing the left and right
+gaps by $a,b$ permits specialization of the free form to its
+old value multiplied by $y^a x^b$ in homogeneous notation.
+Every matrix then has its old entries. This leaves the following
+numbers of checks.
+\[
+\begin{array}{c|rrrr}
+ t&\text{pencil}&s=2t&s=7&\text{ten products}\\ \hline
+ 3&71&71&0&71\\
+ 4&1508&1505&3&1508
+\end{array}
+\]
+
+For each check take integer values of the free coefficients.
+Use a nonzero maximal minor $a$ of $M$ and solve for a kernel
+basis with free coordinates $a$ times the coordinate vectors.
+Fraction-free elimination gives these integral vectors. Record
+the product of $a$ with a maximal minor of the test matrix of
+the required rank, taking zero for failure. Outside primes dividing
+this product the specialization certifies the test. Take gcds of
+successive products. For $p=2,3$ a separate successful test
+over a finite extension permits removing the full $p$-part.
+The two quotient polynomials used are $X^7+X+1$ over $\mathbb F_2$
+and $X^3-X+1$ over $\mathbb F_3$. The calculation checks inverses
+of all nonzero elements. The final gcd is one in every case.
+
+The complete loop is \texttt{windows.py}. It uses $1037$ and
+$22824$ integer specializations, respectively. The choice of
+coefficients affects only the search for a witness. Success
+requires the exact minor and gcd checks for every representative.
+Since the rank conditions are open and the parameter spaces
+irreducible, the tests apply at general points over the algebraic
+closure of every field.
+\end{proof}
+
+\subsection{Shorter lengths}
+Below $3t+1$ there is no contiguous block with full pair sums.
+For completeness these are all nonempty cases for $t=3,4$.
+The middle column counts lists up to reflection. The next gives
+the greatest $(c_1,\ldots,c_h)$, and the last gives all attaining
+omission sets up to reflection, writing one digit per omission.
+\[
+\begin{array}{cc|r|l|l}
+ t&L&\#&\text{ranks}&\text{omissions}\\ \hline
+ 3&8&1&(20,47,39,11)&246\\
+ 3&9&4&(22,68,91,54,12)&247,\ 256\\
+ 4&10&2&(28,88,111,64,14)&2468,\ 3467\\
+ 4&11&12&(35,125,205,184,83,15)&2479,\ 2569,\ 3478\\
+ 4&12&32&(43,181,365,419,281,104,16)&3489
+\end{array}
+\]
+Indeed Proposition~\ref{pairmax} reduces the calculation to
+$m=2L+1$, $b=1$. Enumerate the $t$-subsets of $[2,L-2]$,
+keeping those with all pair sums and one orientation per reflection.
+Use the multiplication tables in Section~\ref{sec:lift}.
+Separate the differentials by total offset and eliminate unit
+entries by integer operations until the remainder is zero.
+In \texttt{short\_dense.py} the $432$ differentials have total
+rank $73355$, with only unit pivots. Reflection is valid because
+the projective rings in $\W_I$ are isomorphic.
+\subsection{A lower bound from one endpoint}
+The test at a point bounds $\rk\Phi_i$ from below. A short
+initial interval of the list can bound the same rank from above.
+We use jets, meaning residues modulo a power of $y$.
+
+\begin{proposition}\label{jet}
+Let $I=A_0\cup[q,L]$ have full pair sums, with $A_0\subset[0,q-1]$
+containing $0,1$. Put $R_q=k[y]/(y^q)$, let $A\subset R_q$ be
+the span of its monomials indexed by $A_0$, and set $d=\dim A-1$.
+For a general $\ell$ as in Section~\ref{sec:products} write
+$\ell$ also for its jet. Put $V'=A/k\ell$ and $J=R_q/\ell A$,
+and let $b_a$ be the rank of the exterior differential using
+multiplication
+\[
+ V'\otimes\ext^{a+1}V'\longrightarrow J\otimes\ext^a V'.
+\]
+Then
+\begin{align}
+ E_i(I)&\ge t\CC hi-\sum_{a=0}^{d-1}b_a\CC{h+1-d}{i-a},
+ \label{jetbound}\\
+ b_a&\le\min\left\{t\CC da,\ d\CC d{a+1}-\CC d{a+2}\right\}.\notag
+\end{align}
+\end{proposition}
+\begin{proof}
+The $n=h+1$ interpolation points give a general member of
+$\PP W$. Indeed their map to $\PP W$ has finite fibers on its
+domain of definition and both dimensions are $n$. A general member
+has $L$ simple roots away from zero and infinity. At every finite
+point a double root imposes two conditions by the terms $1,y$.
+Thus $\ell$ is a unit in $R_q$.
+
+On the degree-two space $Q$ use jets and evaluations at the
+remaining $t$ roots of $\ell$. They give an isomorphism
+\begin{equation}\label{jetdecomp}
+ Q\simeq J\oplus k^t .
+\end{equation}
+Indeed a lift vanishing on all roots is $\ell$ times a form in
+$H_L$. A jet in $\ell A$ forces that form to lie in $W$.
+Both sides have dimension $2t$.
+
+For each scalar evaluation the differential factors through
+contraction by a nonzero linear form on $D_1$, of rank
+$\binom hi$ on wedges of size $i+1$. For the jet part split
+$D_1\to V'$. A letter in the kernel acts by zero in $J$, so
+fixing the wedge of kernel letters leaves the differential
+defining $b_a$. Bounding by the full domain before restriction
+to mixed columns gives the sum in \eqref{jetbound}. The estimate
+on $b_a$ uses the target dimension and the independent boundaries
+on constants. Now use \eqref{difference}.
+\end{proof}
+
+For \eqref{rare} we have $q=8$ and
+$A_0=\{0,1,3,4\}$ or $\{0,1,2,5\}$. Thus $d=3$ and
+$(b_0,b_1,b_2)\le(4,8,3)$. The coefficients of $4(1+z)^2$
+are $4,8,4$. The single unit of difference gives
+\begin{equation}\label{extrajet}
+ E_i(I)\ge\CC{h-2}{i-2}.
+\end{equation}
+
+\subsection{Seven products and a bilinear form}
+\begin{lemma}\label{seven}
+For the two lists in \eqref{rare} and $h\ge8$ we have
+\[
+ E_i(I)=\CC{h-2}{i-2}\quad(1\le i\le h-7),\qquad
+ E_i(I)\le(8-h+i)\CC hi\quad(h-6\le i\le h).
+\]
+\end{lemma}
+\begin{proof}
+The second assertion follows from Lemmas~\ref{star} and
+\ref{window}. Suppose $h-i\ge7$. Put $U=\langle u_1,\ldots,u_h\rangle$
+and let $Q_0$ be the span of $u_0u_j$, $j>0$. It has dimension
+at least seven. Under \eqref{jetdecomp} its jet component has
+dimension at most three, since the other factor varies in $V'$.
+Hence $\dim Q_0=7$, and $Q/Q_0$ is the quotient of $R_8$ by
+$\ell A+u_0 A$, with symbols again denoting jets.
+Projection onto wedges in $U$ gives the entire
+$Q_0\otimes\ext^i U$ from columns with $0$ in their wedge.
+
+Write $P=\langle\ell,u_0\rangle\subset A$ for the plane of jets.
+If $g$ is the degree-$h$ form through the points other than zero
+in the numbering of Section~\ref{sec:products}, then
+\[
+ P=\{a\in A:[y^6](a/g)=[y^7](a/g)=0\}.
+\]
+Indeed the lifts are precisely $gK_g$, with residual degree five
+and $g$ a unit at the origin. Distinguish the point numbered zero
+from the origin of the affine chart.
+Let $\xi$ annihilate $PA$ in $R_8$, spanning its annihilator.
+The pairing $\xi(ab)$ on $A/P$ is generically nonsingular.
+Here are specializations in $R_8$, writing $[j]$ for coefficient
+extraction at $j$.
+\[
+\begin{array}{c|c|c|c|c}
+ A_0&1/g&\text{basis of }P&\xi&\text{basis modulo }P\\\hline
+ 0134&1+y^3+y^5&1,\ y^3-y &[5]+[7]&y,\ y^4\\
+ 0125&1+y+y^6&y^2,\ y^5-1 &[1]+[6]&1,\ y
+\end{array}
+\]
+Each inverse jet is allowed since $h\ge8$. Multiplication gives
+$\dim PA=7$ and the displayed pairing has diagonal zero and
+off-diagonal entries one in both cases. These are open conditions,
+with the same witnesses in every characteristic.
+
+Any two distinct $u_j,u_k$ with $j,k>0$ map to a basis of $A/P$.
+In fact the lifts of these forms together with $\ell,u_0$ vanish
+on $h-2$ common points. After removing their product of linear
+factors the residual forms have degree seven. Hence taking jets
+is injective on this four-dimensional space and identifies it
+with $A$.
+
+Now take a wedge $e_J$ of size $i+1$ in $U$. At least two letters
+of $U$ lie outside $J$. Modulo $Q_0$ their columns give contractions
+of $e_J$ by a basis of the same two-dimensional space of covectors
+on $U$, the pullback of $(A/P)^*$. As $J$ varies, these span
+a space of dimension $\binom hi-\binom{h-2}{i-2}$. Indeed in
+coordinates adapted to the covectors the missing wedges are precisely
+those containing both distinguished indices. Together with the first
+seven dimensions per wedge this proves the reverse of
+\eqref{extrajet} in the asserted range.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thresholdfour}]
+Apply Proposition~\ref{pairmax} throughout. For a block use
+Theorem~\ref{block}, and for the periodic list use
+Proposition~\ref{periodthree}. For all other lists
+Lemma~\ref{window} gives general position or the seven-product
+case of Lemma~\ref{seven}. At $i=h-7$ the exceptional value
+$\binom{h-2}{7}$ is strictly below the block value $\binom h7$
+for the excess. This proves the upper bounds with
+attainment in \eqref{envelopefour}. At $i=h-2$ the vanishing in
+Lemma~\ref{window} loses exactly $h-1$ relative to the block
+by \eqref{linear}. Thus no list with an extra low rank can also
+attain that high rank. When no extra rank occurs, this same loss
+excludes all remaining noncontiguous patterns from equality.
+Reflection preserves $\W_I$, proving the assertion on optimization.
+\end{proof}
+\section{Four omissions and the choice of objective}\label{sec:exchange}
+Keep full pair sums and take $t=4$, $L\ge15$, $h=L-5$.
+The distinction between maximizing ranks and maximizing Betti
+numbers matters even when the set of candidate lists is the same.
+
+\begin{corollary}\label{eachbetti}
+The maximum of $\beta_i$ minus $[z^i]P_{h,8}$ equals
+\[
+ \begin{cases}
+ \binom{h-1}{i-2}&2\le i\le h-8,\\
+ \left(\binom{h-1}8-\binom h7\right)_+ &i=h-7,\\
+ 0&\text{otherwise}.
+ \end{cases}
+\]
+The middle line is positive exactly for $L\ge26$.
+No polynomial maximizes all Betti entries.
+\end{corollary}
+\begin{proof}
+For each exceptional list add the two consecutive rank differences
+from Lemma~\ref{seven}. At $i=h-7$ this gives
+$\binom{h-2}8+\binom{h-2}7-\binom h7$. Its sign is that of
+$(h-7)(h-8)-8h$. All other lists are bounded by the block.
+The exceptional lists win at $\beta_2$ and lose at $\beta_{h-1}$
+by the loss of $h-1$ at $c_{h-2}$.
+\end{proof}
+
+\begin{theorem}\label{crossing}
+The best block maximizes the sum of the Betti numbers through
+$L=23$. From $L=24$ on, both exceptional lists in \eqref{rare}
+strictly beat the block in this sum.
+
+More generally, for each exceptional list there is a unique
+$z_h>0$ at which $\W_I(z_h)=P_{h,8}(z_h)$. The exceptional
+value is larger below $z_h$ and smaller above it. Uniformly
+in the field and the choice of exceptional list,
+\[
+ z_h\sim (h^7/8!)^{1/6}.
+\]
+\end{theorem}
+
+\subsection{Bounding the losses}
+For either exceptional list let $\delta_j$ be the loss in rank
+$h-j$ relative to the block at the respective maxima for the two
+fixed lists. We have $\delta_0=\delta_1=0$ by Lemma~\ref{star}
+and \eqref{linear}, and $\delta_2=h-1$ by Lemma~\ref{window}.
+For $3\le j\le7$ we claim
+\begin{align}
+ \CC hj-\CC{h-2}j+\ind_{j=6}\CC{h-1}5
+ &\le\delta_j\le
+ \min\left\{(h-j+1)\CC{h-1}{j-2},\
+           (8-j)\CC hj-\CC{h-2}j\right\}.
+ \label{lossbounds}
+\end{align}
+
+The jet bound \eqref{extrajet} gives the second upper bound.
+For the first, separate the three runs of retained letters into rows, as in
+Section~\ref{sec:lift}. Their lengths are $1,1,h-3$ or $2,0,h-3$.
+The resulting scroll has polynomial $T_{h-1}$, and its linear
+strand injects into that of $C$ since the kernel has no linear forms.
+Indeed for positive row lengths the endpoint reduction in
+Proposition~\ref{repeat} works with unequal lengths. Put
+the larger row index last. If that row can absorb the whole
+offset, move the zero endpoint of the other row backwards.
+Otherwise fill the last row to its endpoint and move it forwards.
+The Hilbert function is $\binom{n+2}2+(h-1)\binom{n+2}3$ by
+summing the lengths of the offset intervals over row counts.
+A zero length simply adjoins a polynomial variable to the
+two-row case. At $i=h-j$ the block has linear Betti number
+$(i+1)\binom h{i+2}$, by the two-row formula. Subtracting
+$(i+1)\binom{h-1}{i+2}$ gives the asserted bound.
+
+For the lower bound repeat the projection of Lemma~\ref{seven}
+at $i=h-j$. In each output wedge $F$ of $U$ the columns using
+point zero span the $j$-space
+\[
+ B_F=\langle u_0u_a:a\in[1,h]\setminus F\rangle\subset Q_0 .
+\]
+Modulo $Q_0$ the two contractions still contribute
+$\binom hj-\binom{h-2}j$, since at least two letters are available
+outside every input wedge in $U$. The first $j\binom hj$
+dimensions give precisely the block bound, proving the lower
+bound except for the extra term at $j=6$.
+
+\subsection{A second point at distance six from the top}
+Here $j=6$. We show that the projected image inside
+$Q_0\otimes\ext^i U$ gains at least one more dimension for each
+$F$ avoiding $1$. Denote the affine coordinates of the points
+by $\alpha_a$. Let $g_*$ vanish simply at
+points $2,\ldots,h$. Dividing lifts of $\ell,u_0,u_1$ by $g_*$
+gives a basis of the space $U_*$ of sextics $f$ with $g_* f$
+having jet in $A$. This space is independent of $\alpha_0,\alpha_1$.
+
+The kernel of $H_2\otimes U_*\to H_8$ has dimension at most one.
+Here are specializations of $g_*$ modulo $y^8$. For the nine products
+of the given basis elements, each multiplied in turn by $1,y,y^2$,
+omit the indicated product number and coefficient, both numbered
+from zero. The remaining determinant is a unit by expansion.
+\[
+\begin{array}{c|c|c|cc}
+ A_0&g_*&\text{basis of }U_*&\text{product}&\text{coefficient}\\\hline
+ 0134&1+y^4+y^6&y^4,\ y^5+y^3-y,\ y^6-1&7&7\\
+ 0125&1+y^6&y^2,\ y^5,\ y^6-1&8&8
+\end{array}
+\]
+Both are allowed since $h\ge10$. Regarding a tensor as a polynomial
+in two variables, no nonzero kernel element can vanish at
+$(\alpha_0,\alpha_1)$ for general points. Indeed after fixing
+$g_*$ a possible kernel line is fixed too.
+
+Fix $F$ of size $h-6$ avoiding $1$ and put
+\[
+ P_F=y^8(y-\alpha_0)\prod_{a\in F}(y-\alpha_a),\qquad
+ J=F\cup\{1\}.
+\]
+All $v\in P_F(y-\alpha_1)H_1$ belong to $W$ and vanish at the
+points of $J$ and at point zero. Thus $v e_J$ uses only mixed
+columns. All outputs have zero jets and lie in $Q_0$, by
+\eqref{jetdecomp} and $\dim Q_0=7$. Its only output wedge
+avoiding $1$ is $F$, with coefficient $\pm u_1 v$.
+
+If all these coefficients belonged to $B_F$, they could be
+written $u_0 w$ in $Q$ with $w$ vanishing at $F$ and point zero.
+Multiplication by $u_0$ embeds $A/k\ell$ in $R_8/\ell A$ since
+its jet image has dimension three. Thus we may subtract a multiple
+of $\ell$ from $w$ to kill its jet. This puts $w$ in $P_F H_2$.
+Evaluate at the four remaining roots of $\ell$ and cancel $P_F$.
+The four values of
+\[
+ R=(y-\alpha_1)u_1/u_0
+\]
+would take $H_1$ into $H_2$ by multiplication. Here $u_0$ is
+nonzero at the four roots by the coprime pencil in Lemma~\ref{test}.
+The values of $R$ would therefore agree with a linear polynomial
+$c$, since both $R$ and $yR$ interpolate in degree two at four
+distinct points. Consequently
+\[
+ (y-\alpha_0)(y-\alpha_1)u_1-(y-\alpha_0)c u_0=d_2\ell
+ \qquad(d_2\in H_2),
+\]
+since the left side vanishes at all roots of $\ell$, including
+point zero. Dividing by $g_*$ gives a nonzero tensor in the
+kernel just studied. Evaluate its quadratic coefficients at
+$\alpha_0$ and its sextics at $\alpha_1$. The first two
+coefficients vanish, as does the third sextic $\ell/g_*$.
+This is a contradiction. Hence some $v$ contributes a new
+direction at $F$. These contributions are independent modulo
+the $B_F$ by projection onto wedges avoiding $1$. There are
+$\binom{h-1}5$ such wedges, proving \eqref{lossbounds}.
+
+\begin{proof}[Proof of Theorem~\ref{crossing}]
+The gain divided by $1+z$ is exactly
+\begin{equation}\label{onechange}
+ \frac{\W_I-P_{h,8}}{1+z}
+ =\sum_{j=8}^{h-2}\CC{h-2}j z^{h-j}
+   -\sum_{j=2}^7\delta_j z^{h-j}.
+\end{equation}
+At $z=1$ write $G_h$ for the first sum and $D_h$ for the
+second. For $10\le h\le16$ the single loss
+$\delta_7=\binom h7-\binom{h-2}7$ already exceeds $G_h$.
+For the next three values sum \eqref{lossbounds} and include
+$\delta_2=h-1$.
+\[
+\begin{array}{c|r|r|r}
+ h&G_h&\text{lower bound on }D_h&\text{upper bound on }D_h\\\hline
+ 17&16384&29193&41976\\
+ 18&39203&42841&61353\\
+ 19&89846&61507&87840
+\end{array}
+\]
+For $h\ge20$ use the jet bound alone. The gain at $z=1$ is
+at least $2^{h-2}-\sum_{j=0}^7(8-j)\binom hj$. This is $34224$
+at $h=20$ and stays positive since each subtracted term grows
+by a factor less than two. This proves the assertion on sums.
+
+Divide \eqref{onechange} by $z^{h-7}$. The first sum decreases
+strictly from infinity to zero and the subtracted sum is positive
+and nondecreasing. For the asymptotic, take $z=c h^{7/6}$ with
+fixed $c>0$. In the first sum successive terms starting with
+$j=8$ have ratio at most $h/z$. Thus its leading term is
+asymptotic to $h^8 z^{h-8}/8!$. In the second the leading term
+is $(h-1)z^{h-2}$ since $\delta_j=O(h^{j-1})$ by
+\eqref{lossbounds}. Their ratio tends to $1/(8!c^6)$.
+Taking fixed $c$ on either side of $(8!)^{-1/6}$ proves the
+claim with constants independent of the field.
+\end{proof}
+\section{Counting equations by separating the ends}\label{sec:equations}
+For a finite set $A$ of integers let $\nu(A)$ count the classes
+of unordered triples from $A$, with repetition, under replacement
+of any pair by another pair of equal sum. This amounts to computing
+the dimension in degree three after imposing just the quadratic
+relations. Indeed at each total offset the differences along a
+spanning tree in each component form a basis for the relations
+generated by the quadrics. This works over every field.
+
+If $2I=[0,2L]$, the projective ideal has
+$\binom{e+1}2-(2L+1)$ quadrics, $\nu(I)-(3L+1)$ minimal
+cubics and no generators of higher degree by the regularity
+argument in Section~\ref{sec:lift}. Thus
+\begin{equation}\label{cubic}
+ [z]\W_I-\CC e2=\nu(I)-(3L+1)-t .
+\end{equation}
+For $L\ge3t+2$ the subtracted term $\binom e2$ is precisely
+$[z]P_{h,2t}$.
+
+\begin{lemma}\label{twoends}
+Let $2A=[0,q-1]$, $2B=[0,q'-1]$ and
+\[
+ I=A\cup[q,L-q']\cup(L-B)
+\]
+with nonempty middle interval and full pair sums. Then
+\[
+ \nu(I)-(3L+1)\ge \nu(A)-q+\nu(B)-q'.
+\]
+If $I=A\cup[q,L]$, $1\in A$, $L\ge2q-1$, then all pair sums
+occur and $\nu(I)-(3L+1)=\nu(A)-q$.
+\end{lemma}
+\begin{proof}
+Pairs from $A$ cannot acquire a letter outside $A$ by replacement.
+The analogous assertion holds at the other end. Triples with a
+middle letter cover $[q,3L-q']$ by the pair-sum hypothesis.
+Counting these three disjoint collections of classes proves the
+inequality.
+
+In the one-ended case call $[q,L]$ high. The intervals of pair
+sums contain $[0,q-1]$, $[q,L]$ and $[2q,2L]$. We show that
+triples with at least one high letter are connected at each fixed
+sum $s$. Up to $L$ absorb the other letters into a high one and
+leave zeros. For $s>L$, a high and a low letter can either be
+combined into a high letter and zero or replaced by two high
+letters, since their sum is at most $L$ or at least $2q$.
+Starting with one high letter, this gives at least two, using a
+second move if necessary.
+
+Triples with two high letters and a zero are connected at fixed
+sum, as are triples with three high letters by unit transfers.
+With exactly two high letters, apply the preceding move to the
+low letter, reaching one of these two classes. Where both classes
+occur, $3q\le s\le2L$. If $L\ge2q$, take three high letters with
+two summing to $\max(2q,s-L)\le L$ and create a zero.
+If $L=2q-1$, the triple $(1,L,s-2q)$ joins the classes by pairing
+the first letter with either of the others. Thus there is one
+additional class at each $s\in[q,3L]$, which proves equality.
+\end{proof}
+
+\begin{lemma}\label{digits}
+Let $2A=[0,q-1]$, $2B=[0,q'-1]$. Then
+\[
+ 2(A+qB)=[0,qq'-1],\qquad \nu(A+qB)=\nu(A)\nu(B).
+\]
+\end{lemma}
+\begin{proof}
+A pair has no carry between digits. Each move therefore projects
+to moves in the two digits. Conversely one can perform a pair
+move in either digit alone, and swapping any two entries of one
+digit is allowed. Thus the matchings between digits impose no
+further constraint on the classes.
+\end{proof}
+
+\begin{proposition}\label{ternary}
+For $d\ge2$ take the numbers with $d$ ternary digits in $\{0,1\}$
+as $A$, put $q=3^d$, $t=q-2^d$, and let $I=A\cup[q,L]$.
+At every $L\ge3t+2$,
+\[
+ [z](\W_I-P_{h,2t})=4^d-2\cdot3^d+2^d .
+\]
+\end{proposition}
+\begin{proof}
+Here $L\ge2q-1$ and $\nu(A)=4^d$ by Lemma~\ref{digits}.
+Use Lemma~\ref{twoends} and \eqref{cubic}.
+\end{proof}
+At $d=2$ the omissions are $\{2,5,6,7,8\}$. At $L=17$ we obtain
+exactly $80$ equations against $78$ for the best block.
+
+\begin{proof}[Proof of Theorem~\ref{thresholdfive}]
+For one omission full pair sums force a block as in
+Theorem~\ref{block}. For two use Theorem~\ref{two} and for three
+and four use Theorem~\ref{thresholdfour}. Now write
+$t=4a+1+x$ with $a\ge1$, $0\le x\le3$. Set
+\[
+ A=[0,a]+(2a+1)\{0,1\},\quad q=6a+3,\qquad
+ B=[0,x],\quad q'=2x+1 .
+\]
+Use the two-ended list of Lemma~\ref{twoends}. It omits
+$q-2(a+1)+q'-(x+1)=t$ indices.
+The middle interval has length $L-q-q'+1\ge6a+x+2$
+in number of terms. Adding $A$ to it gives the interval from
+$q$ to $L-q'+3a+1\ge2q-1$ since consecutive translates overlap.
+After reflection the analogous interval from $q'$ reaches at
+least $2q'-1$ since $L-q+x\ge 2q'-1$. The middle pair sums
+join these intervals, and the two extreme intervals are filled
+by $2A,2B$ in their respective orientations.
+
+Triples in $[0,a]$ of a fixed sum are connected by unit transfers.
+Thus $\nu(A)=4(3a+1)$ and $\nu(B)=3x+1$ by Lemma~\ref{digits}.
+The excess in \eqref{cubic} is at least
+\[
+ 4(3a+1)-(6a+3)+(3x+1)-(2x+1)-t=2a .
+\]
+Proposition~\ref{pairmax} realizes this bound or better for both rings.
+\end{proof}
+\section{Linear sections and products in higher dimension}\label{sec:projection}
+The same exterior map governs projections beyond curves.
+We give a bound for a linear section and two constructions
+that preserve different parts of the extremal problem.
+
+\subsection{A bound from an ordered set of points}
+Let $B$ be a geometrically integral standard graded Cohen--Macaulay
+algebra of dimension $d$ with Hilbert series
+$(1+(V-1)x)/(1-x)^d$. Let $A\subset B$ be generated by a subspace
+of $B_1$ of codimension $t>0$, with $B$ finite over $A$.
+Assume $B/A$ is Cohen--Macaulay with Hilbert series
+$tx/(1-x)^{d-r}$, $2\le r\le d$. Put $p=V-t-1\ge1$.
+In the following theorem $r$ denotes a support codimension.
+
+\begin{theorem}\label{sectionflag}
+Cut by $d-1$ general linear forms $Y$ from $A_1$ and put
+$D=A/(Y)A$. Over an algebraic closure one can choose $p+1$
+points of this section giving an interpolation basis
+$u_0,\ldots,u_p$ of $D_1$. The kernel $Q$ of evaluation in
+degree two has dimension $rt$. Define $\Phi_i$ on mixed columns
+as in Section~\ref{sec:products}. For $1\le i\le p$ put
+\[
+ R_i=\sum_{\substack{F\subset\{0,\ldots,p\}\\ |F|=i}}
+ \dim\langle u_j u_a: j<\min F,\quad a\notin F\cup\{j\}\rangle .
+\]
+Then $\rk\Phi_i\ge R_i$ for every ordering and
+\begin{align}
+ c_i(A)+V\CC{p-1}{i-1}-\theta_i(p+2)
+ &\le 2t\CC pi+t\left(\CC{p+r-1}{i+1}-\CC{p+1}{i+1}\right)
+       -\rk\Phi_i .\label{sectineq}
+\end{align}
+Equality in \eqref{sectineq} holds for $r=2$.
+\end{theorem}
+\begin{proof}
+Extend the field. The finite projection is an isomorphism
+off the support of $B/A$. The general section avoids this support
+and the singular locus of $\operatorname{Proj} B$, since both
+have dimension at most $d-2$. There it is reduced. Indeed on
+the remaining smooth open set the projection is an immersion.
+For a fixed point the $d-1$ forms must vanish there, and dependence
+of their differentials imposes at least one further condition
+since the hyperplanes span the cotangent space. Varying the
+point adds only $d-1$ dimensions. The section is finite by
+base point freeness and successive general cuts.
+The forms are regular on $B$. Thus $B/(Y)B$ has dimension one
+and depth one, so evaluation on its projective points detects
+every linear form. Since $D_1$ embeds there and has dimension
+$p+1$, we may select the indicated points.
+
+First kill just $d-r$ forms. They are regular on $B$ and
+$B/A$, hence also on $A$, and the exact sequence survives with
+quotient $k(-1)^t$. The remaining $r-1$ forms are regular on
+the reduced $B$. The Koszul sequence for these forms now shows
+that $D$ maps to $B/(Y)B$ with kernel $k(-2)^{t(r-1)}$ and
+cokernel $k(-1)^t$. Thus $\dim D_2=p+1+rt$.
+For the first of the remaining forms regularity on the reduced
+$A$ still holds.
+
+In fact $H_j(Y;A)=k(-j-2)^{t\binom{r-1}{j+1}}$ for $j>0$
+by the same exact sequence. In the iterated Koszul calculation,
+wedging with $b$ more letters gives internal degree $j+b+2$.
+Thus only the row of $D$ can contribute to the linear strand, giving
+\[
+ \beta_{i+1,i+2}(A)\le (i+1)\CC{p+1}{i+2}-\rk\Phi_i
+\]
+by the square columns. For $r=2$ all cuts are regular on $A$.
+The exact sequence after the first $d-r$ cuts gives regularity
+at most two, since reducing $B$ further by $r$ parameters from
+$A_1$ leaves only degrees zero and one. Hence
+\[
+ c_i(A)=\beta_{i+1,i+2}(A)+(-1)^i[x^{i+2}]
+ \frac{(1+(V-1)x)(1-x)^p-tx(1-x)^{p+r}}{1-x}.
+\]
+This is the same alternating sum as in Lemma~\ref{identity}.
+For $r=2$ its simplification is \eqref{linear} with $h=p$, $L=V$.
+Subtract the $r=2$ expression to obtain \eqref{sectineq} in general.
+
+Finally order the output wedges lexicographically. In a column
+$u_a e_{F\cup\{j\}}$ with $j<\min F$, the largest output wedge is
+$F$ if $u_j u_a\ne0$. Choose independent leading entries for each
+$F$. Triangularity proves $\rk\Phi_i\ge R_i$.
+\end{proof}
+
+Keeping just $j=0$ recovers the single-point estimate of
+Lemma~\ref{star}. The additional terms use the same section
+even when the products through one point have small span.
+
+\subsection{Repeating the rows}
+For $a\ge1$ let $A_a(I)$ be the algebra generated by
+$s_j y^b$, $1\le j\le a$, $b\in I$, each in degree one.
+It has dimension $a+1$. Put $\kappa_I=\nu(I)-(3L+1)$.
+\begin{proposition}\label{repeat}
+For $2I=[0,2L]$,
+\[
+ \beta_1(A_a(I))=\CC{ae+1}2-(2L+1)\CC{a+1}2+
+                   \kappa_I\CC{a+2}3 .
+\]
+Thus for fixed $L,t$ the order of the numbers of equations
+is independent of $a$, and the first failure of the block bound
+for equations occurs at five omissions in every dimension $a+1$.
+\end{proposition}
+\begin{proof}
+The full scroll has Hilbert function
+$(nL+1)\binom{n+a-1}{a-1}$ and is Cohen--Macaulay.
+For a direct verification, take the first endpoint of the first
+row, the last endpoint of the last row, and the $a-1$ differences
+joining the last endpoint of a row to the first of the next.
+Modulo these forms every quadratic word vanishes. For offset at
+most $L$ put all the offset on one letter and move the other,
+of offset zero, to the preceding row by the endpoint relation.
+The new sum is at least $L$. For such a sum make a last endpoint
+and move it forward. To see termination, in the low case always
+move the smaller row index back and in the high case move the
+larger one forward, redistributing the offset within the pair.
+The indices separate until an outer endpoint kills the word.
+The Hilbert series $(1+(aL-1)x)/(1-x)^{a+1}$ now proves freeness
+over the parameters on a unit and $aL-1$ linear lifts.
+
+The full scroll agrees with $A_a(I)$ from degree two on,
+so the quotient is $k(-1)^{at}$. The same regularity argument
+as above excludes generators beyond degree three. Counting pairs
+gives the first two terms. In degree three pair moves preserve
+the multiset of row labels, and one can swap any two labels.
+Thus each multiset gives the same $\kappa_I$ additional equations.
+Use \eqref{cubic} and Theorem~\ref{thresholdfive}.
+\end{proof}
+
+\subsection{Preserving the conflict between ranks}
+Take $a$ lists $I_j$ with common $t,L$ and full pair sums.
+We use a special case of gluing \cite{gs}. In the tensor product
+of their projective rings identify the
+monomials $s_j^{L+1}y_j^L$ in the separate rows, one at a time.
+Call the result $X$.
+\begin{corollary}\label{joined}
+The algebra $X$ is a semigroup domain of dimension $a+1$ and
+\[
+ \B(X)=(1+z)^{a-1}\prod_{j=1}^a\left(\W_{I_j}-Lz(1+z)^h\right).
+\]
+For $t=2,3$ and $L\ge3t+1$, or $t=4$ and $13\le L\le14$,
+a greatest polynomial is obtained by using the best block in
+every factor. For $t=4$ and $L\ge15$ there is no greatest
+polynomial in any of these dimensions. At most $\binom{a+2}2$
+products suffice for every nondecreasing objective on the ranks.
+\end{corollary}
+\begin{proof}
+In each lattice the common vector $(L+1,L)$ is primitive,
+and the letters span the lattice since $1\in I_j$. The quotient
+lattice after the identifications is free of rank $a+1$.
+At each step two monomials with the same image differ in their
+two exponent vectors by opposite multiples of the common vector.
+For a difference of $b$ copies, factor out the monomial built
+from the smaller exponent on each side. What remains is the
+difference of the $b$th powers of the two identified monomials.
+This proves the assertion on the kernel at each step and identifies
+the quotient with a semigroup domain. Each binomial is regular
+and has degree $L+1$. Tensoring resolutions and taking the minimal
+mapping cones gives the formula.
+
+Multiplication by a nonnegative polynomial preserves the rank
+order. By Proposition~\ref{pairmax}, comparison of single factors
+uses exactly the differences of their $\W_I$. Thus for four
+omissions only the three choices in Theorem~\ref{thresholdfour}
+are needed up to permutation. In the exceptional range the two
+nonblock choices agree with the block at $c_1$ and gain one at
+$c_2$. At the other end they agree at $c_h,c_{h-1}$ and lose
+$h-1$ at $c_{h-2}$ by Lemma~\ref{window}
+and the square-column formula.
+Indeed at $i=h-1$ the linear strand is zero by
+Lemma~\ref{star}, and at $i=h$ there are no mixed columns.
+Replacing a block factor by either exceptional one therefore
+increases the first differing low rank and decreases the first
+differing high rank. This follows by multiplying the difference
+after division by $1+z$ by the other factors, which have positive
+constant and leading coefficients of fixed degrees.
+Only the all-block choice maximizes the first differing high rank
+among these products, and it loses at the low rank.
+\end{proof}
+\section*{Reproducibility and declarations}
+This paper is a reading edition of the corresponding sections of
+\emph{Extremal syzygies of numerical semigroups}. The proofs of
+the short tables and Lemma~\ref{window} use integer computations.
+In the accompanying source bundle run the following commands in
+\texttt{checks} with Python 3.11 and the standard library.
+\begin{verbatim}
+python3 -B small.py
+python3 -B windows.py
+python3 -B short_dense.py
+\end{verbatim}
+The programs \texttt{checks.py}, \texttt{products.py} and
+\texttt{exchange.py} give additional tests of the determinants,
+the numerical examples and the change of optimum in
+Theorem~\ref{crossing}.
+The new results have no Lean verification.
+
+\smallskip\noindent\emph{AI Declaration.}
+OpenAI Codex (GPT-6) developed the mathematical arguments,
+computational proofs, examples and exposition for this extension
+under the author's direction. The author selected the questions
+and supervised the investigation, revision and simplification of
+the proofs. The author has not independently verified every step
+without AI assistance and remains responsible for the work.
+The longer manuscript records the contributions to earlier stages
+of the numerical semigroup project.
+
+\smallskip\noindent\emph{Funding.} This research received no external funding.\\
+\emph{Conflicts of interest.} The author declares no conflicts of interest.
+\begin{thebibliography}{99}
+\bibitem{r4} G. Caviglia, A. Moscariello and A. Sammartano,
+\emph{Bounds for syzygies of monomial curves},
+Proc. Amer. Math. Soc. \textbf{152} (2024), 3665--3678.
+\href{https://arxiv.org/abs/2307.05770v2}{arXiv:2307.05770v2}.
+\bibitem{eh} D. Eisenbud and J. Harris, \emph{On varieties of minimal degree (a centennial account)}, in \emph{Algebraic Geometry, Bowdoin, 1985}, Proc. Sympos. Pure Math. \textbf{46}, Part 1, Amer. Math. Soc., 1987, 3--13.
+\bibitem{r7} P. Gimenez, I. Sengupta and H. Srinivasan,
+\emph{Minimal graded free resolutions for monomial curves defined by arithmetic
+sequences}, J. Algebra \textbf{388} (2013), 294--310.
+\href{https://arxiv.org/abs/1108.3203v1}{arXiv:1108.3203v1}.
+\bibitem{gs} P. Gimenez and H. Srinivasan,
+\emph{The structure of the minimal free resolution of semigroup rings obtained
+by gluing}, J. Pure Appl. Algebra \textbf{223} (2019), 1411--1426.
+\bibitem{r9} J. Herzog and D. I. Stamate, \emph{On the defining equations of the
+tangent cone of a numerical semigroup ring}, J. Algebra \textbf{418} (2014), 8--28.
+\href{https://arxiv.org/abs/1308.4644v3}{arXiv:1308.4644v3}.
+\bibitem{r14} A. Moscariello and A. Sammartano,
+\emph{Open problems on relations of numerical semigroups}, in
+\emph{Recent Progress in Ring and Factorization Theory}, Springer Proc. Math. Stat.
+\textbf{477}, Springer, Cham, 2025, 365--380.
+\href{https://arxiv.org/abs/2406.00790v1}{arXiv:2406.00790v1}.
+\end{thebibliography}
+\end{document}
