@@ -1,0 +1,7 @@
+4 rank: (5, (5, 0, 0)) Betti: (5, (5, 0, 0)) mixed: (5, (5, 0, 0))
+5 rank: (12, (24, 1, 0, 0, 0)) Betti: (13, (27, 1, 0, 0, 0)) mixed: (14, (28, 2, 0, 0, 0))
+6 rank: (15, (42, 0, 0)) Betti: (16, (46, 0, 0)) mixed: (16, (46, 0, 0))
+7 rank: (23, (89, 0, 0)) Betti: (26, (111, 8, 0)) mixed: (27, (117, 8, 0))
+8 rank: (38, (210, 8, 0)) Betti: (40, (226, 54, 0)) mixed: (43, (258, 62, 0))
+9 rank: (50, (350, 26, 0)) Betti: (59, (444, 232, 8)) mixed: (63, (506, 276, 12))
+Differences, interval tests and sharp witnesses checked through v=80.

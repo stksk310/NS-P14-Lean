@@ -1,0 +1,4 @@
+Multiplicity estimates: harmonic sums to 99, ranks and expansion to r=31.
+Endpoint inequalities: h=1..100, t=2..164 and interior block sizes.
+3324 signed arithmetic and interior-deletion differentials over F_2, F_3 and F_5.
+Minimal gaps, quantile differences and interval tests through v=70.

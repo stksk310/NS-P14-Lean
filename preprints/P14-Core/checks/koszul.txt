@@ -1,0 +1,11 @@
+(12, 13, 15, 16) cone Betti (1, 6, 9, 4, 0) target (1, 7, 14, 11, 3, 0) first map rank 2
+(10, 11, 13, 14) cone Betti (1, 7, 9, 3, 0) target (1, 9, 16, 9, 1, 0) first map rank 4
+(9, 10, 12, 13) cone Betti (1, 8, 12, 5, 0) target (1, 10, 20, 15, 4, 0) first map rank 5
+Direct Koszul chains over F_2
+arithmetic witnesses = 21
+distinct comparisons = 3649
+nonregular source cones = 65
+proper embedding-dimension drop = 3563
+proper inclusions at equal embedding dimension = 10
+top maps with nonzero image = 1492
+top maps with nonzero kernel = 7146

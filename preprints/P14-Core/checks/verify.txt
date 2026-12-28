@@ -1,0 +1,6 @@
+NS-P14-Core.pdf clean build. Byte-identical: True
+NS-P14-Endpoints.pdf clean build. Byte-identical: True
+estimates: output matches
+endpoints: output matches
+koszul: output matches
+examples: output matches
