@@ -1,0 +1,4 @@
+Direct check of all 63 listed constructions for 2 <= v <= 8, both rings over F_2.
+Verified every triple for v = 9 on directly constructed rings over F_2.
+Verified every triple for v = 10 on directly constructed rings over F_2.
+Checked 56 sharp or terminal examples by ring over F_2 for 5 <= v <= 8.

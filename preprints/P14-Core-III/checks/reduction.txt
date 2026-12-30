@@ -1,0 +1,6 @@
+1418648 interior bounds through v=50, including sharp rank, Betti and weighted margins for v>=5.
+1440 edge matrices and 264 restored maps in degrees r,r+1 through v=10 over F_2, F_3 and F_5.
+5976 subspace rank checks through v=7 in the two guaranteed degree ranges.
+1012 integer minor identities through v=10, with polynomial independence over F_2, F_3 and F_5.
+9506 scalar bounds for 3<=h<=100, 4<=t<=100.
+8019 residue sets for the endpoint refinements through v=13.

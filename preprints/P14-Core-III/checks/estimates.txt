@@ -1,0 +1,4 @@
+Multiplicity estimates: square estimate to j=300, tail to p=99, ranks and expansion to r=31.
+Residue bounds and increments for h=1..100, t=2..164. One-omission blocks for h=1..100.
+3324 signed arithmetic and interior-deletion differentials over F_2, F_3 and F_5.
+Minimal gaps, quantile differences and interval tests through v=70.

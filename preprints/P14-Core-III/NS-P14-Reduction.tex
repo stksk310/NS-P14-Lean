@@ -1,0 +1,890 @@
+\documentclass[11pt,reqno]{amsart}
+\pdfcompresslevel=9
+\pdfobjcompresslevel=3
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
+\usepackage[a4paper,textwidth=158mm,textheight=240mm,centering]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\C}[2]{\binom{#1}{#2}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\N}{\mathbb N}
+\emergencystretch=1.5em
+\raggedbottom
+\newtheorem{lemma}{Lemma}
+\newcommand{\ex}{\bigwedge}
+\newcommand{\gap}{\Delta}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\soc}{\operatorname{soc}}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+\begin{document}
+\title[Reduction with prescribed endpoints]{Reduction to two lists of syzygy gaps\\ with both endpoints retained}
+\author{Keisuke Sato}
+\date{NS-P14 \(\cdot\) Core III \(\cdot\) proof appendix}
+\begin{abstract}
+We give the reduction used in the supplement on simultaneous bounds.
+We require only the companion paper and standard results on graded
+algebras. For an edge deletion, adjoining a single exterior letter
+reduces a rank problem to independence of Toeplitz minors. With several
+omissions we use a common increment estimate for the higher ranks.
+\end{abstract}
+\maketitle
+
+\section{The reduction}
+We use the notation and results of \cite{core}. Fix a field and one
+choice of ring (local ring or tangent cone). The minimal generators
+are drawn from a progression of step $b$ starting at the multiplicity
+$m$. Require both endpoints, allow all other parameters to vary, and
+fix the effective length $v\ge4$. Suppose the embedding dimension
+$e$ is at most $v$. Put $q=v-2$, $a_i=\binom qi$, $H_i=q\ind_{i=q-1}
++2\ind_{i=q}$ and $D=v-((m-1)\bmod v)$. With $U_d$ from
+\cite[(1.2)]{core}, for $1\le i<v$ write
+\begin{align*}
+ r_i(d)&=\min\{da_i,(v-d)a_{i-1}\},\\
+ I_d(i)&=U_d(i)+r_i(d)-H_i,\\
+ J_d(i)&=U_d(i)+r_i(d-1)-\ind_{i=q}\quad(d\ge2).
+\end{align*}
+The rank gap is $\gap_i=U_D(i)-E_i$, where
+$E_i=c_i(X_S)-\theta_i(v)$.
+
+\begin{theorem}\label{list}
+Every gap vector dominates an entry in
+\[
+ I_1,\ldots,I_{v-1},\qquad J_2,\ldots,J_{q-2},
+\]
+with no $J$ for $q<4$. At $v=5$ add $X_1=(3,14,15,4)$ and $X_2=(4,9,11,3)$.
+Each entry occurs for both rings at once with step one.
+\end{theorem}
+
+We reprove the part of \cite[Theorem 1.4(2)]{prior} needed for feasibility,
+retaining some of its arguments.
+
+For $m=v+1$ the multiplicity estimate \cite[Proposition 4.1]{core}
+gives $E_i\le a_{i-1}$, also immediate for $e=2$. Thus
+$\gap_i\ge(v-1)a_{i-1}=I_1(i)+H_i$. Otherwise the progression has
+length $v<m-1$. If its retained indices have gcd $g>1$, the shorter
+progression of step $gb$ has length $v/g\le v-2$. Hence the companion
+comparison gives $c_i(X_S)\le\theta_i(v-1)$. This implies
+$\gap\ge I_D$, since
+\begin{equation}\label{base}
+ \theta_i(v)-\theta_i(v-1)=(v-1)\binom{v-3}{i-1},\quad
+ r_i(D)\le i a_i=(v-2)\binom{v-3}{i-1}.
+\end{equation}
+
+We can therefore assume the indices generate the residue group modulo
+$v$. Put $Y$ equal to the internal indices, $h=|Y|=e-2$ and
+$t=v-h-1$. Section~\ref{one} treats $t=1$. Sections~\ref{tools}--\ref{more}
+show $\gap\ge I_D$ for $t\ge2$ apart from the two additional vectors.
+For these upper bounds on source ranks we may use the cone, by
+\cite[Lemma 2.1]{core}.
+
+To see why this suffices, $I_v\ge I_{v-1}$ by substitution, and
+for $d\ge2$
+\[
+ J_d(i)-I_d(i)=H_i-\ind_{i=q}+
+ \begin{cases}
+ a_{i-1}&i<d-1,\\
+ 0&i=d-1,\\
+ -a_i&i\ge d .
+ \end{cases}
+\]
+In particular $J_d\ge I_d$ for $d\ge q-1$. The single deletions
+realizing $I_d,J_d$ use $m=3v+1-d$ and omit $m+2,m+1$, respectively,
+from $[m,m+v]$. The extra rows use $m=15,14$, respectively, and
+omit $m+2,m+3$. All these examples have gcd one, and $m>v$
+guarantees minimality of all the retained generators.
+
+\section{One omission}\label{one}
+Use $F,N,Q,w,b_i$ as in \cite[Section 6]{core}, with $a$ the missing
+index. Both source rings have the same ranks and $E_{q+1}=0$.
+
+\subsection{An edge}
+For $a=1,v-1$ the inequality $E_i\le\ind_{i=q}-b_i$ is an equality.
+Indeed $w$ acts regularly on $N,F$ and $N/wN\to F/wF$ is zero by
+offsets, since the latter quotient ends at most at $v+1<m$.
+Thus the maps on Tor vanish by regular reduction on both sides.
+
+At $D=1$ the three consecutive degrees of $N/wN$ have dimensions
+$1,q,1$. The first multiplication identifies the letters with the
+middle degree and the second is the perfect pairing of letters summing
+to $v+1$ or $v-1$, respectively. Thus for $1\le i\le q$,
+$b_i=\binom qi+\binom q{i-1}$, giving $\gap\ge I_1$.
+For $D\ge2$ we prove $\gap=J_D$. By the length rule in the companion
+paper the shifts from $m$ in the two degrees and the available letters are
+\[
+\begin{array}{c|ccc}
+ a&x\text{ (low)}&y\text{ (high)}&\text{letters}\\\hline
+ 1 &[0,D-1]\setminus\{1\}&[D,v-1]\cup\{v+1\}&[2,v-1]\\
+ v-1 &[0,D-1]\setminus\{D-2\}&\{D-2\}\cup[D,v-1]&[1,v-2].
+\end{array}
+\]
+The entry in row $y$, column $x$ is the letter $y-x$ if available,
+zero otherwise. Put $r=D-1$, $s=v+1-D$. Reindex the first row of
+the table by $x,v+1-y$ and reverse the letters. Reindex the second
+by $D-1-x,y-D+2$. In both arrays the two index sets become
+$P_r,P_s$ where $P_n=\{0,2,\ldots,n\}$ excludes $1$.
+The entry at $(a',b')$ is the letter $a'+b'$ in $[2,v-1]$ or zero.
+The next lemma gives $b_i=r_i(D-1)$.
+
+The next observation applies to any bilinear map. Let $U\otimes V\to W$ be bilinear,
+$d=\dim V$, with Koszul maps $\delta_i$ as in \cite[Section 2]{core}.
+
+\begin{lemma}\label{proj}
+Suppose the $d$-rowed minors in the companion minor test are
+linearly independent. Then $\operatorname{im}\delta_{d+1}$
+contains no nonzero simple tensor. If $0\ne u\in U$ satisfies
+$uV\subseteq kw$, the induced map for $U/ku$ and $W/kw$ is
+injective in degree $d$.
+\end{lemma}
+\begin{proof}
+Let $f_1,\ldots,f_d$ denote the columns obtained by pairing
+multiplication with a formal covector $y$ on $W$. Pair an image
+$w\otimes Z$ with $y$ and contract by all $d$ columns. This gives
+\[
+ y(w)\langle f_1\wedge\cdots\wedge f_d,Z\rangle=0,
+\]
+since each term contracts twice by the same column. If $w\ne0$,
+independence of the minors forces $Z=0$. Now wedge a lifted kernel
+element on the quotient with $u$. Its image under $\delta_{d+1}$
+lies in $kw\otimes\bigwedge^d U$, hence vanishes. The minor test
+gives injectivity at $d$ and contraction gives it at $d+1$.
+Wedging with $u$ is injective on wedges lifted from a complement,
+which proves the assertion.
+\end{proof}
+
+\begin{lemma}\label{edge}
+Let $r,s\ge1$, $r+s=v$. The Koszul maps on the array
+$P_r\times P_s$ just described are injective for $i\ge r$ and
+surjective for $i<r$.
+\end{lemma}
+\begin{proof}
+Restore letter $1$ and row $1$, keeping the column set $P_r$
+unchanged. Letter $1$ acts only from column zero to row one.
+By Lemma~\ref{proj}, injectivity
+at $r$ for the original array follows from independence of the
+maximal minors of the restored matrix
+\[
+ (y_{i-j})_{1\le i\le v-1,\ j\in P_r}
+\]
+in formal variables $y_0,\ldots,y_s$, extended by zero elsewhere.
+Contraction then gives injectivity above $r$, and complementary
+wedges give surjectivity below $r$ by interchanging $r,s$, since
+the original letter space has dimension $v-2$.
+
+For rows $i_1<\cdots<i_r$ put $c_l=i_l-l$, so
+$0\le c_1\le\cdots\le c_r\le s-1$. For any weakly increasing sequence
+in $[0,s]$ let $P(c)=\det(y_{c_l+l-j})_{1\le l,j\le r}$.
+These determinants are independent by the same least sum of squares
+argument as in the companion paper. The required minor is
+$\sum_{l=1}^r P(c+e_l)$, with repeated rows giving zero. Indeed replace
+$y_n$ by $y_n+\varepsilon y_{n+1}$ in the array for $P(c)$, including
+out-of-range entries, and take the linear term. Expanding by rows
+gives the sum. By columns only the first replacement survives, restoring
+column zero in place of column one. In reverse lexicographic reading
+from the last entry the largest sequence is $c+e_r$, distinct for
+each $c$ and occurring with coefficient one. This proves the independence
+in every characteristic.
+\end{proof}
+\subsection{Interior deletions and the second differential}
+In \cite[(6.2)]{core} keep track of both cancellations. Write $U$ for the internal letter space.
+For $1\le i\le q$ this gives
+\[
+ E_i=S_i-r_i(D)-\lambda_i-\eta_i.
+\]
+Here $S_i$ is the block count in \cite[Proposition 6.1]{core}. The term $\eta_i$ is the rank on
+$\Tor_i(-,k)$ of $N\to F$ over the polynomial ring on $U,w$.
+For $\lambda_i$ take $w$-homology first in the Koszul complex on $F$.
+The two rows come from $Q$ and $ku_a e_w$, respectively. Then
+\[
+ \lambda_i=\rank\left(d_2:H_{i+1}(U;Q)\longrightarrow
+                   H_{i-1}(U;ku_a e_w)\right).
+\]
+There are no later differentials. Each cancellation between degrees
+$i+1$ and $i$ subtracts one from $c_i$ and leaves other ranks unchanged.
+
+Put $L_0=\langle e_1,\ldots,e_{a-1}\rangle$ and
+$L_1=\langle e_{a+1},\ldots,e_{v-1}\rangle$, so $U=L_0\oplus L_1$.
+Write $\ell=a-1$, $s=v-a-1$. We show
+\begin{equation}\label{cancel}
+ \lambda_i\ge\C{\ell}{n}+\C{s}{n}\qquad(n=q-i\ge2).
+\end{equation}
+For $n=0,1$ the rank is zero. Indeed the source then vanishes or is
+the top homology of $Q$, whose socle is concentrated in degree two.
+The latter source has internal degree $q+2$ and its target degree $q+1$.
+
+\subsubsection{The transpose on complementary wedges}
+Only linear coefficients in $H_{i+1}(U;Q)$ can contribute, by internal
+degree. The outgoing first differential on such coefficients uses the
+two pairings of \cite[Section 6]{core}. Each index $c$ has partner $a-c$ if
+$c<a$, or $v+a-c$ if $c>a$. Identify the dual coefficient basis with
+$U$ by sending the dual of $u_c$ to its partner. Identify dual exterior
+powers with complementary wedges, suppressing a determinant factor.
+Then the transpose of $d_2$ is computed in the quotient
+\begin{equation}\label{transpose}
+ \ex^{n+1}U\longrightarrow
+ \left(U\otimes\ex^{n-1}U\right)/
+       \left(\operatorname{im}\partial_0+\operatorname{im}\partial_1\right),
+ \qquad
+ \partial_b=\sum_{e_j\in L_b}e_j\otimes\iota_j:\ex^n U\longrightarrow
+ U\otimes\ex^{n-1}U.
+\end{equation}
+Here $\iota_j$ contracts by the dual of $e_j$. Indeed the two images
+are exactly the transpose of the outgoing first differential, so
+passing to the quotient restricts functionals to cycles. The resulting
+functionals vanish on boundaries since $d_2$ acts on homology.
+
+Up to one overall sign the map in \eqref{transpose} is induced by
+\begin{equation}\label{formula}
+ \sum_{j<a<k} e_{(j+k)\bmod v}\otimes\iota_k\iota_j,\qquad e_0=0.
+\end{equation}
+To check this, lift a cycle with linear coefficients to $F$. In its
+differential the two quadratic offsets in $Q$ cancel. Each remaining
+nonzero product $u_c u_k$ has $c+k>v$ and equals $w u_{c+k-v}$.
+Divide by $w$ and differentiate once more. The coefficient of $u_a$
+requires $c+j+k=v+a$. The order removing $k$ first contributes
+exactly when $j<a$. If both letters are below $a$ the two orders
+cancel, and if both are above $a$ neither contributes. For $j<a<k$
+the partner of $c=v+a-j-k$ is $j+k$ modulo $v$, with no coefficient
+available when $j+k=v$. Exterior signs give the two contractions after
+taking complementary wedges. This proves \eqref{formula}.
+
+\subsubsection{Two independent subspaces}
+Restrict \eqref{formula} to $e_1\wedge\ex^n L_1$. On the pure
+$L_1$ component this gives $(J\otimes1)\partial_1$ on $\ex^n L_1$,
+where $Je_k=e_{k+1}$ and $Je_{v-1}=0$. The only relations there
+come from $\partial_1(\ex^n L_1)$. Similarly
+$e_{v-1}\wedge\ex^n L_0$ gives the backward shift on $L_0$.
+The two pure components are independent modulo the displayed relations,
+by the two block degrees.
+
+For either single Jordan block $J$ and $n\ge2$, the map
+$(J\otimes1)\partial$ is injective modulo $\operatorname{im}\partial$
+on the corresponding pure space. In fact contract $n-2$ arbitrary
+covectors in the second factor. If the image is zero modulo the
+relations, the resulting alternating matrix $X$ has $JX$ alternating
+too. Thus $JX=XJ^{\mathsf T}$. Order the basis so $J$ has ones on
+the superdiagonal. The equation makes $X$ constant on antidiagonals.
+The diagonal of $X$ and the diagonal of $JX$ both vanish, forcing
+every antidiagonal to vanish, also in characteristic two. All such
+contractions therefore vanish, proving the claim and \eqref{cancel}.
+
+When either block has size one, these subspaces account for all
+wedges meeting both blocks, so equality holds in \eqref{cancel}.
+
+In particular $S_i-\lambda_i\le H_i$, with equality for
+$a=2,v-2$.
+For $m>2v$ all maps on Tor from $N$ to $F$ vanish, because $N$
+starts in degree at least three and the two rows for $F$ end in
+degree $i+2$ in homological degree $i$. Thus $\gap\ge I_D$ for
+every interior deletion, with equality if $a=2$ and $m>2v$.
+This includes all the proposed witnesses for the first list.
+
+\section{Estimates for several omissions}\label{tools}
+Assume $t\ge2$. Use the notation of \cite[Section 5]{core}.
+In particular $Q=C/(x,w)$ is the quotient of the length--offset
+algebra by its endpoints, $N=\dim Q_{\ge2}$, $f=\dim Q_2$,
+$R=\dim(0:_{G_S}(x,w))$, $A=\{0\}\cup Y$ modulo $v$ and
+$Z=\sum_{n\ge1}(v-|nA|)$. Write $s$ for the minimum increment on
+adding $A$ without covering the group. We will use
+\begin{equation}\label{resources}
+ N\le t+Z,\quad R\le Z-2,\quad Z\le\sum_{j\ge0}(t-js)_+,\quad
+ 2s\ge h+1.
+\end{equation}
+Every word surviving in $Q$ has length at most $t+1$.
+A further bound on $R$ follows from \cite[(5.2)]{core}. Each socle
+corner requires a generator with positive first coordinate. A basis
+word of $Q$ of length $n$ and offset $B'$ can supply such a generator
+for $j\ge1$ only if
+\begin{equation}\label{start}
+ B'<(n-2j-1)v.
+\end{equation}
+Indeed its first coordinate before translation is $n-\lceil B'/v\rceil$
+and must exceed $2j$. The empty word supplies none.
+
+\subsection{Keeping one differential}
+Let $\rho_i$ denote the rank from wedge size $i$ on the internal
+letters with coefficients in $H_1(x,w;G_S)$. In \cite[Lemma 3.1]{core}
+retain this differential instead of replacing the whole row by its
+chains. Each cancelled pair in that row subtracts one from $c_i$,
+because the row is shifted by one. Thus
+\begin{equation}\label{refine}
+ c_i(G_S)-\theta_i(e)\le R\binom h{i-1}+K_i(Q)-\rho_i .
+\end{equation}
+Here $K_i=N\binom hi$ less the rank into coefficient degrees at
+least two on $Q$. We can also use $Q'=G_S/(x,w)$, which only
+decreases this cokernel dimension. For $1\le i\le h+1$ the row bound
+of \cite[Section 5]{core} gives
+\begin{equation}\label{normal}
+ \frac{K_i}{\binom h{i-1}}\le
+ \min\left\{\frac{(h+2)(h-i+1)}{h(i+2)}N,\
+ \frac{h+3}4N+\frac{h-1}{12}f\right\}.
+\end{equation}
+Indeed in that proof use $n+i\ge i+2$ for the first bound.
+
+For an ordered basis of general linear forms let $N_j$ be the
+remaining dimension in degrees at least two after quotienting by
+the first $j$ forms. Extending scalars if necessary, we have
+\begin{equation}\label{pivot}
+ K_i\le\sum_{j=0}^{h-1}N_j\binom{h-1-j}{i-1},\qquad
+ (N_0,N_1,\ldots)\le
+ \begin{cases}(4,1,0,\ldots)&N\le4,\\
+ (6,3,1,0,\ldots)&N\le6 .
+ \end{cases}
+\end{equation}
+For the first inequality each new independent product by letter $j+1$
+gives $\binom{h-1-j}i$ pivots on wedges omitting the first $j+1$
+letters. The other terms replace a later letter by an earlier one, so
+these pivots are independent in lexicographic wedge order. Subtract
+and telescope. For the second assertion use the quadratic cut in
+\cite[Lemma 3.3]{core}. A general form removes all quadratics if
+$f\le2$, at least two if $f=3$, at least three if $4\le f\le6$,
+and at least one dimension in each higher nonzero degree. Apply
+this successively.
+
+\subsection{Explicit cycles}\label{cycle}
+Write $m=(p+1)v+1-D$, so $p\ge1$. Take $0\le k<D$ such that
+$pv-k$ has a word of length $p$ and $D-1-k$ one of length at most
+$p+1+b$, allowing zero indices. The first word $f_k$ is killed by
+$w$, since adding $v$ gives offset $m+(D-1-k)$. Thus $f_k e_w$
+is an endpoint cycle. Taking the $w$-component modulo $x$ kills
+endpoint boundaries. Project products with $j\in Y$ onto offsets
+strictly between $pv$ and $m$. The array so obtained is
+\[
+ (k,j)\longmapsto j-k\qquad(1\le j-k\le v-D),
+\]
+zero otherwise. In length $p+1$ these offsets survive modulo $x$
+by their size. Consequently its exterior rank bounds $\rho_i$
+from below. One $k$ gives at least $\binom hi-\binom{D-1}i$
+by counting wedges containing an active letter.
+
+\section{Two omissions}\label{two}
+Now $h=v-3=q-1$, $Z=2$ and $R=0$ for $h\ge2$.
+In fact $R=0$ also at $h=1$ by \eqref{start}, since the length
+is at most three. Thus $x$ is regular on the cone. Otherwise its
+finite length kernel would contain a nonzero element killed by $w$.
+Consequently $c_i=0$ for $i>h$. By \eqref{base} and \eqref{refine}
+it suffices to show
+\begin{equation}\label{two-goal}
+ K_i\le\binom h{i-1}+\rho_i+H_i+
+ (i-D)_+\binom{h+1}i+(D-i-1)_+\binom{h+1}{i-1}.
+\end{equation}
+Indeed the two positive parts sum to $ia_i-r_i(D)$.
+At $h=1$, $N=2$ by the length bound and $K_1=N$, which suffices.
+For $h\ge2$, $N\le4$, so \eqref{pivot} gives
+$K_i\le4\binom{h-1}{i-1}+\binom{h-2}{i-1}$. At $i=h$ use
+$K_h=N\le4\le h+H_h$. For $D<i<h$ the cut bound fits
+$\binom h{i-1}+\binom{h+1}i$ by Pascal induction from $h=3$
+(including $i=1$ in the induction). Assume $i<h$, $i\le D$.
+
+\smallskip\noindent\emph{Two interior omissions, $h\ge4$.}
+Both $1,v-1$ are present. Every index below $v$ is a sum of at most
+three letters. Indeed a missing $j$ is $1+(j-1)$ unless $j-1$
+also is missing, when we use $1+1+(j-2)$. For $D=1$ take $k=0$.
+For $D\ge2$ take $k=0,1$. At $i=1,D=2$ the two shifts reach at
+least $h$ indices since $Y\setminus\{v-1\}$ and
+$(Y-1)\setminus\{0\}$ are distinct. Increasing $D$ loses at most
+one target at each step, as allowed in \eqref{two-goal}.
+
+For $2\le i<h$ the pair gives rank $2\binom hi$ at $D=i$ by restriction
+of the full arithmetic differential. At $D=i+1$ it gives at least
+\begin{equation}\label{two-shifts}
+ 2\C hi-(h+1-i).
+\end{equation}
+Indeed put $T=v-i-1$. Only letters in $[1,T+1]$ act. Fix the wedge
+of letters outside this interval. On a remaining wedge of size at
+least two the map is injective by restriction of the arithmetic
+block with two source coefficients, $T$ targets and $T+1$ letters.
+The outside wedge has size at most $i-1$. A remaining wedge of size
+one requires both omissions inside and all outside letters used.
+The map then has source dimension $2(T-1)$ and rank at least $T-1$,
+since each missing target needs two consecutive missing letters.
+This proves \eqref{two-shifts}. Each further increase of $D$ costs
+at most $\binom h{i-1}$ rows.
+
+For $h\ge5$ this suffices since
+\[
+ 2\C hi+\C h{i-1}-4\C{h-1}{i-1}-\C{h-2}{i-1}\ge h+1-i
+ \qquad(1\le i\le h).
+\]
+The left side at $h=5$ is $6,6,3,3,3$. Apply Pascal induction,
+checking $i=1,h$ directly. For $h=4$ one form kills $Q_2$.
+For the omitted pairs $(2,3),(2,4),(2,5),(3,4)$ take the sum of
+the letters at $\{1,4\},\{1,3,6\},\{1,6\},\{2,5\}$, respectively,
+and reflect for the other pairs. Their products span $Q_2$ by
+addition of offsets. Thus $K_i\le4\binom{h-1}{i-1}$, which fits as well.
+
+\smallskip\noindent\emph{At least one edge omission, $h\ge4$.}
+Reflecting just the length--offset algebra if necessary, let $1,j$
+be missing. Then $Q$ has only the possible quadratic offsets $v+1,j,v+j$
+and no cubic. Indeed a surviving triple has a missing residue distinct from that of each of its pairs, so its letters are $j-1$ or $v+1-j$.
+A mixed pair sums to $v$. For three copies of $v+1-j$ the total
+residue is $1$, and $v+1$ is made with two available letters
+($2,v-1$ or $3,v-2$), so the triple reduces by an endpoint.
+For three copies of $j-1$ the pair must sum to $v+1$, hence
+$2j=v+3$ and the triple sums to $v+j$, also represented by $v,2,j-2$.
+
+A general form kills $Q_2$. Only three nonzero outputs need explanation,
+when $4\le j\le v-2$. In multiplication by the generic form the rows
+for $j,v+j$ are supported on $[2,j-2]$ and $[j+1,v-1]$, respectively.
+The row for $v+1$ is independent. For $j\ge5$ its entries at $2,3$
+are not proportional to those of the first row, as these pairs are
+$(y_{v-1},y_{v-2})$ and $(y_{j-2},y_{j-3})$, absent entries zero.
+For $j=4$ use $v-1,v-2$ against the second row. Thus
+$K_i\le3\binom{h-1}{i-1}<\binom{h+1}i$ for $i<h$ since
+$3i(h+1-i)<h(h+1)$.
+
+For $3\le D\le h$ a projected cycle exists. Require both $v-k,D-1-k$
+present, allowing zero. At most four choices are excluded, and at
+most two when $D=3,4$ since the two index ranges are then disjoint.
+For $D\le2$ the same works except at $D=2$ with both edges missing.
+The one-shift bound gives \eqref{two-goal} since
+$\binom{D-1}i\le1+(D-i-1)_+\binom{h+1}{i-1}$ by Pascal's identity.
+For $D>h$ this last inequality still holds and the one-shift bound
+is automatic.
+
+With both edges missing at $D=2$, only $i=1,2$ remain.
+Here $K_i$ is the kernel dimension on the two dual quadratic rows,
+the pairs of $i$-forms $X,Y'$ satisfying
+\[
+ e_{v-1-j}^*\wedge X+e_{v+1-j}^*\wedge Y'=0\qquad (2\le j\le v-2),
+\]
+with unavailable indices zero. Taking $j=v-2$ forces $3$ in $Y'$.
+If $Y'=0$ then $X$ contains every index in $[2,v-3]$, so $X=0$ in
+these sizes. Thus $K_i\le\binom{h-1}{i-1}$.
+
+\smallskip\noindent\emph{Three letters, $v=6$.}
+Here $K_1\le4$. If $N\le3$, the first cut leaves at most one dimension above degree one. For $N=4$ the
+missing pairs up to reflection are $(2,3),(2,4)$ and $\beta_1(Q)=6$
+in both. Indeed in letters $y,z,t$ in increasing order the ideals are
+\[
+ (yz,yt,t^2,y^4,z^3,z^2t),\qquad
+ (yt,z^2,y^3,y^2z,zt^2,t^3).
+\]
+For interior omissions the argument at $i=1$ above applies.
+At an edge, $K_1\le2$ unless the holes are $(1,4),(2,5)$, since in the other cases $N\le2$ and one cut suffices. In these two cases choose $k=1,0$, respectively,
+at $D=2$ so all three letters act, and $k=0$ for $D=1$ or $3\le D\le4$,
+reaching at least $\min(3,5-D)$ targets.
+When $D=2$ and both edges are missing the dual row argument for
+$i=1$ still applies.
+
+For $i=2$ the top differential on positive coefficients has rank
+equal to the number of non-socle basis elements in positive degrees.
+Hence by addition of offsets
+\[
+\begin{array}{c|cccc}
+ \text{holes up to reflection}&(1,2),(1,3),(1,5)&(1,4)&(2,3)&(2,4)\\\hline
+ K_2&3&7&8&9 .
+\end{array}
+\]
+Only $D=2,3,4$ can matter. At $D=4$ only the last two columns need
+a cycle, and $k=0$ reaches at least one letter, giving rank two.
+At $D=2$ interior omissions give rank six by the two-shift argument.
+For $(1,4),(2,5)$ the single shift used above gives rank three.
+One more cancellation occurs in the two-row calculation for $G_S/x$.
+Write $u_j$ for the class of offset $j$ in the reduction by $x$. The letter $3$ on the full wedge in $Q'$ has zero first differential.
+Lift it and divide the differential by $w$. Its only nonzero product
+is $u_3u_5=w u_2$ or $u_3u_4=w u_1$, respectively.
+The next differential gives $\pm u_4e_3$ or $\pm u_2e_3$ in
+$H_1(Y;0:_{G_S/x}w)$. This class is nonzero since the only possible
+incoming product to that coefficient is the square of $u_2$ or
+$u_1$, respectively, neither factor killed by $w$. These products
+are read below offset $m\ge11$. The cancellation lowers $c_2$ by one.
+
+At $D=3$ only the last three columns need attention.
+For these use $k=0,2$ if $p\ge2$ or $4$ is present. Indeed $pv-2$
+is obtained using $4$ or two copies of $5$. For the last three
+columns the resulting ranks are $6,5,6$, respectively.
+Explicitly the two product lists on the three letters, with zero
+denoting no output, are
+\[
+ \begin{array}{c|ccccc}
+ Y&235&134&145&125&135\\\hline
+ k=0&230&130&100&120&130\\
+ k=2&013&012&023&003&013
+ \end{array}
+\]
+where strings denote lists of digits. Take the three pairwise Koszul
+differences in each list. If $p=1$ and $4$ is missing, then $m=10$
+and passing to $Q'$ removes offset $10$ and, when present, $15$.
+For $Y=235,135$ this lowers $K_2$ by at least two, since removing
+the quadratic loses at most one non-socle letter. The ranks needed
+are now two and four, given by $k=0$ and \eqref{two-shifts},
+respectively. For $Y=125$ only two quadratic offsets remain, so
+$K_2\le4$ and $k=0$ suffices.
+
+\smallskip\noindent\emph{Two letters, $v=5$.}
+Only $i=1$ remains. Here $K_1=N+\beta_1(Q)-3$ by the Koszul complex.
+
+We give the exceptions to $E_1\le-\min(3,5-D)$, or equivalently
+$\beta_1(G_S)\le 10-\min(3,5-D)$. They have the following Betti
+numbers for both rings, for every admissible step.
+\begin{equation}\label{vfive}
+\begin{array}{c|c|c|c}
+ D&Y&m&(\beta_1,\beta_2,\beta_3)\\\hline
+ 1&\{1,4\}&m\ge15&(8,13,6)\\
+ 2&\{1,4\}&m\ge14&(8,12,5)\\
+ 2&\{2,3\}&m\ge9 &(8,12,5).
+\end{array}
+\end{equation}
+Apart from $Y=\{1,4\}$ the quotient $Q$ has two quadratic basis
+elements and no cubic. Indeed up to reflection the possible pairs
+are $\{1,2\},\{1,3\},\{2,3\}$, with quadratic offsets
+$\{3,4\},\{2,4\},\{4,6\}$ respectively, and each cubic admits an
+endpoint. Consequently $N=2$, $\beta_1(Q)\le3$ and $R=0$.
+At $D=1$ the cycle $w^p e_w$ reaches both letters, and at $D=2$ the
+cycle with $k=0$ or $1$ reaches at least one unless $Y=\{2,3\}$.
+This leaves only the last line of the table and the pair $\{1,4\}$.
+
+For the two pairs write $y,z$ for the letters in increasing order
+and $w$ for index five. Let $\lambda(B)$ be shortest length on the
+attainable offsets $H$. If
+$\lambda(B+m)\ge\lambda(B)$, both rings reduce by a regular first
+variable to the algebra on $H\setminus(m+H)$ with multiplication by
+adding offsets when lengths add and zero otherwise. Indeed the least
+attainable offsets give the Ap\'ery representatives and padding by
+$m$ always gives maximal length. For the cone alone the same argument
+works with $\lambda(B+m)+b\ge\lambda(B)$, since equal numerical
+exponents at a larger offset use fewer letters.
+
+For $\{2,3\}$ we have $H=\mathbb N\setminus\{1\}$ and
+$\lambda(B)=\lceil B/5\rceil$ except at $B\equiv4\bmod5$, where
+one is added. Before truncation the algebra has normal forms
+$1,y,z,y^2,z^2$ times powers of $w$, with relations $yz,y^3,z^3$.
+For $m=5n-1$, $n\ge2$, the truncation keeps the offsets below $m$
+and $m+1$, adding the minimal relations
+\[
+ w^{n+1},\quad yw^n,\quad zw^n,\quad y^2w^{n-1},\quad z^2w^{n-1}.
+\]
+The last element of each of the five chains is in the socle.
+
+For $\{1,4\}$ all offsets occur. The length is $\lceil B/5\rceil$
+except at $2,3,7$, where it is $2,3,3$, respectively. This follows by
+adding fives to offsets $0,1,4,8,12$. Thus the regular reduction applies
+for $m\ge8$, and for $m=7$ at least on the cone. Before discarding
+offsets at least $m$, the relations are
+\[
+ yz,\quad y^4,\quad y^3w,\quad y^2w^2,\quad yw^3-z^4 .
+\]
+Indeed the normal forms are $1,y,z,z^2,z^3$ times powers of $w$,
+together with $y^2,y^3,y^2w$, one at each offset.
+For $m=5n$ or $5n-1$, $n\ge3$, add
+\[
+ w^n,\qquad z^3w^{n-2},\qquad
+ \begin{cases} z^2w^{n-1}&m=5n,\\ zw^{n-1}&m=5n-1.\end{cases}
+\]
+All eight relations are minimal by monomial divisibility, retaining
+the term $z^4$ in the binomial even when $n=3$. The socle consists of
+$y^3,y^2w$ and the last elements of the $y,z^2,z^3$ chains, together
+with the last element of the $z$ chain only at $m=5n$. This proves
+the table by top Koszul homology and the Euler relation.
+For $n=2$ the added $w^2,z^3$ make the last two old relations
+redundant, so $\beta_1\le6$.
+
+For $m=5n-2$, $n\ge2$, add $w^n,zw^{n-1},z^2w^{n-2}$, giving
+$\beta_1\le8$. At $m=5n-3$, $n\ge3$, add also $z^3w^{n-3}$,
+giving $\beta_1\le9$. For $m=7$ add $w^2,zw,z^2,y^2w$ to get
+the same bound. Finally $D=5$ needs only $\beta_1(G_S)\le10$, which follows
+from $N=4$, $\beta_1(Q)=3$ and $R=0$ for $\{1,4\}$.
+The first line of \eqref{vfive} gives $X_1$ and the other lines
+give $X_2$ by the Betti recurrence. This completes the two omissions.
+
+\section{Three or more omissions}\label{more}
+Set $B=h(t-2)+\binom t2$. By \eqref{base}, a sufficient condition
+for $\gap\ge I_D$ at $1\le i\le h+1$ is
+\begin{equation}\label{test}
+ R+\frac{K_i-\rho_i}{\binom h{i-1}}\le
+ \frac{\theta_i(v-1)-\theta_i(e)+\binom{v-3}{i-1}}{\binom h{i-1}}
+ =:B_i .
+\end{equation}
+The right side is nondecreasing in $i$ and $B_1=B$.
+Indeed the numerator is a positive sum of binomial rows with upper
+indices at least $h$ by \cite[(2.1)]{core}, so each ratio is
+nondecreasing. At $i=1$ we may add $(D-2)_+$ to the allowance
+since $a_1-r_1(D)=(D-2)_+$. Higher than $h+1$ the source ranks vanish.
+
+\subsection{One or two internal letters}
+For $h=1$ use $K_1=N=t$ and \eqref{start}, giving
+$R\le\sum_{n=4}^{t+1}\lfloor(n-2)/2\rfloor\le\binom{t-1}2$.
+Thus $K_1+R\le B$.
+
+For $h=2$ write the letters as $a<b'$ and their variables as $y,z$.
+The algebra $Q$ is a binary monomial quotient.
+With $\sigma$ maximal standard monomials, $K_1=N+\sigma-2$,
+$K_2=N$ and $\sigma<v/2$ by \cite[Section 5]{core}. Thus
+$K_2/2\le K_1$. We seek
+\[
+ N+\sigma-2+R\le B=(v^2-3v)/2-4.
+\]
+A surviving word of length $v-2$ must be pure. Indeed its prefixes
+of lengths $2,\ldots,v-2$ exhaust the missing residues. Swapping
+distinct letters in positions two and three would change just one
+residue. For a pure power of $c$, the residues $c,2c,\ldots,(v-2)c$
+are distinct and nonzero, so $c$ has order $v$ and the other letter
+is $v-c$. If $2\le c\le v-2$, the equality
+$(v-2)c=2(v-c)+(c-2)v$ kills the power by endpoints.
+
+If a quadratic vanishes, then $\sigma\le2$ and at most two monomials
+survive per positive degree. Outside $\{1,v-1\}$ we get
+$N\le2(v-4)$ and $R\le2\lfloor(v-5)^2/4\rfloor$ from \eqref{start},
+which suffice. For $\{1,v-1\}$ only powers of the lower letter can
+supply corners, so $N\le2(v-3)$ and $R\le\lfloor(v-4)^2/4\rfloor$.
+This suffices for $v\ge7$. At $v=6$ we have $K_2/2+R\le4$.
+The only possible positive start uses offset four and $j=1$.
+For $D\le3$, $m\ge10$ makes the decrease of its first coordinate
+at least three, since $\lceil(4+m)/6\rceil-\lceil4/6\rceil\ge2$.
+Thus $R=0$ there. The cycle $k=0$ gives $\rho_1\ge2,1$ for
+$D=1,2$ respectively. Together with the allowance $(D-2)_+$
+this suffices for all $D$.
+
+Suppose all quadratics survive but $|2A|<6$. Necessarily
+$2a\equiv2b'\pmod v$, so $v=2l$ and $b'=a+l$. Every product of
+length $l+1$ has residue in $Y$ and vanishes. At length $l$ only
+the alternating positions of residue $l$ can survive. Hence
+\[
+ N\le\binom{l+1}2+\lceil(l+1)/2\rceil-3,\quad
+ \sigma\le l-1,\qquad R\le(l-1)^2-2.
+\]
+These suffice for $l\ge5$. For $l=3,4$ use $R\le0,3$ respectively
+from \eqref{start}.
+Finally suppose $|2A|=6$, so $v\ge7$ since the six ordered nonzero
+differences of $A$ are distinct. We claim
+\begin{equation}\label{mixed}
+ y^i z^j\ne0,\ i,j>0\ \Longrightarrow\ 2(i+j)\le v,\qquad
+ 5(\sigma-2)+2\le2\lfloor v/2\rfloor .
+\end{equation}
+In the divisor rectangle $[0,i]\times[0,j]$, take the bottom two rows
+and the rightmost two columns. Their $2(i+j)$ entries have distinct
+residues. A collision of comparable entries would kill their nonconstant
+quotient. Incomparable entries differ by $(u,-t')$ up to sign,
+with $u=1$ or $t'=1$ in this union. But $ua\equiv t'b'$ would then
+kill a pure power or identify the two letters.
+For the second claim, the $\sigma-1$ mixed minimal forbidden monomials
+have offsets divisible by $v$. Indeed an expression using an endpoint
+could contain no internal letter, by cancelling a common factor.
+Successive exponent pairs in increasing first coordinate therefore
+differ by $(u,-t')$ with $u,t'\ge2$, by the same pure-power argument.
+Equality $u=t'=2$ is excluded by $|2A|=6$.
+Each such monomial has a mixed proper divisor of degree one less,
+so its degree is at most $1+\lfloor v/2\rfloor$.
+The first and last mixed forbidden monomials have degrees summing to
+at least $4+5(\sigma-2)$ when $\sigma\ge3$. This proves \eqref{mixed}.
+
+For $v\ge10$ we have $|3A|\ge9$. Indeed a collision among the ten
+formal sums cannot share any letter, including zero. Its difference
+vector in the two nonzero letters lies on
+$\max(|i|,|j|,|i+j|)=3$ and determines the collision up to sign.
+Two distinct collisions have a nonzero determinant of magnitude at
+most nine, by the vertices of this hexagon. Yet $v$ divides that
+determinant by $\gcd(a,b',v)=1$. Growth by two up to saturation
+now gives
+\[
+ v+Z\le v+(v-3)+(v-6)+\lfloor(v-8)^2/4\rfloor
+ \le v^2/4-v+7.
+\]
+Thus $N+\sigma-2+R\le t+2Z+\lfloor(v-1)/2\rfloor-4\le B$
+for $v\ge10$.
+For $v=7,8,9$ growth from $|2A|=6$ gives $Z\le5,7,10$ and
+\eqref{mixed} gives $\sigma\le2,3,3$ respectively.
+In degree four \eqref{start} requires offset less than $v$.
+For $v=7,8$ only $y^4$ can contribute. Indeed $a=1$ is necessary,
+$b'\ge3$, $b'=3$ kills $y^3$, and $b'=4$ at $v=8$ kills $z^2$.
+Thus $R\le1$ at $v=7$. For $v=8$ degree five adds at most two
+starts from pure powers by \eqref{mixed}, giving $R\le3$.
+For $v=9$ degree four contributes at most two starts, one pure and
+one mixed. The only possible mixed words are $y^3z$ and $y^2z^2$,
+and the latter requires $(a,b')=(1,3)$, which kills $y^3$.
+Only pure powers contribute in degrees five and six. Degree five gives
+at most one start since $5b'<18$ would require $b'=3$, killing $z^3$.
+Degree six gives at most three starts, since a second start requires
+$6a<9$ or $6b'<9$. This gives $R\le6$. Using $N\le t+Z$ now gives $N+\sigma-2+R\le B$ in all three cases.
+\subsection{Higher ranks from one increment bound}
+Now take $h\ge3$. Write $g=(h+7)/4$. If $s=2$ then $h=3$,
+and $A$ consists of two full cosets of a subgroup of order two
+by \cite[(5.3)]{core}. We treat this case below. Otherwise
+$s\ge3$ and $s\ge g$. For $i\ge2$ the first inequality
+of \eqref{normal} gives
+\[
+ R+\frac{K_i}{\binom h{i-1}}
+ \le (2g'-1)t+g'(Z-t)-2,\qquad
+ g'=1+\frac{(h+2)(h-1)}{4h}\le g .
+\]
+For $t\ge4$ replace $Z-t$ by
+$F_3(t):=\sum_{j\ge0}(t-3-js)_+$, or by
+$F_4(t)$ defined analogously when $s\ge4$.
+At $t=4$ the margin from $B$ is $2(h+2)/h$ for $s\ge4$ and
+$(6-h)(h+3)/(4h)$ for $s=3$, when $h\le5$.
+For any $0<d\le s$ the increase of $dF_a(t)$ is at most $d+t-a$
+for $t\ge a$, since at most $1+\lfloor(t-a)/s\rfloor$ terms increase.
+Thus the upper bound increases by at most $3g'-1+t-3\le h+t$,
+the increment of $B$.
+
+For $t=3$ we have $N\le6$, $R\le1$ and $B_2=h+3+1/h$.
+By \eqref{pivot} the left side of \eqref{test} for $i\ge2$ is at most
+$1+(6(h-1)+3(h-2)+h-3)/h=11-15/h$ since each ratio decreases.
+The margin is $(h-4)^2/h$.
+
+\subsection{First rank and growth}
+Let $u=|2A|-|A|$ and let $b_0$ count the absent indices among
+$1,v-1$. It suffices to prove
+\begin{equation}\label{first}
+ K_1+R+b_0\le B+2 .
+\end{equation}
+In fact at $D=1$ take $k=0$ in Section~\ref{cycle}, giving
+$\rho_1\ge h$. At $D=2$ with at least one edge present take $k=0$
+or $1$, giving $\rho_1\ge h-1$. At $D=3$ with both present take
+$k=1$, giving $\rho_1\ge h-2$. In all cases
+$\rho_1+(D-2)_+\ge2-b_0$.
+
+We use three refinements of \eqref{resources},
+\begin{equation}\label{restrictions}
+ u\le f\le2u,\qquad N+b_0\le t+Z,\qquad R\le Z-(f-u).
+\end{equation}
+A new residue has one or both quadratic lifts. If it has both, the
+lower one kills all corners in its translated residue by the proof of
+\cite[Lemma 5.2]{core}. If $1$ is absent, every point of the monomial
+ideal in residue one has second coordinate at least one, saving one
+in the count of minimal points. Reflection gives the other saving.
+
+By the subgroup argument of \cite[Section 5]{core}, $s=(c-1)l$
+where $A$ meets $c\ge2$ cosets of a subgroup of order $l$, and
+$cl\ge h+1$. Thus $s\ge4$ unless $h=3,4$ or $A$ consists of two
+full cosets of order three. At $h=4,s=3$ each of the two cosets
+of order three contains at least two letters of $A$. Hence $2A$
+fills three cosets and $u=4$.
+
+First suppose $A$ consists of two full cosets of order $l=2$ or $3$.
+Write $v=jl$, so $t=l(j-2)$ and $j\ge3$. The nonzero subgroup
+letters annihilate the positive part of $Q$. Products in the other
+coset have offsets $na+kj$, $0\le k\le n(l-1)$, where $a$ is its
+least representative. Quadratic relations identify products with
+equal $k$ by balancing pairs. All products of length $j$ vanish,
+since their residues belong to the subgroup. Therefore
+\[
+ K_1\le\sum_{n=3}^{j}(1+n(l-1)),\qquad R\le Z-2=l\binom{j-1}2-2 .
+\]
+Indeed $K_1$ counts the potential products of degrees three and
+higher before imposing relations in each new degree, as detailed
+below. The margins from $B$ for these bounds are
+$(j^2-3j-6)/2$ and $2(j-3)(j+2)$ respectively. For $l=2$ we
+have $j\ge4$, and at $j=4$ use $R=0$ by \eqref{start}. This proves
+$K_1+R\le B$. For $l=2$ the same suffices for higher ranks, since
+$Q$ is binary with one annihilating letter. Splitting wedges as in
+\cite[Section 5]{core} gives $K_i/\binom h{i-1}\le K_1$.
+
+\subsection{Potential products}
+Outside these coset cases $s\ge3$. Put $h_n=\dim Q_n$ and let
+$d_{n+1}$ be the dimension in degree $n+1$ after imposing only
+the defining relations through degree $n$. Then
+$K_1=\sum_{n\ge2}d_{n+1}$. Indeed
+$K_1=N+\beta_1(Q)-\binom{h+1}2$ by the Koszul complex. The number
+of new relations is $d_{n+1}-h_{n+1}$ and there are $\binom{h+1}2-f$
+quadratic relations. By Macaulay's growth theorem \cite{mac},
+$d_{n+1}-h_n\le\delta_n(h_n)$, where $\delta_n(x)=x^{\langle n\rangle}-x$.
+Form $x^{\langle n\rangle}$ by writing $x$ greedily as
+$\binom{a_n}n+\cdots+\binom{a_j}j$ with $a_n>\cdots>a_j\ge j$
+and increasing both indices of every term by one. The empty sum is zero.
+We need only the entries
+\[
+\begin{array}{c|rrrrrrrr}
+ x&3&4&5&6&7&8&9&10\\\hline
+ \delta_2(x)&1&1&2&4&4&5&7&10
+\end{array}
+\quad
+\delta_n(x)=
+\begin{cases}
+0 & x\le n,\\
+1 & n+1\le x\le2n,\\
+2 & x=2n+1
+\end{cases}\quad(n\ge3).
+\]
+Consequently
+\[
+ K_1\le N+\delta_2(f)+G,\qquad
+ G=\sum_{n\ge3}\delta_n(h_n)\le 0,1,2
+ \quad\text{if }N-f\le3,6,7\text{ respectively}.
+\]
+
+\emph{Three missing indices.}
+We have $N+b_0\le6$, $G=0$, $R\le1$ and even $R=0$ for $f\ge5$,
+since degree four vanishes. The table gives \eqref{first} unless
+$f=6$ and $h=3,4$. With three letters $a<b'<c$ one cannot have
+$f=6,u=3$. Each pair sum would have a partner differing by $v$.
+The partner of $a+b'$ must be $2c$ and that of $b'+c$ must be
+$2a$, forcing $a+c=2b'$.
+
+For $h=4$ we have $v=8$. Having all six lifts means that pair
+sums with endpoints cover $[0,16]$. Thus $1,7$ occur and the middle
+letters lie in $\{2,3\},\{5,6\}$ to cover $3,13$. Covering $5,11$
+forces $3,5$. The relations $1+5=3+3$, $3+7=5+5$ and the vanishing
+complementary pairs leave the cubics spanned by those on $1,3$ or
+$5,7$. Thus $K_1=d_3\le8$.
+
+\emph{Four or five missing indices.}
+For $t=4$, $u=4$ use $N+b_0\le8$, $R\le8-f$ and
+$G\le\ind_{f=4}$. The table gives $K_1+R+b_0\le14$.
+When $t=5$ and $u\ge4$, we have $Z\le6$, $N+b_0\le11$,
+$G\le2$ and $4\le f\le10$. Since $\delta_2(f)-(f-u)\le5$,
+the bound is $11+2+5+6=24$, sufficient when $h\ge4$.
+If $h=3$, $f\le6$. At $f=6$ the bound $11+4+2+4=21$
+suffices. At $f\le5$ it is even smaller.
+
+\emph{Growth by three at the first step.}
+For $u=3$, $t\ge4$ we have $h=3$, $f\le5$ as above.
+At $t=4$ use $N+b_0\le9$, $G\le1$, $R\le3$. To exceed $B+2=14$
+requires $f=5$, $G=1$ and $N=9$. This forces $h_3=4$, leaving
+no degree four, so $R=0$. For $t\ge5$ one quadratic relation
+gives $h_n\le2n+1$ by excluding multiples of a leading monomial.
+Thus $G\le2(N-f)/7$ by the table. With $Z_0=\sum_{j\ge0}(t-3j)_+$
+we obtain
+\[
+ K_1+R+b_0\le\tfrac97(t+Z_0)+Z_0-\tfrac{10}7 .
+\]
+Indeed $\delta_2(f)-2f/7\le4/7$ for $3\le f\le5$.
+At $t=5$ the right side is $21$. Its increase is
+$25/7+(16/7)\lfloor t/3\rfloor\le t+3$, as required.
+
+\emph{At least six missing indices and $u\ge4$.}
+Now $Z\le Z_0-(u-4)$ with $Z_0=t+F_4(t)$.
+For $3\le h\le7$, use \eqref{normal} and \eqref{restrictions}
+to obtain
+\[
+ K_1+R+b_0\le (2g-1)t+gF_4(t)-2+(h-1)/2 .
+\]
+In fact the term $(h-1)f/12$ costs at most $(h-1)(u+2)/12$
+after applying $R\le Z-\max(2,f-u)$, and the loss $u-4$ in $Z$
+absorbs any increase beyond $u=4$.
+At $t=6$ we have $F_4(t)=2$, leaving one unit in \eqref{first}.
+At each step the bound grows by at most $3g-1+t-4\le h+t$
+as in the higher ranks. For $h\ge8$ replace the last term
+$(h-1)/2$ by $(h-1)t/6$ using $f\le2t$.
+In this range use $F_s$ in place of $F_4$ by \eqref{resources}.
+At $t=6$ the margin is $5-g(6-s)_+\ge0$, since $2s\ge h+1$.
+The increment is at most $3g-1+t-4+(h-1)/6\le h+t$.
+This proves \eqref{first}, completing Theorem~\ref{list}.
+
+\section*{Scope and authorship}
+This proof appendix builds on the R08 manuscript \cite{prior},
+in particular its arguments for the interior cancellation and two
+omissions. It replaces the geometric argument at an edge and reorganizes
+the estimates for larger numbers of omissions. OpenAI Codex (GPT-6)
+developed these revisions, wrote the text and prepared checks under
+the author's direction. The companion paper records the full AI
+declaration. No formal verification or independent human review of
+this appendix is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{mac} W. Bruns and J. Herzog, \emph{Cohen--Macaulay Rings},
+revised ed., Cambridge University Press, 1998.
+\bibitem{core} K. Sato, \emph{Filling an arithmetic progression and the
+ranks of syzygies}, NS-P14, Core III, companion draft.
+\bibitem{prior} K. Sato, \emph{Extremal syzygies of numerical semigroups},
+NS-P14, \href{https://github.com/stksk310/NS-P14-Lean/blob/3ca943b61b98064bfaa887c300fecaea9fcfa691/preprints/R08/NS-P14-R08.pdf}{R08 integrated draft}.
+\end{thebibliography}
+\end{document}
