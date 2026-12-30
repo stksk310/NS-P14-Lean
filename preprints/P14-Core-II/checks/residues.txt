@@ -1,0 +1,6 @@
+alternating parity tests = 10
+exterior degrees = 5571
+nonzero socles = 516
+positive and sharp = 23
+residue sets = 8021
+socles = 13847
